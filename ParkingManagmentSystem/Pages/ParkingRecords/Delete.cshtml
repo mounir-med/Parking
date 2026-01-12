@@ -1,0 +1,1016 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingRecords.DeleteModel
+@{
+    ViewData["Title"] = "Supprimer Enregistrement";
+}
+
+<style>
+    :root {
+        --danger-gradient: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        --warning-gradient: linear-gradient(135deg, #ffa726 0%, #ff9800 100%);
+        --dark-gradient: linear-gradient(135deg, #2d3436 0%, #000000 100%);
+        --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        --hover-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    body {
+        background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        min-height: 100vh;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .delete-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .page-header {
+        background: var(--danger-gradient);
+        border-radius: 20px 20px 0 0;
+        padding: 2.5rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.2);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+        .page-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .page-header:after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .page-subtitle {
+        font-size: 1rem;
+        opacity: 0.9;
+        font-weight: 400;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .record-id {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+        margin-left: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .alert {
+        border-radius: 12px;
+        border: none;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+        animation: shake 0.5s ease;
+    }
+
+    @@keyframes shake {
+        0%, 100%
+
+    {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+
+    }
+
+    .alert-danger {
+        background: #fee2e2;
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+        border-right: 4px solid #ef4444;
+    }
+
+    .warning-card {
+        background: var(--warning-gradient);
+        border-radius: 16px;
+        padding: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(255, 167, 38, 0.2);
+        margin-bottom: 2rem;
+        animation: pulseWarning 2s infinite;
+        position: relative;
+        overflow: hidden;
+    }
+
+    @@keyframes pulseWarning {
+        0%
+
+    {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.01);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+    }
+
+    .warning-card:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+        animation: shine 3s infinite;
+    }
+
+    @@keyframes shine {
+        0%
+
+    {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+
+    }
+
+    .warning-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: bounce 2s infinite;
+    }
+
+    @@keyframes bounce {
+        0%, 100%
+
+    {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    }
+
+    .warning-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .warning-text {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .warning-details {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 1rem;
+        display: inline-block;
+    }
+
+    .info-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        margin-bottom: 2rem;
+        border: 2px solid #fee2e2;
+    }
+
+    .info-header {
+        background: var(--dark-gradient);
+        padding: 1.5rem 2rem;
+        color: white;
+    }
+
+    .info-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .info-content {
+        padding: 2rem;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 1.25rem;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .info-item:hover {
+            border-color: #fee2e2;
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--danger-gradient);
+        }
+
+    .info-label {
+        font-size: 0.875rem;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .info-value {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+    }
+
+    .license-plate {
+        background: #2d3748;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        letter-spacing: 2px;
+        font-size: 1.1rem;
+        display: inline-block;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin-left: 0.5rem;
+    }
+
+    .status-active {
+        background: #10b981;
+        color: white;
+    }
+
+    .status-completed {
+        background: #64748b;
+        color: white;
+    }
+
+    .time-section {
+        background: #fef2f2;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .time-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .time-card {
+        background: white;
+        border-radius: 10px;
+        padding: 1rem;
+        text-align: center;
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s ease;
+    }
+
+        .time-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .time-card.entry {
+            border-color: #10b981;
+        }
+
+        .time-card.exit {
+            border-color: @(Model.ParkingRecordInfo.ExitTime.HasValue ? "#3b82f6" : "#f59e0b");
+        }
+
+    .time-label {
+        font-size: 0.875rem;
+        color: #718096;
+        margin-bottom: 0.5rem;
+    }
+
+    .time-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2d3748;
+        font-family: 'Courier New', monospace;
+    }
+
+    .duration-highlight {
+        background: var(--warning-gradient);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        text-align: center;
+        margin: 1.5rem 0;
+        box-shadow: 0 8px 25px rgba(255, 167, 38, 0.2);
+        animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+        0%
+
+    {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+    }
+
+    .duration-label {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .duration-value {
+        font-size: 2rem;
+        font-weight: 700;
+        font-family: 'Courier New', monospace;
+    }
+
+    .action-section {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: var(--card-shadow);
+        margin-top: 2rem;
+        text-align: center;
+        border: 2px solid #fee2e2;
+    }
+
+    .action-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+        min-width: 200px;
+    }
+
+    .btn-danger {
+        background: var(--danger-gradient);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-danger:hover:before {
+            left: 100%;
+        }
+
+    .btn-outline-secondary {
+        background: white;
+        border: 2px solid #e2e8f0;
+        color: #4a5568;
+    }
+
+        .btn-outline-secondary:hover {
+            border-color: #cbd5e0;
+            background: #f7fafc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+    .confirmation-check {
+        margin: 2rem 0;
+        padding: 1.5rem;
+        background: #f0f9ff;
+        border-radius: 12px;
+        border: 2px solid #0ea5e9;
+    }
+
+    .checkbox-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .checkbox-input {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ef4444;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .checkbox-label {
+        font-weight: 600;
+        color: #2d3748;
+        cursor: pointer;
+    }
+
+    .checkbox-note {
+        font-size: 0.875rem;
+        color: #64748b;
+        text-align: center;
+    }
+
+    @@media (max-width: 768px) {
+        .delete-container
+
+    {
+        padding: 0;
+    }
+
+    .page-header {
+        border-radius: 0;
+        padding: 1.5rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .action-section {
+        padding: 1.5rem;
+        border-radius: 0;
+    }
+
+    .time-grid {
+        grid-template-columns: 1fr;
+    }
+
+    }
+</style>
+
+<div class="delete-container">
+    <!-- En-tête de page -->
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="bi bi-trash3-fill"></i>
+            Supprimer Enregistrement
+            <span class="record-id">#@Model.ParkingRecordInfo.RecordId</span>
+        </h1>
+        <p class="page-subtitle">
+            Cette action est définitive et supprimera toutes les données associées à cet enregistrement
+        </p>
+    </div>
+
+    <!-- Messages d'erreur -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Bannière d'avertissement -->
+    <div class="warning-card">
+        <div class="warning-icon">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+        </div>
+        <h3 class="warning-title">⚠️ Action Irréversible</h3>
+        <p class="warning-text">
+            Vous êtes sur le point de supprimer définitivement cet enregistrement de stationnement.
+            Cette action ne peut pas être annulée et toutes les données associées seront perdues.
+        </p>
+        <div class="warning-details">
+            <i class="bi bi-info-circle me-2"></i>
+            Cette suppression affectera : historique, statistiques et données de facturation
+        </div>
+    </div>
+
+    <!-- Carte d'informations -->
+    <div class="info-card">
+        <div class="info-header">
+            <h3 class="info-title">
+                <i class="bi bi-card-checklist"></i>
+                Enregistrement à supprimer
+            </h3>
+        </div>
+
+        <div class="info-content">
+            <!-- Informations principales -->
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="bi bi-123"></i>
+                        ID Enregistrement
+                    </div>
+                    <div class="info-value">
+                        #@Model.ParkingRecordInfo.RecordId
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="bi bi-car-front"></i>
+                        Véhicule
+                    </div>
+                    <div class="info-value">
+                        <span class="license-plate">@Model.ParkingRecordInfo.LicensePlate</span>
+                        <span class="status-badge @(Model.ParkingRecordInfo.ExitTime.HasValue ? "status-completed" : "status-active")">
+                            @(Model.ParkingRecordInfo.ExitTime.HasValue ? "Terminé" : "En cours")
+                        </span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="bi bi-tag"></i>
+                        Type de véhicule
+                    </div>
+                    <div class="info-value">
+                        @Model.ParkingRecordInfo.VehicleType
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="bi bi-pin-map"></i>
+                        Place de parking
+                    </div>
+                    <div class="info-value">
+                        Place @Model.ParkingRecordInfo.SlotNumber
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section des horaires -->
+            <div class="time-section">
+                <h4 class="mb-3" style="color: #2d3748; font-weight: 600;">
+                    <i class="bi bi-clock-history me-2"></i>Détails du stationnement
+                </h4>
+
+                <div class="time-grid">
+                    <div class="time-card entry">
+                        <div class="time-label">
+                            <i class="bi bi-box-arrow-in-right text-success me-1"></i>
+                            Entrée
+                        </div>
+                        <div class="time-value">
+                            @Model.ParkingRecordInfo.EntryTime.ToString("dd/MM/yyyy")
+                        </div>
+                        <div class="time-value">
+                            @Model.ParkingRecordInfo.EntryTime.ToString("HH:mm:ss")
+                        </div>
+                    </div>
+
+                    <div class="time-card exit">
+                        <div class="time-label">
+                            <i class="bi bi-box-arrow-right @(Model.ParkingRecordInfo.ExitTime.HasValue ? "text-primary" : "text-warning") me-1"></i>
+                            Sortie
+                        </div>
+                        @if (Model.ParkingRecordInfo.ExitTime.HasValue)
+                        {
+                            <div class="time-value">
+                                @Model.ParkingRecordInfo.ExitTime.Value.ToString("dd/MM/yyyy")
+                            </div>
+                            <div class="time-value">
+                                @Model.ParkingRecordInfo.ExitTime.Value.ToString("HH:mm:ss")
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="time-value" style="color: #f59e0b;">
+                                En cours...
+                            </div>
+                            <div class="time-value" style="color: #94a3b8; font-size: 0.9rem;">
+                                Stationnement actif
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Durée totale -->
+            <div class="duration-highlight">
+                <div class="duration-label">
+                    <i class="bi bi-hourglass-split me-2"></i>
+                    Durée @(Model.ParkingRecordInfo.ExitTime.HasValue ? "totale" : "actuelle")
+                </div>
+                <div class="duration-value">
+                    @Model.ParkingRecordInfo.Duration
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section de confirmation -->
+    <div class="action-section">
+        <h3 class="action-title">
+            <i class="bi bi-shield-exclamation"></i>
+            Confirmation de suppression
+        </h3>
+
+        <p style="color: #64748b; margin-bottom: 1.5rem; line-height: 1.6;">
+            Veuillez confirmer que vous souhaitez supprimer définitivement cet enregistrement.
+            Cette action effacera toutes les données associées de la base de données.
+        </p>
+
+        <!-- Vérification de confirmation -->
+        <div class="confirmation-check">
+            <div class="checkbox-container">
+                <input type="checkbox" id="confirmDelete" class="checkbox-input" required>
+                <label for="confirmDelete" class="checkbox-label">
+                    Je confirme vouloir supprimer cet enregistrement
+                </label>
+            </div>
+            <p class="checkbox-note">
+                <i class="bi bi-info-circle me-1"></i>
+                Cochez cette case pour activer le bouton de suppression
+            </p>
+        </div>
+
+        <!-- Formulaire -->
+        <form method="post" id="deleteForm">
+            <input type="hidden" name="RecordId" value="@Model.ParkingRecordInfo.RecordId" />
+
+            <div class="action-buttons">
+                <button type="submit" class="btn btn-danger" id="deleteButton" disabled>
+                    <i class="bi bi-trash3-fill me-2"></i>
+                    Supprimer Définitivement
+                </button>
+                <a class="btn btn-outline-secondary" href="/ParkingRecords/ParkingRecords" role="button">
+                    <i class="bi bi-x-circle me-2"></i>
+                    Annuler et Retourner
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Gestion de la confirmation
+        document.addEventListener('DOMContentLoaded', function() {
+            const confirmCheckbox = document.getElementById('confirmDelete');
+            const deleteButton = document.getElementById('deleteButton');
+
+            if (confirmCheckbox && deleteButton) {
+                confirmCheckbox.addEventListener('change', function() {
+                    deleteButton.disabled = !this.checked;
+
+                    if (this.checked) {
+                        deleteButton.style.animation = 'pulse 1s infinite';
+                    } else {
+                        deleteButton.style.animation = 'none';
+                    }
+                });
+
+                // Ajouter l'animation CSS si nécessaire
+                const style = document.createElement('style');
+                style.textContent = `
+                    @@keyframes pulse {
+                        0% { transform: scale(1); }
+                        50% { transform: scale(1.05); }
+                        100% { transform: scale(1); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            // Confirmation finale avec SweetAlert avant soumission
+            const deleteForm = document.getElementById('deleteForm');
+            if (deleteForm) {
+                deleteForm.addEventListener('submit', async function(e) {
+                    e.preventDefault(); // Empêcher la soumission directe
+
+                    const result = await Swal.fire({
+                        title: 'DERNIÈRE CHANCE',
+                        html: `
+                            <div style="text-align: left; margin: 1rem 0;">
+                                <p style="font-weight: bold; margin-bottom: 1rem;">
+                                    Êtes-vous ABSOLUMENT SÛR de vouloir supprimer cet enregistrement ?
+                                </p>
+                                <div style="background: #fee2e2; padding: 1rem; border-radius: 8px; border-left: 4px solid #ef4444;">
+                                    <p style="margin: 0; color: #991b1b;">
+                                        <i class="bi bi-exclamation-triangle-fill"></i>
+                                        Cette action est définitive et irréversible !
+                                    </p>
+                                </div>
+                                <p style="margin-top: 1rem; color: #64748b;">
+                                    Enregistrement #@Model.ParkingRecordInfo.RecordId<br>
+                                    Véhicule: @Model.ParkingRecordInfo.LicensePlate
+                                </p>
+                            </div>
+                        `,
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Oui, supprimer définitivement',
+                        cancelButtonText: 'Annuler',
+                        confirmButtonColor: '#ef4444',
+                        cancelButtonColor: '#6b7280',
+                        reverseButtons: true,
+                        showClass: {
+                            popup: 'animate__animated animate__fadeInDown animate__faster'
+                        },
+                        hideClass: {
+                            popup: 'animate__animated animate__fadeOutUp animate__faster'
+                        },
+                        customClass: {
+                            confirmButton: 'btn btn-danger',
+                            cancelButton: 'btn btn-secondary'
+                        },
+                        buttonsStyling: false,
+                        allowOutsideClick: false,
+                        allowEscapeKey: false
+                    });
+
+                    if (result.isConfirmed) {
+                        // Afficher un indicateur de chargement
+                        deleteButton.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Suppression en cours...';
+                        deleteButton.disabled = true;
+
+                        // Animation de suppression
+                        document.querySelector('.delete-container').style.animation = 'fadeOut 0.5s ease';
+
+                        // Ajouter l'animation de fondu
+                        const fadeStyle = document.createElement('style');
+                        fadeStyle.textContent = `
+                            @@keyframes fadeOut {
+                                from { opacity: 1; transform: scale(1); }
+                                to { opacity: 0; transform: scale(0.95); }
+                            }
+                        `;
+                        document.head.appendChild(fadeStyle);
+
+                        // Soumettre le formulaire après confirmation
+                        setTimeout(() => {
+                            this.submit();
+                        }, 500);
+                    }
+                });
+            }
+
+            // Effet de secousse sur le bouton de suppression
+            if (deleteButton) {
+                deleteButton.addEventListener('mouseenter', function() {
+                    if (!this.disabled) {
+                        this.style.transform = 'scale(1.1)';
+                    }
+                });
+
+                deleteButton.addEventListener('mouseleave', function() {
+                    if (!this.disabled) {
+                        this.style.transform = 'scale(1)';
+                    }
+                });
+            }
+
+            // Animation pour la bannière d'avertissement
+            const warningCard = document.querySelector('.warning-card');
+            if (warningCard) {
+                setInterval(() => {
+                    warningCard.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        warningCard.style.transform = 'scale(1)';
+                    }, 200);
+                }, 4000);
+            }
+        });
+    </script>
+
+    <style>
+        /* Styles supplémentaires pour les animations */
+        .license-plate {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .license-plate:after {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: linear-gradient( to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100% );
+                transform: rotate(30deg);
+                animation: shine 3s infinite;
+            }
+
+        .duration-highlight {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .duration-highlight:before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+                animation: slide 3s infinite;
+            }
+
+        @@keyframes slide {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Effet de ligne rouge traversante */
+        .info-card {
+            position: relative;
+        }
+
+            .info-card:after {
+                content: 'SUPPRESSION';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotate(-45deg);
+                font-size: 4rem;
+                font-weight: 900;
+                color: rgba(239, 68, 68, 0.1);
+                pointer-events: none;
+                z-index: 1;
+                white-space: nowrap;
+            }
+
+        /* Effet sur le bouton de suppression */
+        .btn-danger:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+            .btn-danger:disabled:before {
+                display: none;
+            }
+
+        /* Styles pour SweetAlert */
+        .swal2-popup {
+            border-radius: 20px !important;
+            border: 2px solid #fee2e2;
+        }
+
+        .swal2-title {
+            color: #991b1b !important;
+            font-size: 1.5rem !important;
+        }
+
+        .swal2-icon {
+            border-color: #ef4444 !important;
+            color: #ef4444 !important;
+        }
+    </style>
+}

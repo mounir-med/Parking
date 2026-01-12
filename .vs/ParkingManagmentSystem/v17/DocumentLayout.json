@@ -1,0 +1,1129 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\dashboard\\fixcarts.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\dashboard\\fixcarts.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\payment\\success.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\payment\\success.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\cart\\getcartitems.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\cart\\getcartitems.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\payment\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\payment\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\dashboard\\admindashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\dashboard\\admindashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\payment\\checkout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\payment\\checkout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\parkingmanagmentsystem.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\parkingmanagmentsystem.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\payment\\confirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\payment\\confirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\payment\\confirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\payment\\confirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\parkingrecords.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\parkingrecords.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\parkingrecords.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\parkingrecords.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\dashboard\\admindashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\dashboard\\admindashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\dashboard\\userdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\dashboard\\userdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\dashboard\\userdashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\dashboard\\userdashboard.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\users.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\users.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\vehicles\\vehicles.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\vehicles\\vehicles.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\vehicles\\vehicles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\vehicles\\vehicles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\exit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\exit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\exit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\exit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\cart\\removeitem.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\cart\\removeitem.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\cart\\removeitem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\cart\\removeitem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\cart\\getcartitems.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\cart\\getcartitems.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\logout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\logout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\free.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\free.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\parkingslots.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\parkingslots.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\vehicles\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\vehicles\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\vehicles\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\vehicles\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\vehicles\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\vehicles\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\vehicles\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\vehicles\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\vehicles\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\vehicles\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\vehicles\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\vehicles\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\parkingslots.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\parkingslots.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\profile.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\profile.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\users\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\users\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\models\\passwordhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\models\\passwordhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\models\\userinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\models\\userinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingrecords\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingrecords\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\models\\parkingrecordinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\models\\parkingrecordinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\free.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\free.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\pages\\parkingslots\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\pages\\parkingslots\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\models\\parkingslotinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\models\\parkingslotinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|c:\\users\\pc\\source\\repos\\parkingmanagmentsystem\\parkingmanagmentsystem\\models\\vehicleinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F169EA4-5182-426C-B104-9FCAADE267C9}|ParkingManagmentSystem\\ParkingManagmentSystem.csproj|solutionrelative:parkingmanagmentsystem\\models\\vehicleinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FixCarts.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\FixCarts.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Dashboard\\FixCarts.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\FixCarts.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Dashboard\\FixCarts.cshtml.cs",
+              "ViewState": "AgIAAL4AAAAAAAAAAAAawMoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T23:45:16.915Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Success.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Success.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Payment\\Success.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Success.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Payment\\Success.cshtml",
+              "ViewState": "AgIAADIAAAAAAAAAAAAawD0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T23:03:52.223Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Checkout.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Checkout.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Payment\\Checkout.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Checkout.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Payment\\Checkout.cshtml.cs",
+              "ViewState": "AgIAADEBAAAAAAAAAAA9wDkBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T22:23:09.639Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AdminDashboard.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\AdminDashboard.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Dashboard\\AdminDashboard.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\AdminDashboard.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Dashboard\\AdminDashboard.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T17:00:30.065Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Checkout.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Checkout.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Payment\\Checkout.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Checkout.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Payment\\Checkout.cshtml",
+              "ViewState": "AgIAAAgBAAAAAAAAAAAAABQBAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T22:16:41.219Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GetCartItems.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Cart\\GetCartItems.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Cart\\GetCartItems.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Cart\\GetCartItems.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Cart\\GetCartItems.cshtml",
+              "ViewState": "AgIAAKIAAAAAAAAAAAAawK8AAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-03T22:27:10.766Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Confirmation.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Confirmation.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Payment\\Confirmation.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Confirmation.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Payment\\Confirmation.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T22:23:42.382Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ParkingManagmentSystem.csproj",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\ParkingManagmentSystem.csproj",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\ParkingManagmentSystem.csproj",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\ParkingManagmentSystem.csproj",
+              "RelativeToolTip": "ParkingManagmentSystem\\ParkingManagmentSystem.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-12-30T22:31:06.11Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Controllers\\CartController.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Controllers\\CartController.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T22:32:07.317Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Confirmation.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Confirmation.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Payment\\Confirmation.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Payment\\Confirmation.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Payment\\Confirmation.cshtml",
+              "ViewState": "AgIAAKQAAAAAAAAAAAAawNkAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T22:22:38.306Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAOoAAAAAAAAAAAAuwDgBAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T14:55:00.224Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AdminDashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\AdminDashboard.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Dashboard\\AdminDashboard.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\AdminDashboard.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Dashboard\\AdminDashboard.cshtml",
+              "ViewState": "AgIAAAEDAAAAAAAAAAAuwA8DAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T17:00:24.64Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ParkingRecords.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\ParkingRecords.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\ParkingRecords.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\ParkingRecords.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\ParkingRecords.cshtml",
+              "ViewState": "AgIAAPYCAAAAAAAAAAAqwAYDAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:45:13.247Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ParkingRecords.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\ParkingRecords.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\ParkingRecords.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\ParkingRecords.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\ParkingRecords.cshtml.cs",
+              "ViewState": "AgIAAPcAAAAAAAAAAAAqwAwBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:45:40.378Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "UserDashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\UserDashboard.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Dashboard\\UserDashboard.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\UserDashboard.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Dashboard\\UserDashboard.cshtml",
+              "ViewState": "AgIAAIsCAAAAAAAAAAAuwOoCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T17:01:28.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UserDashboard.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\UserDashboard.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Dashboard\\UserDashboard.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Dashboard\\UserDashboard.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Dashboard\\UserDashboard.cshtml.cs",
+              "ViewState": "AgIAABkBAAAAAAAAAAA+wDABAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T17:01:42.69Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Delete.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Delete.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Delete.cshtml",
+              "ViewState": "AgIAAFwDAAAAAAAAAAAuwD0DAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:50:00.33Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Users.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Users.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Users.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Users.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Users.cshtml.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAuwEgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T23:17:12.334Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Vehicles.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Vehicles.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Vehicles\\Vehicles.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Vehicles.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Vehicles\\Vehicles.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T14:42:30.997Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Vehicles.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Vehicles.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Vehicles\\Vehicles.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Vehicles.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Vehicles\\Vehicles.cshtml.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAuwGQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T14:43:26.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Login.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Login.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Login.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T23:11:13.406Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Login.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Login.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Login.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Login.cshtml",
+              "ViewState": "AgIAAPcAAAAAAAAAAAAIwEgBAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T23:09:47.546Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Exit.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Exit.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Exit.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Exit.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Exit.cshtml",
+              "ViewState": "AgIAANUDAAAAAAAAAAAAAOoDAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:47:52.683Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Details.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Details.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Details.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Details.cshtml",
+              "ViewState": "AgIAAAABAAAAAAAAAAAuwAgBAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:48:56.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Create.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Create.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Create.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Create.cshtml",
+              "ViewState": "AgIAAOsBAAAAAAAAAAAAAPwBAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:46:33.648Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Exit.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Exit.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Exit.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Exit.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Exit.cshtml.cs",
+              "ViewState": "AgIAAHwAAAAAAAAAAADwv44AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:48:06.186Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Create.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Create.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Create.cshtml.cs",
+              "ViewState": "AgIAAA8BAAAAAAAAAAAwwCsBAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:46:44.479Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "RemoveItem.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Cart\\RemoveItem.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Cart\\RemoveItem.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Cart\\RemoveItem.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Cart\\RemoveItem.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-03T22:28:06.419Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "RemoveItem.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Cart\\RemoveItem.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Cart\\RemoveItem.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Cart\\RemoveItem.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Cart\\RemoveItem.cshtml.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAADwv1cAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T22:28:11.468Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "GetCartItems.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Cart\\GetCartItems.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Cart\\GetCartItems.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Cart\\GetCartItems.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Cart\\GetCartItems.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T22:27:13.342Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Logout.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Logout.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Logout.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Logout.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Logout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T23:15:43.74Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Delete.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Delete.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Delete.cshtml",
+              "ViewState": "AgIAAMwAAAAAAAAAAAAIwN0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T23:36:04.327Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Edit.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Edit.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Edit.cshtml",
+              "ViewState": "AgIAABEBAAAAAAAAAAAIwBcBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T23:35:01.999Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Create.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Create.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Create.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Create.cshtml",
+              "ViewState": "AgIAAOwAAAAAAAAAAAAIwPkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T23:33:49.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Profile.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Profile.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Profile.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Profile.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAAAMEBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-01T11:34:33.134Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Users.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Users.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Users.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Users.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Users.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAO8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T23:17:01.19Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Delete.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Delete.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:08:08.347Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Free.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Free.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Free.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Free.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Free.cshtml",
+              "ViewState": "AgIAALwCAAAAAAAAAAAIwM8CAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:09:02.545Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Edit.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Edit.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:07:07.555Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Create.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Create.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Create.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Create.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAAAIwFwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:05:53.804Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "ParkingSlots.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\ParkingSlots.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\ParkingSlots.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\ParkingSlots.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\ParkingSlots.cshtml",
+              "ViewState": "AgIAAKkAAAAAAAAAAAAAAK0AAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T22:03:49.495Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Delete.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Vehicles\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Delete.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Vehicles\\Delete.cshtml",
+              "ViewState": "AgIAABwDAAAAAAAAAAAIwCYDAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T14:54:07.694Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Delete.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Delete.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Vehicles\\Delete.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Delete.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Vehicles\\Delete.cshtml.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAgwAUAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T14:54:26.69Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Edit.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Vehicles\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Edit.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Vehicles\\Edit.cshtml",
+              "ViewState": "AgIAAAIBAAAAAAAAAAAIwAoBAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T14:53:00.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Edit.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Edit.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Vehicles\\Edit.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Edit.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Vehicles\\Edit.cshtml.cs",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAIwN0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T14:53:20.057Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Vehicles\\Create.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Create.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Vehicles\\Create.cshtml.cs",
+              "ViewState": "AgIAAJEAAAAAAAAAAAAmwKEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T14:52:08.75Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Create.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Vehicles\\Create.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Vehicles\\Create.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Vehicles\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKICAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T14:51:36.226Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Logout.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Logout.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Logout.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Logout.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Logout.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T23:15:47.972Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Index.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAHsBAAAAAAAAAAAqwNABAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-01T11:38:33.726Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "ParkingSlots.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\ParkingSlots.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\ParkingSlots.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\ParkingSlots.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\ParkingSlots.cshtml.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAwwD0AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:04:33.308Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Delete.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Delete.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Delete.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Delete.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Delete.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T11:32:39.901Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Profile.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Profile.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Profile.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Profile.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Profile.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T11:34:47.035Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Edit.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Edit.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Edit.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Edit.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Edit.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T23:35:12.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Create.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Create.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Create.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T23:34:00.637Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "Register.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Register.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Register.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Register.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Register.cshtml.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAkwGcAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T23:12:11.129Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Register.cshtml",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\Users\\Register.cshtml",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\Users\\Register.cshtml",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\Users\\Register.cshtml",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAAIYAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T23:11:51.894Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Program.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Program.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Program.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T23:18:37.981Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "PasswordHelper.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\PasswordHelper.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Models\\PasswordHelper.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\PasswordHelper.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Models\\PasswordHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T23:08:55.874Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "UserInfo.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\UserInfo.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Models\\UserInfo.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\UserInfo.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Models\\UserInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T23:07:22.739Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "Delete.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Delete.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Delete.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Delete.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Delete.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:50:13.187Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "Details.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Details.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Details.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingRecords\\Details.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingRecords\\Details.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:49:16.993Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "ParkingRecordInfo.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\ParkingRecordInfo.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Models\\ParkingRecordInfo.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\ParkingRecordInfo.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Models\\ParkingRecordInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:20:38.559Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "Free.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Free.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Free.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Free.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Free.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:09:15.367Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "Delete.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Delete.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Delete.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Delete.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Delete.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:08:25.452Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "Edit.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Edit.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Edit.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Edit.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Edit.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:07:21.154Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Create.cshtml.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Pages\\ParkingSlots\\Create.cshtml.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Pages\\ParkingSlots\\Create.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:06:17.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "ParkingSlotInfo.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\ParkingSlotInfo.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Models\\ParkingSlotInfo.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\ParkingSlotInfo.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Models\\ParkingSlotInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T22:02:31.574Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\appsettings.json",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\appsettings.json",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\appsettings.json",
+              "RelativeToolTip": "ParkingManagmentSystem\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-30T15:06:02.295Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "VehicleInfo.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\VehicleInfo.cs",
+              "RelativeDocumentMoniker": "ParkingManagmentSystem\\Models\\VehicleInfo.cs",
+              "ToolTip": "C:\\Users\\PC\\source\\repos\\ParkingManagmentSystem\\ParkingManagmentSystem\\Models\\VehicleInfo.cs",
+              "RelativeToolTip": "ParkingManagmentSystem\\Models\\VehicleInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T14:35:23.266Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

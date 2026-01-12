@@ -1,0 +1,80 @@
+@page
+@model ParkingManagmentSystem.Pages.Dashboard.FixCartsModel
+@{
+    ViewData["Title"] = "Correction des Paniers";
+}
+
+<div class="container mt-4">
+    <h2>Correction des Paniers et Revenus</h2>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Informations de Debug</h5>
+                </div>
+                <div class="card-body">
+                    <pre style="white-space: pre-wrap; font-family: monospace; background: #f8f9fa; padding: 1rem; border-radius: 5px; max-height: 400px; overflow-y: auto;">@Model.DebugInfo</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Actions de Correction</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" class="mb-3">
+                        <input type="hidden" name="action" value="addColumn" />
+                        <button type="submit" class="btn btn-primary w-100 mb-2">
+                            <i class="bi bi-plus-circle me-2"></i>
+                            Ajouter Colonne TotalAmount
+                        </button>
+                    </form>
+                    
+                    <form method="post" class="mb-3">
+                        <input type="hidden" name="action" value="updateTotals" />
+                        <button type="submit" class="btn btn-success w-100 mb-2">
+                            <i class="bi bi-arrow-repeat me-2"></i>
+                            Mettre à Jour les Totaux
+                        </button>
+                    </form>
+                    
+                    <form method="post" class="mb-3">
+                        <input type="hidden" name="action" value="fixRevenues" />
+                        <button type="submit" class="btn btn-info w-100 mb-2">
+                            <i class="bi bi-calculator me-2"></i>
+                            Calculer les Revenus
+                        </button>
+                    </form>
+                    
+                    <form method="post" class="mb-3">
+                        <input type="hidden" name="action" value="fixPrices" />
+                        <button type="submit" class="btn btn-warning w-100 mb-2">
+                            <i class="bi bi-tools me-2"></i>
+                            Corriger les Prix Manquants
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            @if (!string.IsNullOrEmpty(Model.ActionResult))
+            {
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6>Résultat de l'Action</h6>
+                    </div>
+                    <div class="card-body">
+                        <pre style="white-space: pre-wrap; background: #e8f5e8; padding: 1rem; border-radius: 5px;">@Model.ActionResult</pre>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a href="/Dashboard/AdminDashboard" class="btn btn-primary">Retour au Dashboard</a>
+        <a href="/Dashboard/DebugRevenue" class="btn btn-secondary">Debug Revenus</a>
+    </div>
+</div>

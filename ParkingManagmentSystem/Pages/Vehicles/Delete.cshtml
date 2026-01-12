@@ -1,0 +1,1036 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.Vehicles.DeleteModel
+@{
+    ViewData["Title"] = "Supprimer Véhicule";
+}
+
+<div class="parking-container delete-container">
+    <!-- En-tête de page -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="title-section">
+                <div class="d-flex align-items-center">
+                    <div class="header-icon delete">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    <div>
+                        <h1>Supprimer un Véhicule</h1>
+                        <p class="text-muted">Action irréversible - Veuillez confirmer avec attention</p>
+                    </div>
+                </div>
+            </div>
+            <div class="action-section">
+                <a class="btn btn-outline-secondary btn-back" href="/Vehicles/Vehicles">
+                    <i class="bi bi-arrow-left"></i> Retour à la liste
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertes -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show alert-card" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-exclamation-octagon-fill me-3"></i>
+                <div>
+                    <strong>Erreur de suppression</strong>
+                    <div class="small">@Model.ErrorMessage</div>
+                </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+    }
+
+    <!-- Bannière d'avertissement -->
+    <div class="warning-banner">
+        <div class="warning-content">
+            <div class="warning-icon">
+                <i class="bi bi-exclamation-diamond-fill"></i>
+            </div>
+            <div class="warning-text">
+                <h4><i class="bi bi-shield-exclamation me-2"></i> Attention : Suppression définitive</h4>
+                <p class="mb-0">Cette action supprimera définitivement le véhicule du système. Cette opération est irréversible et peut affecter les statistiques et historiques.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carte de confirmation -->
+    <div class="confirmation-card">
+        <div class="card-header">
+            <h5><i class="bi bi-card-checklist me-2"></i> Vérification des informations</h5>
+            <p class="text-muted mb-0">Veuillez vérifier les informations du véhicule avant suppression</p>
+        </div>
+
+        <div class="card-body">
+            <!-- Informations principales -->
+            <div class="info-grid">
+                <div class="info-item critical">
+                    <div class="info-label">
+                        <i class="bi bi-tag"></i> ID du véhicule
+                    </div>
+                    <div class="info-value">
+                        <span class="badge bg-dark">#@Model.VehicleInfo.VehicleId</span>
+                    </div>
+                </div>
+
+                <div class="info-item critical">
+                    <div class="info-label">
+                        <i class="bi bi-123"></i> Plaque d'immatriculation
+                    </div>
+                    <div class="info-value license-plate">
+                        @Model.VehicleInfo.LicensePlate
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="bi bi-car-front"></i> Type de véhicule
+                    </div>
+                    <div class="info-value">
+                        <span class="badge @GetVehicleTypeBadgeClass(Model.VehicleInfo.VehicleType)">
+                            <i class="bi @GetVehicleTypeIcon(Model.VehicleInfo.VehicleType) me-1"></i>
+                            @Model.VehicleInfo.VehicleType
+                        </span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="bi bi-person"></i> Propriétaire
+                    </div>
+                    <div class="info-value">
+                        <div class="owner-display">
+                            <div class="owner-avatar">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+                            <div class="owner-info">
+                                <span class="owner-name">@Model.VehicleInfo.OwnerName</span>
+                                <small class="text-muted">Propriétaire enregistré</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations supplémentaires -->
+            <div class="additional-info mt-4">
+                <div class="section-title">
+                    <i class="bi bi-info-circle"></i>
+                    <h6>Informations de sécurité</h6>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <div class="info-box-icon">
+                                <i class="bi bi-calendar-x"></i>
+                            </div>
+                            <div class="info-box-content">
+                                <h6>Historique perdu</h6>
+                                <p class="mb-0">Toutes les données d'historique et statistiques associées seront définitivement supprimées.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <div class="info-box-icon">
+                                <i class="bi bi-file-earmark-x"></i>
+                            </div>
+                            <div class="info-box-content">
+                                <h6>Documents associés</h6>
+                                <p class="mb-0">Tous les documents et fichiers liés à ce véhicule seront également supprimés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklist de confirmation -->
+            <div class="confirmation-checklist mt-4">
+                <div class="section-title">
+                    <i class="bi bi-clipboard-check"></i>
+                    <h6>Checklist de confirmation</h6>
+                </div>
+                <div class="checklist-items">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="confirmIrreversible" required>
+                        <label class="form-check-label" for="confirmIrreversible">
+                            Je comprends que cette action est <strong>irréversible</strong> et ne peut pas être annulée
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="confirmBackup" required>
+                        <label class="form-check-label" for="confirmBackup">
+                            Je confirme avoir effectué une sauvegarde des données importantes si nécessaire
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="confirmResponsibility" required>
+                        <label class="form-check-label" for="confirmResponsibility">
+                            J'assume la responsabilité de cette suppression définitive
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="confirmNoActive" required>
+                        <label class="form-check-label" for="confirmNoActive">
+                            Je certifie que ce véhicule n'a <strong>aucune activité en cours</strong> dans le système
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulaire de suppression -->
+        <form method="post" class="needs-validation" id="deleteForm" novalidate>
+            <input type="hidden" name="VehicleId" value="@Model.VehicleInfo.VehicleId" />
+
+            <div class="card-footer">
+                <div class="action-section">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="security-notice">
+                            <i class="bi bi-shield-lock"></i>
+                            <small class="text-muted">Cette action nécessite une confirmation explicite</small>
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-outline-secondary btn-cancel" id="cancelBtn">
+                                <i class="bi bi-x-circle"></i> Annuler
+                            </button>
+                            <button type="submit" class="btn btn-danger btn-delete" id="deleteBtn" disabled>
+                                <i class="bi bi-trash-fill"></i> Confirmer la suppression
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Modal de confirmation finale -->
+    <div class="modal fade" id="finalConfirmationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <div class="modal-icon">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    <h5 class="modal-title">Dernière vérification</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="confirmation-message">
+                        <h6>Êtes-vous ABSOLUMENT sûr ?</h6>
+                        <p class="text-muted">
+                            Vous êtes sur le point de supprimer définitivement le véhicule
+                            <strong>@Model.VehicleInfo.LicensePlate</strong> appartenant à
+                            <strong>@Model.VehicleInfo.OwnerName</strong>.
+                        </p>
+                        <div class="alert alert-danger border-0 bg-danger bg-opacity-10">
+                            <div class="d-flex">
+                                <i class="bi bi-exclamation-octagon-fill me-2"></i>
+                                <div>
+                                    <strong>Cette action ne peut pas être annulée.</strong>
+                                    <div class="small">Toutes les données seront perdues de façon permanente.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label for="confirmationText" class="form-label">
+                                Tapez <strong>"SUPPRIMER @Model.VehicleInfo.LicensePlate"</strong> pour confirmer
+                            </label>
+                            <input type="text" class="form-control" id="confirmationText"
+                                   placeholder='Tapez "SUPPRIMER @Model.VehicleInfo.LicensePlate"'>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-arrow-left"></i> Revenir
+                    </button>
+                    <button type="button" class="btn btn-danger" id="finalDeleteBtn" disabled>
+                        <i class="bi bi-check-circle"></i> Supprimer définitivement
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section d'alternative -->
+    <div class="alternative-section mt-4">
+        <div class="alternative-card">
+            <div class="card-header">
+                <h6><i class="bi bi-lightbulb me-2"></i> Alternative recommandée</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="alternative-icon">
+                        <i class="bi bi-archive"></i>
+                    </div>
+                    <div class="alternative-content">
+                        <h6>Archivage au lieu de suppression</h6>
+                        <p class="mb-2">Envisagez d'archiver le véhicule plutôt que de le supprimer. Cela préservera l'historique tout en masquant le véhicule des vues actives.</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-archive"></i> En savoir plus sur l'archivage
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    private string GetVehicleTypeBadgeClass(string vehicleType)
+    {
+        switch (vehicleType?.ToLower())
+        {
+            case "voiture":
+                return "badge-car";
+            case "moto":
+                return "badge-moto";
+            case "camion":
+                return "badge-truck";
+            case "bus":
+                return "badge-bus";
+            default:
+                return "badge-default";
+        }
+    }
+
+    private string GetVehicleTypeIcon(string vehicleType)
+    {
+        switch (vehicleType?.ToLower())
+        {
+            case "voiture":
+                return "bi-car-front";
+            case "moto":
+                return "bi-bicycle";
+            case "camion":
+                return "bi-truck";
+            case "bus":
+                return "bi-bus-front";
+            default:
+                return "bi-car-front";
+        }
+    }
+}
+
+<style>
+    /* Variables CSS - Cohérent avec le design précédent */
+    :root {
+        --parking-primary: #4361ee;
+        --parking-secondary: #3a0ca3;
+        --parking-success: #4cc9f0;
+        --parking-danger: #f72585;
+        --parking-warning: #f8961e;
+        --parking-info: #4895ef;
+        --parking-light: #f8f9fa;
+        --parking-dark: #212529;
+        --parking-gray: #6c757d;
+        --parking-border: #e9ecef;
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+        --border-radius: 12px;
+        --transition: all 0.3s ease;
+        --delete-color: #f72585;
+        --delete-dark: #b5179e;
+    }
+
+    /* Structure principale */
+    .delete-container {
+        padding: 1.5rem;
+        background-color: #fef6f9;
+        min-height: calc(100vh - 60px);
+    }
+
+    /* En-tête de page */
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .header-icon.delete {
+        width: 56px;
+        height: 56px;
+        background: linear-gradient(135deg, var(--delete-color), var(--delete-dark));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .title-section h1 {
+        color: var(--parking-dark);
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .title-section .text-muted {
+        color: var(--parking-gray) !important;
+        font-size: 0.95rem;
+    }
+
+    /* Bouton retour */
+    .btn-back {
+        border-radius: 8px;
+        padding: 0.5rem 1.25rem;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    /* Bannière d'avertissement */
+    .warning-banner {
+        background: linear-gradient(135deg, rgba(247, 37, 133, 0.1), rgba(181, 23, 158, 0.1));
+        border: 2px solid rgba(247, 37, 133, 0.2);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        animation: pulse 2s infinite;
+    }
+
+    .warning-content {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .warning-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, var(--delete-color), var(--delete-dark));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .warning-text h4 {
+        color: var(--delete-dark);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .warning-text p {
+        color: var(--parking-dark);
+        line-height: 1.6;
+    }
+
+    /* Carte de confirmation */
+    .confirmation-card {
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        border: 2px solid rgba(247, 37, 133, 0.1);
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+
+        .confirmation-card .card-header {
+            background: linear-gradient(135deg, rgba(247, 37, 133, 0.05), rgba(247, 37, 133, 0.1));
+            border-bottom: 1px solid rgba(247, 37, 133, 0.2);
+            padding: 1.5rem 1.75rem;
+        }
+
+            .confirmation-card .card-header h5 i {
+                color: var(--delete-color);
+            }
+
+        .confirmation-card .card-body {
+            padding: 2rem 1.75rem;
+        }
+
+    /* Grille d'informations */
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .info-item {
+        padding: 1.25rem;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        border: 1px solid var(--parking-border);
+        transition: var(--transition);
+    }
+
+        .info-item.critical {
+            background-color: rgba(247, 37, 133, 0.05);
+            border-color: rgba(247, 37, 133, 0.2);
+            border-left: 4px solid var(--delete-color);
+        }
+
+        .info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow);
+        }
+
+    .info-label {
+        color: var(--parking-gray);
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .info-label i {
+            font-size: 1rem;
+        }
+
+    .info-value {
+        font-weight: 600;
+        color: var(--parking-dark);
+        font-size: 1.1rem;
+    }
+
+    .license-plate {
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+        letter-spacing: 1px;
+        color: var(--delete-color);
+        font-size: 1.2rem;
+    }
+
+    /* Affichage propriétaire */
+    .owner-display {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .owner-avatar {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--parking-primary), var(--parking-secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1rem;
+    }
+
+    .owner-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .owner-name {
+        font-weight: 600;
+        color: var(--parking-dark);
+    }
+
+    /* Badges */
+    .badge-car {
+        background-color: rgba(67, 97, 238, 0.1);
+        color: var(--parking-primary);
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+    }
+
+    .badge-moto {
+        background-color: rgba(248, 150, 30, 0.1);
+        color: var(--parking-warning);
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+    }
+
+    .badge-truck {
+        background-color: rgba(108, 117, 125, 0.1);
+        color: var(--parking-gray);
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+    }
+
+    .badge-bus {
+        background-color: rgba(157, 78, 221, 0.1);
+        color: #9d4edd;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+    }
+
+    /* Informations supplémentaires */
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--parking-border);
+    }
+
+        .section-title i {
+            color: var(--delete-color);
+            font-size: 1.1rem;
+        }
+
+        .section-title h6 {
+            color: var(--parking-dark);
+            font-weight: 600;
+            margin: 0;
+        }
+
+    .info-box {
+        display: flex;
+        gap: 1rem;
+        padding: 1.25rem;
+        background-color: #f8fafc;
+        border-radius: 10px;
+        border: 1px solid var(--parking-border);
+        height: 100%;
+    }
+
+    .info-box-icon {
+        width: 48px;
+        height: 48px;
+        background-color: rgba(247, 37, 133, 0.1);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--delete-color);
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .info-box-content h6 {
+        color: var(--parking-dark);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .info-box-content p {
+        color: var(--parking-gray);
+        font-size: 0.85rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    /* Checklist de confirmation */
+    .confirmation-checklist {
+        background-color: #f8fafc;
+        border-radius: 10px;
+        padding: 1.5rem;
+        border: 1px solid var(--parking-border);
+    }
+
+    .checklist-items {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .form-check {
+        padding: 1rem;
+        background-color: white;
+        border-radius: 8px;
+        border: 1px solid var(--parking-border);
+        transition: var(--transition);
+    }
+
+        .form-check:hover {
+            border-color: var(--delete-color);
+            background-color: rgba(247, 37, 133, 0.02);
+        }
+
+    .form-check-input:checked {
+        background-color: var(--delete-color);
+        border-color: var(--delete-color);
+    }
+
+    .form-check-input:focus {
+        border-color: var(--delete-color);
+        box-shadow: 0 0 0 0.25rem rgba(247, 37, 133, 0.25);
+    }
+
+    .form-check-label {
+        color: var(--parking-dark);
+        font-weight: 500;
+        line-height: 1.5;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    /* Actions */
+    .action-section {
+        padding: 1.5rem;
+    }
+
+    .security-notice {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--parking-gray);
+    }
+
+        .security-notice i {
+            color: var(--delete-color);
+        }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-cancel {
+        padding: 0.75rem 2rem;
+        border-radius: 8px;
+        font-weight: 500;
+        min-width: 140px;
+    }
+
+    .btn-delete {
+        padding: 0.75rem 2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        background-color: var(--delete-color);
+        border-color: var(--delete-color);
+        min-width: 200px;
+        transition: var(--transition);
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+        .btn-delete:not(:disabled) {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+            .btn-delete:not(:disabled):hover {
+                background-color: var(--delete-dark);
+                border-color: var(--delete-dark);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(247, 37, 133, 0.3);
+            }
+
+    /* Modal de confirmation */
+    .modal-content {
+        border-radius: var(--border-radius);
+        border: 2px solid rgba(247, 37, 133, 0.2);
+        overflow: hidden;
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, rgba(247, 37, 133, 0.05), rgba(247, 37, 133, 0.1));
+        padding: 1.5rem;
+    }
+
+    .modal-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--delete-color), var(--delete-dark));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+        margin-right: 1rem;
+    }
+
+    .modal-title {
+        color: var(--delete-dark);
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .modal-body {
+        padding: 2rem;
+    }
+
+    .confirmation-message h6 {
+        color: var(--parking-dark);
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    /* Alternative recommandée */
+    .alternative-section {
+        margin-top: 2rem;
+    }
+
+    .alternative-card {
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--parking-border);
+        overflow: hidden;
+    }
+
+        .alternative-card .card-header {
+            background-color: #f8fafc;
+            border-bottom: 1px solid var(--parking-border);
+            padding: 1.25rem 1.5rem;
+        }
+
+        .alternative-card .card-body {
+            padding: 1.5rem;
+        }
+
+    .alternative-icon {
+        width: 56px;
+        height: 56px;
+        background-color: rgba(67, 97, 238, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--parking-primary);
+        font-size: 1.5rem;
+        margin-right: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .alternative-content h6 {
+        color: var(--parking-dark);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Animations */
+    @@keyframes pulse {
+        0%
+
+    {
+        box-shadow: 0 0 0 0 rgba(247, 37, 133, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(247, 37, 133, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(247, 37, 133, 0);
+    }
+
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .delete-container
+
+    {
+        padding: 1rem;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .warning-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-cancel, .btn-delete {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .security-notice {
+        margin-bottom: 1rem;
+        justify-content: center;
+    }
+
+    .action-section > .d-flex {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .alternative-card .d-flex {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .alternative-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+
+    }
+
+    @@media (max-width: 576px) {
+        .header-icon.delete
+
+    {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+    }
+
+    .title-section h1 {
+        font-size: 1.5rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem 1rem;
+    }
+
+    .info-box {
+        flex-direction: column;
+    }
+
+    }
+</style>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteForm = document.getElementById('deleteForm');
+            const deleteBtn = document.getElementById('deleteBtn');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const checkboxes = document.querySelectorAll('.form-check-input');
+            const finalConfirmationModal = new bootstrap.Modal(document.getElementById('finalConfirmationModal'));
+            const confirmationText = document.getElementById('confirmationText');
+            const finalDeleteBtn = document.getElementById('finalDeleteBtn');
+            const expectedText = "SUPPRIMER @Model.VehicleInfo.LicensePlate";
+            let isFormValid = false;
+
+            // Vérifier toutes les checkboxes
+            function validateCheckboxes() {
+                const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+                deleteBtn.disabled = !allChecked;
+                isFormValid = allChecked;
+
+                // Animation
+                if (allChecked) {
+                    deleteBtn.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        deleteBtn.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            }
+
+            // Écouter les changements sur les checkboxes
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', validateCheckboxes);
+            });
+
+            // Bouton Annuler
+            cancelBtn.addEventListener('click', function() {
+                window.location.href = '/Vehicles/Vehicles';
+            });
+
+            // Bouton Supprimer - Ouvrir modal de confirmation finale
+            deleteBtn.addEventListener('click', function(e) {
+                if (!isFormValid) {
+                    e.preventDefault();
+
+                    // Animer les checkboxes non cochées
+                    checkboxes.forEach(checkbox => {
+                        if (!checkbox.checked) {
+                            const label = checkbox.closest('.form-check');
+                            label.style.animation = 'shake 0.5s';
+                            setTimeout(() => {
+                                label.style.animation = '';
+                            }, 500);
+                        }
+                    });
+
+                    return;
+                }
+
+                e.preventDefault();
+                finalConfirmationModal.show();
+            });
+
+            // Validation du texte de confirmation
+            confirmationText.addEventListener('input', function() {
+                const inputValue = this.value.trim().toUpperCase();
+                const expectedValue = expectedText.toUpperCase();
+
+                finalDeleteBtn.disabled = inputValue !== expectedValue;
+
+                if (inputValue === expectedValue) {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else {
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                }
+            });
+
+            // Bouton de suppression finale
+            finalDeleteBtn.addEventListener('click', function() {
+                if (confirmationText.value.trim().toUpperCase() === expectedText.toUpperCase()) {
+                    // Animation de chargement
+                    finalDeleteBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Suppression en cours...';
+                    finalDeleteBtn.disabled = true;
+
+                    // Soumettre le formulaire après un court délai pour l'animation
+                    setTimeout(() => {
+                        deleteForm.submit();
+                    }, 1500);
+                }
+            });
+
+            // Empêcher la soumission du formulaire si la modal n'est pas validée
+            deleteForm.addEventListener('submit', function(e) {
+                if (!isFormValid || confirmationText.value.trim().toUpperCase() !== expectedText.toUpperCase()) {
+                    e.preventDefault();
+                    finalConfirmationModal.show();
+                }
+            });
+
+            // Animation d'entrée
+            const infoItems = document.querySelectorAll('.info-item');
+            infoItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+
+            // Animation CSS pour le shake
+            const style = document.createElement('style');
+            style.textContent = `
+                @@keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                    20%, 40%, 60%, 80% { transform: translateX(5px); }
+                }
+
+                .is-valid {
+                    border-color: var(--parking-success) !important;
+                    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%234cc9f0' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+                }
+
+                .is-invalid {
+                    border-color: var(--parking-danger) !important;
+                    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23f72585'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23f72585' stroke='none'/%3e%3c/svg%3e");
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+}

@@ -1,0 +1,465 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Accueil - Parking Management System";
+}
+
+<div class="hero-section">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <div class="hero-content">
+                <h1 class="display-4 fw-bold mb-4">
+                    <span class="text-primary">Parking Management</span> System
+                </h1>
+                <p class="lead mb-4">
+                    Solution complète pour la gestion intelligente de votre parking.
+                    Optimisez l'utilisation des places, suivez les véhicules et simplifiez
+                    les opérations quotidiennes.
+                </p>
+                <div class="hero-stats row mb-5">
+                    <div class="col-md-4 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-number text-primary">24/7</div>
+                            <div class="stat-label">Surveillance</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-number text-success">99%</div>
+                            <div class="stat-label">Taux d'occupation</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-number text-warning">100%</div>
+                            <div class="stat-label">Sécurisé</div>
+                        </div>
+                    </div>
+                </div>
+                @if (HttpContext.Session.GetString("UserId") == null)
+                {
+                    <div class="d-flex gap-3">
+                        <a asp-page="/Users/Login" class="btn btn-primary btn-lg px-4">
+                            <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                        </a>
+                        <a asp-page="/Users/Register" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="fas fa-user-plus me-2"></i>S'inscrire
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex gap-3">
+                        <a asp-page="/Vehicles/Vehicles" class="btn btn-primary btn-lg px-4">
+                            <i class="fas fa-car me-2"></i>Gérer les véhicules
+                        </a>
+                        <a asp-page="/ParkingSlots/ParkingSlots" class="btn btn-outline-primary btn-lg px-4">
+                            <i class="fas fa-map-marker-alt me-2"></i>Voir les places
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="hero-image">
+                <div class="parking-visual">
+                    <div class="parking-grid">
+                        <div class="parking-row">
+                            <div class="parking-slot available"><i class="fas fa-car"></i></div>
+                            <div class="parking-slot occupied"><i class="fas fa-car"></i></div>
+                            <div class="parking-slot available"></div>
+                            <div class="parking-slot reserved"><i class="fas fa-star"></i></div>
+                        </div>
+                        <div class="parking-row">
+                            <div class="parking-slot occupied"><i class="fas fa-car"></i></div>
+                            <div class="parking-slot available"></div>
+                            <div class="parking-slot occupied"><i class="fas fa-car"></i></div>
+                            <div class="parking-slot available"></div>
+                        </div>
+                        <div class="parking-row">
+                            <div class="parking-slot reserved"><i class="fas fa-star"></i></div>
+                            <div class="parking-slot available"></div>
+                            <div class="parking-slot occupied"><i class="fas fa-car"></i></div>
+                            <div class="parking-slot available"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (HttpContext.Session.GetString("UserId") != null)
+{
+    <div class="quick-actions mt-5">
+        <h3 class="mb-4 text-center">Accès rapide</h3>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <a asp-page="/Vehicles/Vehicles" class="action-card">
+                    <div class="action-icon bg-primary">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h5>Véhicules</h5>
+                    <p>Gérer les véhicules enregistrés</p>
+                </a>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <a asp-page="/ParkingSlots/ParkingSlots" class="action-card">
+                    <div class="action-icon bg-success">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h5>Places de parking</h5>
+                    <p>Consulter la disponibilité</p>
+                </a>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <a asp-page="/ParkingRecords/ParkingRecords" class="action-card">
+                    <div class="action-icon bg-warning">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h5>Enregistrements</h5>
+                    <p>Historique des activités</p>
+                </a>
+            </div>
+            @if (HttpContext.Session.GetString("RoleName") == "Admin")
+            {
+                <div class="col-md-3 col-sm-6">
+                    <a asp-page="/Users/Users" class="action-card">
+                        <div class="action-icon bg-danger">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        <h5>Utilisateurs</h5>
+                        <p>Gérer les comptes</p>
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="col-md-3 col-sm-6">
+                    <a asp-page="/Users/Profile" class="action-card">
+                        <div class="action-icon bg-info">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h5>Mon profil</h5>
+                        <p>Informations personnelles</p>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<div class="features-section mt-5 pt-5">
+    <h3 class="text-center mb-5">Fonctionnalités principales</h3>
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h4>Gestion en temps réel</h4>
+                <p>Suivez l'occupation de votre parking en direct avec des mises à jour instantanées.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>Sécurité renforcée</h4>
+                <p>Système de surveillance et contrôle d'accès pour une sécurité optimale.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4>Rapports détaillés</h4>
+                <p>Générez des rapports d'utilisation et analysez les tendances d'occupation.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h4>Interface responsive</h4>
+                <p>Accédez au système depuis n'importe quel appareil, ordinateur, tablette ou mobile.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h4>Notifications</h4>
+                <p>Recevez des alertes pour les réservations, expirations et anomalies.</p>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h4>Configuration flexible</h4>
+                <p>Adaptez le système à vos besoins spécifiques avec des paramètres personnalisables.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        padding: 3rem 0;
+    }
+
+    .hero-content {
+        padding-right: 2rem;
+    }
+
+    .hero-image {
+        position: relative;
+    }
+
+    .parking-visual {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .parking-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2rem;
+        border-radius: var(--radius-md);
+        backdrop-filter: blur(10px);
+    }
+
+    .parking-row {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+    }
+
+    .parking-slot {
+        width: 70px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--dark-text);
+        position: relative;
+        transition: transform 0.3s ease;
+        box-shadow: var(--shadow-sm);
+    }
+
+        .parking-slot:hover {
+            transform: translateY(-5px);
+        }
+
+        .parking-slot.available {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .parking-slot.occupied {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .parking-slot.reserved {
+            background: var(--warning-color);
+            color: white;
+        }
+
+    .stat-card {
+        text-align: center;
+        padding: 1.5rem;
+        background: white;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-light);
+        transition: transform 0.3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: var(--dark-text);
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    .quick-actions {
+        padding: 2rem;
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--gray-light);
+    }
+
+    .action-card {
+        display: block;
+        text-align: center;
+        padding: 2rem 1rem;
+        background: white;
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        color: var(--dark-text);
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-sm);
+    }
+
+        .action-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            color: var(--primary-color);
+        }
+
+    .action-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: white;
+        font-size: 1.8rem;
+    }
+
+    .action-card h5 {
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .action-card p {
+        color: var(--dark-text);
+        opacity: 0.8;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    .features-section {
+        padding: 3rem 0;
+    }
+
+    .feature-card {
+        padding: 2rem;
+        background: white;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-light);
+        height: 100%;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--light-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: var(--primary-color);
+        font-size: 1.5rem;
+    }
+
+    .feature-card h4 {
+        color: var(--primary-dark);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .feature-card p {
+        color: var(--dark-text);
+        opacity: 0.8;
+        line-height: 1.6;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .btn-outline-primary {
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .hero-content {
+            padding-right: 0;
+            margin-bottom: 3rem;
+        }
+
+        .parking-slot {
+            width: 50px;
+            height: 70px;
+        }
+
+        .stat-card {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+        }
+
+        .action-card {
+            padding: 1.5rem 1rem;
+        }
+
+        .feature-card {
+            padding: 1.5rem;
+        }
+    }
+</style>

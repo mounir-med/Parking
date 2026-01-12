@@ -1,0 +1,583 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.Vehicles.VehiclesModel
+@{
+    ViewData["Title"] = "Gestion des Véhicules";
+}
+
+<div class="parking-container">
+    <!-- En-tête avec titre et actions -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="title-section">
+                <h1><i class="bi bi-car-front-fill"></i> Gestion des Véhicules</h1>
+                <p class="text-muted">Consultez et gérez tous les véhicules enregistrés dans le système</p>
+            </div>
+            <div class="action-section">
+                <a class="btn btn-primary btn-icon" href='/Vehicles/Create'>
+                    <i class="bi bi-plus-circle"></i> Nouveau Véhicule
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertes -->
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show alert-card" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-check-circle-fill me-3"></i>
+                <div>@Model.SuccessMessage</div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show alert-card" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-exclamation-triangle-fill me-3"></i>
+                <div>@Model.ErrorMessage</div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+    }
+
+    <!-- Carte principale avec le tableau -->
+    <div class="main-card">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Liste des Véhicules</h5>
+                <div class="table-actions">
+                    <div class="input-group search-box">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" placeholder="Rechercher un véhicule..." id="searchInput">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body table-responsive">
+            <table class="table table-hover" id="vehiclesTable">
+                <thead class="table-header">
+                    <tr>
+                        <th scope="col" class="sortable" data-sort="id">
+                            <div class="d-flex align-items-center">
+                                ID
+                                <i class="bi bi-arrow-down-up sort-icon ms-1"></i>
+                            </div>
+                        </th>
+                        <th scope="col" class="sortable" data-sort="plate">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-123 me-2"></i>
+                                Plaque d'immatriculation
+                            </div>
+                        </th>
+                        <th scope="col" class="sortable" data-sort="type">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-car-front me-2"></i>
+                                Type
+                            </div>
+                        </th>
+                        <th scope="col" class="sortable" data-sort="owner">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-person-fill me-2"></i>
+                                Propriétaire
+                            </div>
+                        </th>
+                        <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ListVehicles)
+                    {
+                        <tr class="table-row">
+                            <td class="fw-bold">#@item.VehicleId</td>
+                            <td>
+                                <div class="license-plate">
+                                    <span class="plate-text">@item.LicensePlate</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge vehicle-type-badge @GetVehicleTypeClass(item.VehicleType)">
+                                    @item.VehicleType
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-placeholder me-2">
+                                        <i class="bi bi-person-circle"></i>
+                                    </div>
+                                    <span>@item.OwnerName</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a class='btn btn-outline-primary btn-sm btn-action' href='/Vehicles/Edit?id=@item.VehicleId' title="Éditer">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a class='btn btn-outline-danger btn-sm btn-action' href='/Vehicles/Delete?id=@item.VehicleId' title="Supprimer">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (!Model.ListVehicles.Any())
+            {
+                <div class="empty-state">
+                    <i class="bi bi-car-front empty-icon"></i>
+                    <h5>Aucun véhicule enregistré</h5>
+                    <p class="text-muted">Commencez par ajouter un nouveau véhicule au système.</p>
+                    <a class="btn btn-primary mt-2" href='/Vehicles/Create'>
+                        <i class="bi bi-plus-circle"></i> Ajouter un véhicule
+                    </a>
+                </div>
+            }
+        </div>
+
+        <div class="card-footer">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="text-muted">
+                    <span id="vehicleCount">@Model.ListVehicles.Count()</span> véhicule(s) trouvé(s)
+                </div>
+                <div class="pagination-info">
+                    <!-- Pagination pourrait être ajoutée ici -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    private string GetVehicleTypeClass(string vehicleType)
+    {
+        switch (vehicleType?.ToLower())
+        {
+            case "voiture":
+            case "car":
+                return "badge-car";
+            case "moto":
+            case "motorbike":
+                return "badge-moto";
+            case "camion":
+            case "truck":
+                return "badge-truck";
+            case "utilitaire":
+            case "utility":
+                return "badge-utility";
+            default:
+                return "badge-default";
+        }
+    }
+}
+
+<style>
+    /* Variables CSS modernes */
+    :root {
+        --parking-primary: #4361ee;
+        --parking-secondary: #3a0ca3;
+        --parking-success: #4cc9f0;
+        --parking-danger: #f72585;
+        --parking-warning: #f8961e;
+        --parking-info: #4895ef;
+        --parking-light: #f8f9fa;
+        --parking-dark: #212529;
+        --parking-gray: #6c757d;
+        --parking-border: #e9ecef;
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+        --border-radius: 12px;
+        --transition: all 0.3s ease;
+    }
+
+    /* Styles principaux */
+    .parking-container {
+        padding: 1.5rem;
+        background-color: #f5f7fb;
+        min-height: calc(100vh - 60px);
+    }
+
+    /* En-tête de page */
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .title-section h1 {
+        color: var(--parking-dark);
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 0.25rem;
+    }
+
+        .title-section h1 i {
+            color: var(--parking-primary);
+            margin-right: 0.5rem;
+        }
+
+    .title-section .text-muted {
+        color: var(--parking-gray) !important;
+        font-size: 0.95rem;
+    }
+
+    /* Boutons */
+    .btn-primary {
+        background-color: var(--parking-primary);
+        border-color: var(--parking-primary);
+        border-radius: 8px;
+        padding: 0.5rem 1.25rem;
+        font-weight: 600;
+        transition: var(--transition);
+    }
+
+        .btn-primary:hover {
+            background-color: var(--parking-secondary);
+            border-color: var(--parking-secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow);
+        }
+
+    .btn-icon i {
+        margin-right: 0.5rem;
+    }
+
+    .btn-action {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+    }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+        }
+
+    /* Alertes */
+    .alert-card {
+        border-radius: var(--border-radius);
+        border: none;
+        box-shadow: var(--card-shadow);
+        margin-bottom: 1.5rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .alert-success {
+        background-color: rgba(76, 201, 240, 0.1);
+        color: #0a6c7c;
+        border-left: 4px solid var(--parking-success);
+    }
+
+    .alert-danger {
+        background-color: rgba(247, 37, 133, 0.1);
+        color: #9c1a5f;
+        border-left: 4px solid var(--parking-danger);
+    }
+
+    /* Carte principale */
+    .main-card {
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        border: none;
+        overflow: hidden;
+        transition: var(--transition);
+    }
+
+        .main-card:hover {
+            box-shadow: var(--card-shadow-hover);
+        }
+
+    .card-header {
+        background-color: white;
+        border-bottom: 1px solid var(--parking-border);
+        padding: 1.25rem 1.5rem;
+    }
+
+    .card-title {
+        color: var(--parking-dark);
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .card-footer {
+        background-color: #fafbfd;
+        border-top: 1px solid var(--parking-border);
+        padding: 1rem 1.5rem;
+        color: var(--parking-gray);
+        font-size: 0.9rem;
+    }
+
+    /* Tableau */
+    .table-header {
+        background-color: #f8fafc;
+        border-bottom: 2px solid var(--parking-border);
+    }
+
+        .table-header th {
+            font-weight: 600;
+            color: var(--parking-dark);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            padding: 1rem 0.75rem;
+            border-top: none;
+        }
+
+    .table-row {
+        transition: var(--transition);
+        border-bottom: 1px solid var(--parking-border);
+    }
+
+        .table-row:hover {
+            background-color: #f8fafc;
+        }
+
+        .table-row td {
+            padding: 1rem 0.75rem;
+            vertical-align: middle;
+        }
+
+    .sortable {
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .sort-icon {
+        color: var(--parking-gray);
+        font-size: 0.7rem;
+    }
+
+    /* Plaque d'immatriculation */
+    .license-plate {
+        display: inline-block;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border: 2px solid #dee2e6;
+        border-radius: 6px;
+        padding: 0.35rem 0.75rem;
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+        letter-spacing: 1px;
+        color: var(--parking-dark);
+    }
+
+    .plate-text {
+        font-size: 0.95rem;
+    }
+
+    /* Badges de type de véhicule */
+    .vehicle-type-badge {
+        padding: 0.35rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .badge-car {
+        background-color: rgba(67, 97, 238, 0.1);
+        color: var(--parking-primary);
+    }
+
+    .badge-moto {
+        background-color: rgba(248, 150, 30, 0.1);
+        color: var(--parking-warning);
+    }
+
+    .badge-truck {
+        background-color: rgba(108, 117, 125, 0.1);
+        color: var(--parking-gray);
+    }
+
+    .badge-utility {
+        background-color: rgba(72, 149, 239, 0.1);
+        color: var(--parking-info);
+    }
+
+    .badge-default {
+        background-color: rgba(233, 236, 239, 0.5);
+        color: var(--parking-gray);
+    }
+
+    /* Avatar placeholder */
+    .avatar-placeholder {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-color: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--parking-gray);
+    }
+
+    /* Barre de recherche */
+    .search-box {
+        width: 250px;
+    }
+
+        .search-box .input-group-text {
+            background-color: white;
+            border-right: none;
+            color: var(--parking-gray);
+        }
+
+        .search-box .form-control {
+            border-left: none;
+            padding-left: 0;
+        }
+
+            .search-box .form-control:focus {
+                box-shadow: none;
+                border-color: #ced4da;
+            }
+
+    /* État vide */
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: #dee2e6;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h5 {
+        color: var(--parking-gray);
+        margin-bottom: 0.5rem;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .parking-container
+
+    {
+        padding: 1rem;
+    }
+
+    .header-content {
+        flex-direction: column;
+    }
+
+    .action-section {
+        width: 100%;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .search-box {
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .table-actions {
+        width: 100%;
+    }
+
+    .card-header .d-flex {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+    .card-title {
+        margin-bottom: 1rem;
+    }
+
+    .table-responsive {
+        border: none;
+    }
+
+    .btn-action {
+        width: 32px;
+        height: 32px;
+    }
+
+    }
+</style>
+
+@section Scripts {
+    <script>
+        // Fonctionnalité de recherche
+        document.getElementById('searchInput')?.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#vehiclesTable tbody tr');
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Mettre à jour le compteur
+            const countElement = document.getElementById('vehicleCount');
+            if (countElement) {
+                countElement.textContent = visibleCount;
+            }
+        });
+
+        // Tri des colonnes
+        document.querySelectorAll('.sortable').forEach(header => {
+            header.addEventListener('click', function() {
+                const sortType = this.dataset.sort;
+                const icon = this.querySelector('.sort-icon');
+
+                // Basculer l'icône de tri
+                if (icon.classList.contains('bi-arrow-down-up')) {
+                    icon.classList.remove('bi-arrow-down-up');
+                    icon.classList.add('bi-arrow-up');
+                } else if (icon.classList.contains('bi-arrow-up')) {
+                    icon.classList.remove('bi-arrow-up');
+                    icon.classList.add('bi-arrow-down');
+                } else {
+                    icon.classList.remove('bi-arrow-down');
+                    icon.classList.add('bi-arrow-up');
+                }
+
+                // Ici, vous pourriez implémenter le tri des données
+                console.log(`Trier par: ${sortType}`);
+            });
+        });
+
+        // Animation de chargement des lignes
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('.table-row');
+            rows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateY(10px)';
+
+                setTimeout(() => {
+                    row.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    row.style.opacity = '1';
+                    row.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        });
+    </script>
+}

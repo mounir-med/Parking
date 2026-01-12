@@ -1,0 +1,1252 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.Dashboard.AdminDashboardModel
+@{
+    ViewData["Title"] = "Tableau de Bord Administrateur";
+}
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+        --success-gradient: linear-gradient(135deg, #06d6a0 0%, #118ab2 100%);
+        --warning-gradient: linear-gradient(135deg, #ff9e00 0%, #ff5400 100%);
+        --danger-gradient: linear-gradient(135deg, #ef476f 0%, #ff0054 100%);
+        --info-gradient: linear-gradient(135deg, #7209b7 0%, #4895ef 100%);
+        --dark-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        --stats-grid: #f8fafc;
+    }
+
+    .admin-dashboard {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+    }
+
+    .dashboard-header {
+        background: white;
+        border-radius: 0 0 24px 24px;
+        padding: 2rem 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+    }
+
+    .header-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .greeting-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .greeting-text h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+    }
+
+    .greeting-text p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    .stats-preview {
+        display: flex;
+        gap: 1rem;
+        background: white;
+        padding: 1rem 1.5rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-preview-item {
+        text-align: center;
+        padding: 0 1rem;
+        border-right: 1px solid #e2e8f0;
+    }
+
+        .stat-preview-item:last-child {
+            border-right: none;
+        }
+
+        .stat-preview-item .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1;
+        }
+
+        .stat-preview-item .label {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+    .main-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .stat-card-modern {
+        grid-column: span 3;
+        background: white;
+        border-radius: 20px;
+        padding: 1.75rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid #f1f5f9;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stat-card-modern:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: #e2e8f0;
+        }
+
+        .stat-card-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .stat-card-modern.users::before {
+            background: var(--primary-gradient);
+        }
+
+        .stat-card-modern.vehicles::before {
+            background: var(--success-gradient);
+        }
+
+        .stat-card-modern.parking::before {
+            background: var(--warning-gradient);
+        }
+
+        .stat-card-modern.occupancy::before {
+            background: var(--info-gradient);
+        }
+
+    .stat-icon-wrapper {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+    }
+
+        .stat-icon-wrapper.users {
+            background: linear-gradient(135deg, rgba(58, 12, 163, 0.1) 0%, rgba(67, 97, 238, 0.1) 100%);
+        }
+
+        .stat-icon-wrapper.vehicles {
+            background: linear-gradient(135deg, rgba(6, 214, 160, 0.1) 0%, rgba(17, 138, 178, 0.1) 100%);
+        }
+
+        .stat-icon-wrapper.parking {
+            background: linear-gradient(135deg, rgba(255, 158, 0, 0.1) 0%, rgba(255, 84, 0, 0.1) 100%);
+        }
+
+        .stat-icon-wrapper.occupancy {
+            background: linear-gradient(135deg, rgba(114, 9, 183, 0.1) 0%, rgba(72, 149, 239, 0.1) 100%);
+        }
+
+        .stat-icon-wrapper i {
+            font-size: 1.75rem;
+        }
+
+        .stat-icon-wrapper.users i {
+            color: #4361ee;
+        }
+
+        .stat-icon-wrapper.vehicles i {
+            color: #06d6a0;
+        }
+
+        .stat-icon-wrapper.parking i {
+            color: #ff9e00;
+        }
+
+        .stat-icon-wrapper.occupancy i {
+            color: #7209b7;
+        }
+
+    .stat-main-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        line-height: 1;
+    }
+
+        .stat-main-value.users {
+            color: #4361ee;
+        }
+
+        .stat-main-value.vehicles {
+            color: #06d6a0;
+        }
+
+        .stat-main-value.parking {
+            color: #ff9e00;
+        }
+
+        .stat-main-value.occupancy {
+            color: #7209b7;
+        }
+
+    .stat-label {
+        color: #64748b;
+        font-size: 0.9375rem;
+        margin-bottom: 0.75rem;
+        font-weight: 500;
+    }
+
+    .stat-details {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #f1f5f9;
+        font-size: 0.875rem;
+    }
+
+    .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .detail-item i {
+            font-size: 0.875rem;
+        }
+
+        .detail-item.admin i {
+            color: #4361ee;
+        }
+
+        .detail-item.user i {
+            color: #06d6a0;
+        }
+
+        .detail-item.free i {
+            color: #06d6a0;
+        }
+
+        .detail-item.occupied i {
+            color: #ef476f;
+        }
+
+    .today-stats-section {
+        grid-column: span 12;
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        margin-top: 1rem;
+    }
+
+    .today-stats-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+        .today-stats-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .today-stats-header h3 i {
+                color: #4361ee;
+            }
+
+    .today-date {
+        background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+    }
+
+    .today-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .today-stat-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-radius: 16px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: transform 0.3s ease;
+    }
+
+        .today-stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .today-stat-card.active {
+            border-left: 4px solid #ef476f;
+        }
+
+        .today-stat-card.entries {
+            border-left: 4px solid #06d6a0;
+        }
+
+        .today-stat-card.exits {
+            border-left: 4px solid #64748b;
+        }
+
+    .today-stat-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .today-stat-card.active .today-stat-icon {
+        background: linear-gradient(135deg, rgba(239, 71, 111, 0.1) 0%, rgba(255, 0, 84, 0.1) 100%);
+    }
+
+    .today-stat-card.entries .today-stat-icon {
+        background: linear-gradient(135deg, rgba(6, 214, 160, 0.1) 0%, rgba(17, 138, 178, 0.1) 100%);
+    }
+
+    .today-stat-card.exits .today-stat-icon {
+        background: linear-gradient(135deg, rgba(100, 116, 139, 0.1) 0%, rgba(148, 163, 184, 0.1) 100%);
+    }
+
+    .today-stat-icon i {
+        font-size: 1.5rem;
+    }
+
+    .today-stat-card.active .today-stat-icon i {
+        color: #ef476f;
+    }
+
+    .today-stat-card.entries .today-stat-icon i {
+        color: #06d6a0;
+    }
+
+    .today-stat-card.exits .today-stat-icon i {
+        color: #64748b;
+    }
+
+    .today-stat-content h4 {
+        font-size: 2.25rem;
+        font-weight: 800;
+        margin-bottom: 0.25rem;
+        line-height: 1;
+    }
+
+    .today-stat-card.active .today-stat-content h4 {
+        color: #ef476f;
+    }
+
+    .today-stat-card.entries .today-stat-content h4 {
+        color: #06d6a0;
+    }
+
+    .today-stat-card.exits .today-stat-content h4 {
+        color: #64748b;
+    }
+
+    .monthly-stats-section {
+        grid-column: span 12;
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        margin-top: 1.5rem;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+        .section-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .section-header h3 i {
+                color: #4361ee;
+            }
+
+    .month-selector {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .current-month {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+    }
+
+    .stats-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .monthly-stat-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.75rem;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+        .monthly-stat-card:hover {
+            border-color: #4361ee;
+            transform: translateY(-4px);
+        }
+
+        .monthly-stat-card.total {
+            border-top: 4px solid #4361ee;
+        }
+
+        .monthly-stat-card.today-revenue {
+            border-top: 4px solid #06d6a0;
+        }
+
+        .monthly-stat-card.month-revenue {
+            border-top: 4px solid #7209b7;
+        }
+
+    .monthly-stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        line-height: 1;
+    }
+
+    .monthly-stat-card.total .monthly-stat-value {
+        color: #4361ee;
+    }
+
+    .monthly-stat-card.today-revenue .monthly-stat-value {
+        color: #06d6a0;
+    }
+
+    .monthly-stat-card.month-revenue .monthly-stat-value {
+        color: #7209b7;
+    }
+
+    .monthly-stat-label {
+        color: #64748b;
+        font-size: 0.9375rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .revenue-currency {
+        font-size: 1rem;
+        color: #94a3b8;
+        margin-left: 0.25rem;
+    }
+
+    .recent-activities-section {
+        grid-column: span 8;
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        margin-top: 1.5rem;
+    }
+
+    .activities-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+        .activities-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .activities-header h3 i {
+                color: #ef476f;
+            }
+
+    .activity-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #f8fafc;
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .activity-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #06d6a0;
+        animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+        0%, 100%
+
+    {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    }
+
+    .activities-table-container {
+        overflow-x: auto;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .activities-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+    }
+
+        .activities-table thead {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .activities-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .activities-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .activities-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+            .activities-table tbody tr:hover {
+                background-color: #f8fafc;
+            }
+
+    .status-badge {
+        padding: 0.375rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .status-active {
+        background: linear-gradient(135deg, rgba(6, 214, 160, 0.1) 0%, rgba(6, 214, 160, 0.2) 100%);
+        color: #06d6a0;
+    }
+
+    .status-completed {
+        background: linear-gradient(135deg, rgba(100, 116, 139, 0.1) 0%, rgba(100, 116, 139, 0.2) 100%);
+        color: #475569;
+    }
+
+    .slot-badge {
+        background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(67, 97, 238, 0.2) 100%);
+        color: #4361ee;
+        padding: 0.375rem 0.75rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.8125rem;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin-right: 0.75rem;
+    }
+
+    .user-cell {
+        display: flex;
+        align-items: center;
+    }
+
+    .quick-access-section {
+        grid-column: span 4;
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        margin-top: 1.5rem;
+    }
+
+    .quick-access-header {
+        margin-bottom: 1.5rem;
+    }
+
+        .quick-access-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .quick-access-header h3 i {
+                color: #4361ee;
+            }
+
+    .quick-access-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .quick-access-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-radius: 16px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid transparent;
+    }
+
+        .quick-access-card:hover {
+            background: white;
+            border-color: #4361ee;
+            transform: translateX(4px);
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 8px 24px rgba(67, 97, 238, 0.15);
+        }
+
+    .quick-access-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .quick-access-card:nth-child(1) .quick-access-icon {
+        background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(67, 97, 238, 0.2) 100%);
+    }
+
+    .quick-access-card:nth-child(2) .quick-access-icon {
+        background: linear-gradient(135deg, rgba(6, 214, 160, 0.1) 0%, rgba(6, 214, 160, 0.2) 100%);
+    }
+
+    .quick-access-card:nth-child(3) .quick-access-icon {
+        background: linear-gradient(135deg, rgba(255, 158, 0, 0.1) 0%, rgba(255, 158, 0, 0.2) 100%);
+    }
+
+    .quick-access-card:nth-child(4) .quick-access-icon {
+        background: linear-gradient(135deg, rgba(114, 9, 183, 0.1) 0%, rgba(114, 9, 183, 0.2) 100%);
+    }
+
+    .quick-access-icon i {
+        font-size: 1.25rem;
+    }
+
+    .quick-access-card:nth-child(1) .quick-access-icon i {
+        color: #4361ee;
+    }
+
+    .quick-access-card:nth-child(2) .quick-access-icon i {
+        color: #06d6a0;
+    }
+
+    .quick-access-card:nth-child(3) .quick-access-icon i {
+        color: #ff9e00;
+    }
+
+    .quick-access-card:nth-child(4) .quick-access-icon i {
+        color: #7209b7;
+    }
+
+    .quick-access-content h4 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        color: #1e293b;
+    }
+
+    .quick-access-content p {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .empty-state {
+        padding: 3rem 1rem;
+        text-align: center;
+        background: #f8fafc;
+        border-radius: 16px;
+        border: 2px dashed #cbd5e1;
+    }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .empty-state h5 {
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: #94a3b8;
+            margin-bottom: 0;
+        }
+
+    @@media (max-width: 1200px) {
+        .stat-card-modern
+
+    {
+        grid-column: span 6;
+    }
+
+    .recent-activities-section,
+    .quick-access-section {
+        grid-column: span 12;
+    }
+
+    }
+
+    @@media (max-width: 768px) {
+        .stat-card-modern
+
+    {
+        grid-column: span 12;
+    }
+
+    .today-stats-grid,
+    .stats-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .greeting-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .stats-preview {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    }
+</style>
+
+<div class="admin-dashboard">
+    <!-- En-tête du dashboard -->
+    <div class="dashboard-header">
+        <div class="header-content">
+            <div class="greeting-section">
+                <div class="greeting-text">
+                    <h1><i class="fas fa-chart-line me-3"></i>Tableau de Bord Administrateur</h1>
+                    <p>Vue d'ensemble complète de votre système de parking</p>
+                </div>
+                <div class="stats-preview">
+                    <div class="stat-preview-item">
+                        <div class="value">@Model.TotalUsers</div>
+                        <div class="label">Utilisateurs</div>
+                    </div>
+                    <div class="stat-preview-item">
+                        <div class="value">@Model.TotalVehicles</div>
+                        <div class="label">Véhicules</div>
+                    </div>
+                    <div class="stat-preview-item">
+                        <div class="value">@Model.TotalParkingSlots</div>
+                        <div class="label">Places</div>
+                    </div>
+                    <div class="stat-preview-item">
+                        <div class="value">@Model.OccupancyRate%</div>
+                        <div class="label">Occupation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grille principale -->
+    <div class="main-grid">
+        <!-- Alertes -->
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-modern alert-danger alert-dismissible fade show" role="alert" style="grid-column: span 12;">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-exclamation-circle me-3 fs-4"></i>
+                    <div class="flex-grow-1">
+                        <strong>Attention !</strong> @Model.ErrorMessage
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+
+        <!-- Statistiques principales -->
+        <div class="stat-card-modern users">
+            <div class="stat-icon-wrapper users">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-main-value users">@Model.TotalUsers</div>
+            <div class="stat-label">Utilisateurs Totaux</div>
+            <div class="stat-details">
+                <div class="detail-item admin">
+                    <i class="fas fa-user-shield"></i>
+                    <span>@Model.AdminCount Admins</span>
+                </div>
+                <div class="detail-item user">
+                    <i class="fas fa-user"></i>
+                    <span>@Model.UserCount Users</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card-modern vehicles">
+            <div class="stat-icon-wrapper vehicles">
+                <i class="fas fa-car"></i>
+            </div>
+            <div class="stat-main-value vehicles">@Model.TotalVehicles</div>
+            <div class="stat-label">Véhicules Enregistrés</div>
+        </div>
+
+        <div class="stat-card-modern parking">
+            <div class="stat-icon-wrapper parking">
+                <i class="fas fa-parking"></i>
+            </div>
+            <div class="stat-main-value parking">@Model.TotalParkingSlots</div>
+            <div class="stat-label">Places de Parking</div>
+            <div class="stat-details">
+                <div class="detail-item free">
+                    <i class="fas fa-circle-check"></i>
+                    <span class="text-success">@Model.FreeSlots Libres</span>
+                </div>
+                <div class="detail-item occupied">
+                    <i class="fas fa-circle-xmark"></i>
+                    <span class="text-danger">@Model.OccupiedSlots Occupées</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card-modern occupancy">
+            <div class="stat-icon-wrapper occupancy">
+                <i class="fas fa-percentage"></i>
+            </div>
+            <div class="stat-main-value occupancy">@Model.OccupancyRate%</div>
+            <div class="stat-label">Taux d'Occupation</div>
+        </div>
+
+        <!-- Statistiques d'aujourd'hui -->
+        <div class="today-stats-section">
+            <div class="today-stats-header">
+                <h3><i class="fas fa-calendar-day"></i> Statistiques d'Aujourd'hui</h3>
+                <div class="today-date">
+                    @DateTime.Now.ToString("dddd, dd MMMM yyyy")
+                </div>
+            </div>
+            <div class="today-stats-grid">
+                <div class="today-stat-card active">
+                    <div class="today-stat-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="today-stat-content">
+                        <h4>@Model.ActiveRecords</h4>
+                        <p class="text-muted mb-0">Stationnements Actifs</p>
+                    </div>
+                </div>
+
+                <div class="today-stat-card entries">
+                    <div class="today-stat-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div class="today-stat-content">
+                        <h4>@Model.TodayEntries</h4>
+                        <p class="text-muted mb-0">Entrées Aujourd'hui</p>
+                    </div>
+                </div>
+
+                <div class="today-stat-card exits">
+                    <div class="today-stat-icon">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <div class="today-stat-content">
+                        <h4>@Model.TodayExits</h4>
+                        <p class="text-muted mb-0">Sorties Aujourd'hui</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistiques mensuelles -->
+        <div class="monthly-stats-section">
+            <div class="section-header">
+                <h3><i class="fas fa-calendar-alt"></i> Statistiques du Mois</h3>
+                <div class="month-selector">
+                    <div class="current-month">
+                        @DateTime.Now.ToString("MMMM yyyy")
+                    </div>
+                </div>
+            </div>
+            <div class="stats-cards-grid">
+                <div class="monthly-stat-card total">
+                    <div class="monthly-stat-value">@Model.TotalRecordsThisMonth</div>
+                    <div class="monthly-stat-label">Total des Enregistrements</div>
+                </div>
+
+                <div class="monthly-stat-card today-revenue">
+                    <div class="monthly-stat-value">@Model.TodayRevenue<span class="revenue-currency">MAD</span></div>
+                    <div class="monthly-stat-label">Revenus Aujourd'hui</div>
+                </div>
+
+                <div class="monthly-stat-card month-revenue">
+                    <div class="monthly-stat-value">@Model.MonthRevenue<span class="revenue-currency">MAD</span></div>
+                    <div class="monthly-stat-label">Revenus du Mois</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activités récentes -->
+        <div class="recent-activities-section">
+            <div class="activities-header">
+                <h3><i class="fas fa-history"></i> Activités Récentes</h3>
+                <div class="activity-indicator">
+                    <span class="activity-dot"></span>
+                    En temps réel
+                </div>
+            </div>
+
+            @if (Model.RecentActivities.Count > 0)
+            {
+                <div class="activities-table-container">
+                    <table class="activities-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Véhicule</th>
+                                <th>Place</th>
+                                <th>Utilisateur</th>
+                                <th>Entrée</th>
+                                <th>Sortie</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var activity in Model.RecentActivities)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">#@activity.RecordId</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-car me-2 text-primary"></i>
+                                            <strong>@activity.LicensePlate</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="slot-badge">@activity.SlotNumber</span>
+                                    </td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="user-avatar">
+                                                @activity.UserName.Substring(0, 1).ToUpper()
+                                            </div>
+                                            <span>@activity.UserName</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        @activity.EntryTime.ToString("dd/MM HH:mm")
+                                    </td>
+                                    <td class="text-nowrap">
+                                        @if (activity.ExitTime.HasValue)
+                                        {
+                                            @activity.ExitTime.Value.ToString("dd/MM HH:mm")
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (activity.ExitTime.HasValue)
+                                        {
+                                            <span class="status-badge status-completed">
+                                                <i class="fas fa-check-circle"></i>
+                                                Terminé
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge status-active">
+                                                <i class="fas fa-spinner fa-pulse"></i>
+                                                En cours
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="fas fa-history"></i>
+                    <h5>Aucune activité récente</h5>
+                    <p>Les activités apparaîtront ici lorsqu'elles seront disponibles</p>
+                </div>
+            }
+        </div>
+
+        <!-- Accès rapide -->
+        <div class="quick-access-section">
+            <div class="quick-access-header">
+                <h3><i class="fas fa-bolt"></i> Accès Rapide</h3>
+            </div>
+            <div class="quick-access-grid">
+                <a href="/Users/Users" class="quick-access-card">
+                    <div class="quick-access-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="quick-access-content">
+                        <h4>Gérer Utilisateurs</h4>
+                        <p>Administration des comptes utilisateurs</p>
+                    </div>
+                </a>
+
+                <a href="/Vehicles/Vehicles" class="quick-access-card">
+                    <div class="quick-access-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="quick-access-content">
+                        <h4>Gérer Véhicules</h4>
+                        <p>Gestion du parc automobile</p>
+                    </div>
+                </a>
+
+                <a href="/ParkingSlots/ParkingSlots" class="quick-access-card">
+                    <div class="quick-access-icon">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <div class="quick-access-content">
+                        <h4>Gérer Places</h4>
+                        <p>Configuration des places de parking</p>
+                    </div>
+                </a>
+
+                <a href="/ParkingRecords/ParkingRecords" class="quick-access-card">
+                    <div class="quick-access-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="quick-access-content">
+                        <h4>Enregistrements</h4>
+                        <p>Consultation de l'historique complet</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation d'entrée des cartes
+            const cards = document.querySelectorAll('.stat-card-modern, .today-stat-card, .monthly-stat-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+
+            // Animation des chiffres (compteurs)
+            function animateCounter(element, finalValue, duration = 2000) {
+                const startValue = 0;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+                    const elapsedTime = currentTime - startTime;
+                    const progress = Math.min(elapsedTime / duration, 1);
+
+                    const currentValue = Math.floor(progress * finalValue);
+                    element.textContent = currentValue;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        element.textContent = finalValue;
+                    }
+                }
+
+                requestAnimationFrame(updateCounter);
+            }
+
+            // Animer les principaux compteurs
+            setTimeout(() => {
+                const counters = document.querySelectorAll('.stat-main-value');
+                counters.forEach(counter => {
+                    const value = parseInt(counter.textContent);
+                    if (!isNaN(value)) {
+                        animateCounter(counter, value, 1500);
+                    }
+                });
+            }, 500);
+
+            // Mettre à jour l'heure en temps réel
+            function updateTime() {
+                const now = new Date();
+                const timeElement = document.querySelector('.today-date');
+                if (timeElement) {
+                    const options = {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    };
+                    timeElement.textContent = now.toLocaleDateString('fr-FR', options);
+                }
+            }
+
+            updateTime();
+            setInterval(updateTime, 60000);
+
+            // Effet de survol amélioré pour les tableaux
+            document.querySelectorAll('.activities-table tbody tr').forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.01)';
+                    this.style.transition = 'transform 0.2s ease';
+                    this.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                });
+
+                row.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+
+            // Rafraîchissement automatique des données
+            let refreshInterval = setInterval(() => {
+                // Simuler une mise à jour des données en temps réel
+                const activeIndicator = document.querySelector('.activity-dot');
+                if (activeIndicator) {
+                    activeIndicator.style.animation = 'none';
+                    setTimeout(() => {
+                        activeIndicator.style.animation = 'pulse 2s infinite';
+                    }, 10);
+                }
+
+                // Afficher une notification de mise à jour
+                const updateNotification = document.createElement('div');
+                updateNotification.className = 'position-fixed bottom-3 end-3 alert alert-info alert-dismissible fade show';
+                updateNotification.style.zIndex = '9999';
+                updateNotification.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-sync-alt fa-spin me-2"></i>
+                        <span>Mise à jour des données...</span>
+                    </div>
+                `;
+
+                // Seulement pour la démo - dans la réalité, on ferait une requête AJAX
+                setTimeout(() => {
+                    if (updateNotification.parentNode) {
+                        updateNotification.remove();
+                    }
+                }, 2000);
+
+            }, 30000); // Toutes les 30 secondes
+
+            // Effet de parallaxe sur le header
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const header = document.querySelector('.dashboard-header');
+                if (header) {
+                    header.style.transform = `translateY(${scrolled * 0.1}px)`;
+                }
+            });
+        });
+    </script>
+}

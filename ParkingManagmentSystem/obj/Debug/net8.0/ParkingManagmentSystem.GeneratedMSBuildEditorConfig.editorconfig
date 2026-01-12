@@ -1,0 +1,181 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = ParkingManagmentSystem
+build_property.RootNamespace = ParkingManagmentSystem
+build_property.ProjectDir = C:\Users\PC\source\repos\ParkingManagmentSystem\ParkingManagmentSystem\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\PC\source\repos\ParkingManagmentSystem\ParkingManagmentSystem
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Cart/GetCartItems.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2FydFxHZXRDYXJ0SXRlbXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Cart/RemoveItem.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2FydFxSZW1vdmVJdGVtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Dashboard/AdminDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkXEFkbWluRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Dashboard/DebugRevenue.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkXERlYnVnUmV2ZW51ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Dashboard/FixCarts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkXEZpeENhcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Dashboard/UserDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkXFVzZXJEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingRecords/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1JlY29yZHNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingRecords/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1JlY29yZHNcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingRecords/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1JlY29yZHNcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingRecords/Exit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1JlY29yZHNcRXhpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingRecords/ParkingRecords.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1JlY29yZHNcUGFya2luZ1JlY29yZHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingSlots/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1Nsb3RzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingSlots/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1Nsb3RzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingSlots/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1Nsb3RzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingSlots/Free.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1Nsb3RzXEZyZWUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/ParkingSlots/ParkingSlots.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGFya2luZ1Nsb3RzXFBhcmtpbmdTbG90cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Payment/Checkout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF5bWVudFxDaGVja291dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Payment/CheckTables.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF5bWVudFxDaGVja1RhYmxlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Payment/Confirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF5bWVudFxDb25maXJtYXRpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Payment/Debug.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF5bWVudFxEZWJ1Zy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Payment/Success.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF5bWVudFxTdWNjZXNzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Users/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlcnNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Users/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlcnNcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Users/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlcnNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Users/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlcnNcTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Users/Logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlcnNcTG9nb3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Users/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlcnNcUHJvZmlsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Users/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlcnNcUmVnaXN0ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Users/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlcnNcVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Vehicles/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVmVoaWNsZXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Vehicles/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVmVoaWNsZXNcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Vehicles/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVmVoaWNsZXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Vehicles/Vehicles.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVmVoaWNsZXNcVmVoaWNsZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/PC/source/repos/ParkingManagmentSystem/ParkingManagmentSystem/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-dnjb7u320l

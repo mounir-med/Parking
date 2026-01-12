@@ -1,0 +1,293 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingSlots.ParkingSlotsModel
+@{
+    ViewData["Title"] = "Gestion des Places de Parking";
+}
+
+<!-- En-tête amélioré -->
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 fw-bold text-gray-800">Gestion des Places de Parking</h1>
+            <p class="text-muted">Visualisez et gérez l'ensemble des places de stationnement</p>
+        </div>
+        <a class="btn btn-primary btn-lg shadow-sm d-flex align-items-center" href='/ParkingSlots/Create'>
+            <i class="bi bi-plus-circle me-2"></i>Nouvelle Place
+        </a>
+    </div>
+
+    <!-- Alertes avec animations améliorées -->
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-3 shadow-sm d-flex align-items-center" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <div>@Model.SuccessMessage</div>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show mt-3 shadow-sm d-flex align-items-center" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <div>@Model.ErrorMessage</div>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Cartes de statistiques améliorées -->
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-start border-primary border-4 shadow-sm h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-primary text-uppercase mb-1">
+                                Total Places
+                            </div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">@Model.TotalSlots</div>
+                            <div class="text-xs text-muted">Capacité totale</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-p-square-fill text-primary fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-start border-success border-4 shadow-sm h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-success text-uppercase mb-1">
+                                Places Libres
+                            </div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">@Model.FreeSlots</div>
+                            <div class="text-xs text-muted">Disponibles maintenant</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-check-circle-fill text-success fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-start border-danger border-4 shadow-sm h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-danger text-uppercase mb-1">
+                                Places Occupées
+                            </div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">@Model.OccupiedSlots</div>
+                            <div class="text-xs text-muted">En utilisation</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-x-circle-fill text-danger fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-start border-info border-4 shadow-sm h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-info text-uppercase mb-1">
+                                Taux d'occupation
+                            </div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">@Model.OccupancyRate%</div>
+                            <div class="progress mt-2" style="height: 6px;">
+                                <div class="progress-bar bg-info" role="progressbar"
+                                     style="width: @Model.OccupancyRate%"
+                                     aria-valuenow="@Model.OccupancyRate"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-bar-chart-fill text-info fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tableau avec design moderne -->
+    <div class="card shadow-lg border-0 rounded-lg overflow-hidden">
+        <div class="card-header bg-gradient-primary text-white py-3">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-table me-2"></i>Liste des Places de Parking</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">ID</th>
+                            <th>Numéro de Place</th>
+                            <th>Statut</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ListParkingSlots)
+                        {
+                            <tr class="hover-shadow">
+                                <td class="ps-4 fw-semibold text-muted">#@item.SlotId</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <i class="bi bi-p-circle-fill fs-5 text-secondary"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold fs-5">@item.SlotNumber</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (item.IsOccupied)
+                                    {
+                                        <span class="badge bg-danger bg-gradient rounded-pill px-3 py-2 d-inline-flex align-items-center">
+                                            <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem"></i>
+                                            Occupé
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success bg-gradient rounded-pill px-3 py-2 d-inline-flex align-items-center">
+                                            <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem"></i>
+                                            Libre
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group" role="group">
+                                        <a class="btn btn-outline-primary btn-sm rounded-start d-flex align-items-center"
+                                           href='/ParkingSlots/Edit?id=@item.SlotId'>
+                                            <i class="bi bi-pencil me-1"></i>
+                                        </a>
+                                        <a class="btn btn-outline-danger btn-sm d-flex align-items-center"
+                                           href='/ParkingSlots/Delete?id=@item.SlotId'>
+                                            <i class="bi bi-trash me-1"></i>
+                                        </a>
+                                        @if (item.IsOccupied)
+                                        {
+                                            <a class="btn btn-warning btn-sm rounded-end d-flex align-items-center"
+                                               href='/ParkingSlots/Free?id=@item.SlotId'>
+                                                <i class="bi bi-arrow-clockwise me-1"></i>Libérer
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-outline-secondary btn-sm rounded-end" disabled>
+                                                <i class="bi bi-arrow-clockwise me-1"></i>Libérer
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-muted">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Affichage de <strong>@Model.ListParkingSlots.Count</strong> places
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">
+                        <span class="badge bg-success me-2">Libre</span>
+                        <span class="badge bg-danger me-2">Occupé</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styles CSS additionnels -->
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+        --success-gradient: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+        --danger-gradient: linear-gradient(135deg, #e74a3b 0%, #be2617 100%);
+        --info-gradient: linear-gradient(135deg, #36b9cc 0%, #258391 100%);
+    }
+
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.15) !important;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(78, 115, 223, 0.05);
+        transform: scale(1.002);
+        transition: all 0.2s ease;
+    }
+
+    .bg-gradient-primary {
+        background: var(--primary-gradient);
+    }
+
+    .bg-gradient-success {
+        background: var(--success-gradient);
+    }
+
+    .bg-gradient-danger {
+        background: var(--danger-gradient);
+    }
+
+    .bg-gradient-info {
+        background: var(--info-gradient);
+    }
+
+    .border-start {
+        border-left-width: 4px !important;
+    }
+
+    .btn-group .btn {
+        border-radius: 0.375rem;
+        margin-right: 0.25rem;
+    }
+
+        .btn-group .btn:first-child {
+            border-top-left-radius: 0.375rem;
+            border-bottom-left-radius: 0.375rem;
+        }
+
+        .btn-group .btn:last-child {
+            border-top-right-radius: 0.375rem;
+            border-bottom-right-radius: 0.375rem;
+            margin-right: 0;
+        }
+
+    .hover-shadow:hover {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    .progress {
+        border-radius: 10px;
+        background-color: #eaecf4;
+    }
+
+    .progress-bar {
+        border-radius: 10px;
+    }
+</style>

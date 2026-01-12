@@ -1,0 +1,780 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingRecords.ParkingRecordsModel
+@{
+    ViewData["Title"] = "Enregistrements de Parking";
+}
+
+<!-- Styles personnalisés -->
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --success-gradient: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+        --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --dark-bg: #1a1d29;
+        --card-bg: #ffffff;
+        --sidebar-bg: #2c2f3e;
+        --hover-bg: #f8f9fa;
+    }
+
+    body {
+        background-color: #f5f7fb;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .page-header {
+        background: var(--primary-gradient);
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    }
+
+    .stat-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        height: 100%;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            z-index: 2;
+        }
+
+        .stat-card.active:before {
+            background: var(--primary-gradient);
+        }
+
+        .stat-card.entries:before {
+            background: var(--success-gradient);
+        }
+
+        .stat-card.exits:before {
+            background: var(--info-gradient);
+        }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.9;
+    }
+
+    .card-title {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #6c757d;
+        font-weight: 600;
+    }
+
+    .card-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0.5rem 0;
+    }
+
+    .filter-card {
+        background: var(--card-bg);
+        border: 1px solid #eef2f7;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 2px solid #eef2f7;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+    .table-container {
+        background: var(--card-bg);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        margin-top: 1.5rem;
+    }
+
+    .table-header {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 1.25rem;
+        margin: 0;
+    }
+
+    .table {
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .table thead th {
+            background-color: #f8fafc;
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            padding: 1rem 1.25rem;
+        }
+
+        .table tbody td {
+            padding: 1.25rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+            .table tbody tr:hover {
+                background-color: #f8fafc;
+                transform: scale(1.002);
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            }
+
+    .badge {
+        padding: 0.35em 0.65em;
+        font-weight: 600;
+        border-radius: 8px;
+        font-size: 0.85em;
+    }
+
+    .btn {
+        border-radius: 10px;
+        padding: 0.5rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-sm {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.875rem;
+    }
+
+    .btn-primary {
+        background: var(--primary-gradient);
+        border: none;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+    .btn-success {
+        background: var(--success-gradient);
+        border: none;
+    }
+
+    .btn-warning {
+        background: var(--warning-gradient);
+        border: none;
+        color: white;
+    }
+
+    .cart-btn {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        border-radius: 12px;
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .cart-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+    .alert {
+        border-radius: 12px;
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #94a3b8;
+    }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+    .status-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 0.5rem;
+    }
+
+    .status-active {
+        background-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .status-completed {
+        background-color: #64748b;
+        box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.2);
+    }
+
+    .license-plate {
+        background: #f1f5f9;
+        padding: 0.25rem 0.75rem;
+        border-radius: 8px;
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        letter-spacing: 1px;
+        border: 2px solid #e2e8f0;
+    }
+
+    .duration-cell {
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header
+
+    {
+        padding: 1.5rem;
+    }
+
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .table-responsive {
+        border-radius: 12px;
+    }
+
+    }
+</style>
+
+<!-- En-tête de page -->
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="h2 mb-2"><i class="bi bi-car-front-fill me-2"></i>Enregistrements de Parking</h1>
+            <p class="mb-0 opacity-75">Gérez les entrées et sorties de véhicules en temps réel</p>
+        </div>
+        <div class="position-relative">
+            <button type="button" class="cart-btn position-relative" title="Mon Panier" onclick="showCart()">
+                <i class="bi bi-cart3 me-2" style="font-size: 1.25rem;"></i>
+                Panier
+                @if (Model.CartItemsCount > 0)
+                {
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartBadge">
+                        @Model.CartItemsCount
+                        <span class="visually-hidden">articles dans le panier</span>
+                    </span>
+                }
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Bouton d'action principal -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <a class='btn btn-primary' href='/ParkingRecords/Create'>
+        <i class="bi bi-plus-circle me-2"></i>Nouvelle Entrée
+    </a>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @Model.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+</div>
+
+<!-- Cartes de statistiques -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="stat-card active">
+            <div class="card-body text-center">
+                <div class="stat-icon text-primary">
+                    <i class="bi bi-car-front"></i>
+                </div>
+                <h5 class="card-title">Véhicules Garés</h5>
+                <h2 class="card-value text-primary">@Model.ActiveRecords</h2>
+                <p class="text-muted mb-0">Actuellement dans le parking</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card entries">
+            <div class="card-body text-center">
+                <div class="stat-icon text-success">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                </div>
+                <h5 class="card-title">Entrées Aujourd'hui</h5>
+                <h2 class="card-value text-success">@Model.TodayEntries</h2>
+                <p class="text-muted mb-0">Depuis minuit</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card exits">
+            <div class="card-body text-center">
+                <div class="stat-icon text-info">
+                    <i class="bi bi-box-arrow-right"></i>
+                </div>
+                <h5 class="card-title">Sorties Aujourd'hui</h5>
+                <h2 class="card-value text-info">@Model.TodayExits</h2>
+                <p class="text-muted mb-0">Depuis minuit</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filtres -->
+<div class="filter-card mb-4">
+    <h5 class="mb-3"><i class="bi bi-funnel me-2"></i>Filtres</h5>
+    <form method="get">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Statut</label>
+                <select class="form-select" name="status" onchange="this.form.submit()">
+                    <option value="all" selected="@(Model.FilterStatus == "all")">Tous les statuts</option>
+                    <option value="active" selected="@(Model.FilterStatus == "active")">En cours</option>
+                    <option value="completed" selected="@(Model.FilterStatus == "completed")">Terminés</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Date spécifique</label>
+                <input type="date" class="form-control" name="date" value="@Model.FilterDate" onchange="this.form.submit()">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">&nbsp;</label>
+                <a href="/ParkingRecords/ParkingRecords" class="btn btn-outline-secondary d-block">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Réinitialiser
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Tableau des enregistrements en cours -->
+<div class="table-container mb-5">
+    <h3 class="table-header d-flex align-items-center">
+        <i class="bi bi-clock-history me-3"></i>
+        Enregistrements en cours
+        <span class="badge bg-light text-dark ms-2">@Model.ListActiveRecords.Count()</span>
+    </h3>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Plaque</th>
+                    <th>Type</th>
+                    <th>Place</th>
+                    <th>Heure d'Entrée</th>
+                    <th>Durée</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ListActiveRecords)
+                {
+                    <tr>
+                        <td class="fw-semibold text-muted">#@item.RecordId</td>
+                        <td>
+                            <span class="license-plate">@item.LicensePlate</span>
+                            <span class="status-indicator status-active ms-2"></span>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark">
+                                <i class="bi bi-car-front me-1"></i>@item.VehicleType
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary">@item.SlotNumber</span>
+                        </td>
+                        <td>
+                            <div>@item.EntryTime.ToString("dd/MM/yyyy")</div>
+                            <small class="text-muted">@item.EntryTime.ToString("HH:mm")</small>
+                        </td>
+                        <td class="duration-cell">
+                            <span class="text-primary fw-bold">@item.Duration</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a class='btn btn-warning btn-sm' href='/ParkingRecords/Exit?id=@item.RecordId'>
+                                    <i class="bi bi-box-arrow-right me-1"></i>Sortie
+                                </a>
+                                <a class='btn btn-outline-primary btn-sm' href='/ParkingRecords/Details?id=@item.RecordId'>
+                                    <i class="bi bi-eye me-1"></i>Détails
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.ListActiveRecords.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            <i class="bi bi-car-front text-muted"></i>
+                            <h5 class="text-muted mb-2">Aucun véhicule garé</h5>
+                            <p class="text-muted">Toutes les places sont actuellement libres</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Historique -->
+<div class="table-container">
+    <h3 class="table-header d-flex align-items-center">
+        <i class="bi bi-archive me-3"></i>
+        Historique des enregistrements
+        <span class="badge bg-light text-dark ms-2">@Model.ListCompletedRecords.Count()</span>
+    </h3>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Plaque</th>
+                    <th>Type</th>
+                    <th>Place</th>
+                    <th>Entrée</th>
+                    <th>Sortie</th>
+                    <th>Durée</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ListCompletedRecords)
+                {
+                    <tr>
+                        <td class="fw-semibold text-muted">#@item.RecordId</td>
+                        <td>
+                            <span class="license-plate">@item.LicensePlate</span>
+                            <span class="status-indicator status-completed ms-2"></span>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark">
+                                <i class="bi bi-car-front me-1"></i>@item.VehicleType
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">@item.SlotNumber</span>
+                        </td>
+                        <td>
+                            <div>@item.EntryTime.ToString("dd/MM/yyyy")</div>
+                            <small class="text-muted">@item.EntryTime.ToString("HH:mm")</small>
+                        </td>
+                        <td>
+                            @if (item.ExitTime.HasValue)
+                            {
+                                <div>@item.ExitTime.Value.ToString("dd/MM/yyyy")</div>
+                                <small class="text-muted">@item.ExitTime.Value.ToString("HH:mm")</small>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">En attente</span>
+                            }
+                        </td>
+                        <td class="duration-cell">
+                            <span class="fw-bold">@item.Duration</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a class='btn btn-outline-primary btn-sm' href='/ParkingRecords/Details?id=@item.RecordId'>
+                                    <i class="bi bi-eye me-1"></i>Détails
+                                </a>
+                                <a class='btn btn-outline-danger btn-sm' href='/ParkingRecords/Delete?id=@item.RecordId'>
+                                    <i class="bi bi-trash me-1"></i>Supprimer
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.ListCompletedRecords.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            <i class="bi bi-archive text-muted"></i>
+                            <h5 class="text-muted mb-2">Aucun historique</h5>
+                            <p class="text-muted">Aucun enregistrement terminé trouvé</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function showCart() {
+            fetch('/Cart/GetCartItems')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.items.length === 0) {
+                        Swal.fire({
+                            icon: 'info',
+                            title: 'Panier vide',
+                            text: 'Votre panier est vide pour le moment.',
+                            confirmButtonColor: '#667eea',
+                            background: '#f8fafc',
+                            color: '#334155'
+                        });
+                        return;
+                    }
+
+                    let cartHTML = `
+                        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                            <table class="table table-hover">
+                                <thead style="position: sticky; top: 0; background: #f8fafc; z-index: 1;">
+                                    <tr>
+                                        <th>Plaque</th>
+                                        <th>Place</th>
+                                        <th>Entrée</th>
+                                        <th>Prix</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+
+                    data.items.forEach(item => {
+                        cartHTML += `
+                            <tr>
+                                <td><strong>${item.vehiclePlate}</strong></td>
+                                <td><span class="badge bg-info">${item.slotNumber}</span></td>
+                                <td><small class="text-muted">${item.entryTime}</small></td>
+                                <td><strong class="text-primary">${item.totalPrice.toFixed(2)} DH</strong></td>
+                                <td>
+                                    <button class="btn btn-outline-danger btn-sm" onclick="removeFromCart(${item.cartItemId})">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>`;
+                    });
+
+                    cartHTML += `
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background: #f1f5f9;">
+                                        <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                                        <td colspan="2"><strong class="text-primary">${data.totalAmount.toFixed(2)} DH</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>`;
+
+                    Swal.fire({
+                        title: '<i class="bi bi-cart3 me-2"></i>Mon Panier',
+                        html: cartHTML,
+                        width: '800px',
+                        showCancelButton: true,
+                        confirmButtonText: '<i class="bi bi-credit-card me-2"></i> Procéder au paiement',
+                        cancelButtonText: '<i class="bi bi-x-circle me-2"></i> Fermer',
+                        confirmButtonColor: '#10b981',
+                        cancelButtonColor: '#64748b',
+                        customClass: {
+                            popup: 'swal-cart-popup'
+                        },
+                        background: '#ffffff',
+                        color: '#334155'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = '/Payment/Checkout';
+                        }
+                    });
+                })
+                .catch(error => {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Erreur',
+                        text: 'Impossible de charger le panier.',
+                        confirmButtonColor: '#ef4444',
+                        background: '#f8fafc',
+                        color: '#334155'
+                    });
+                    console.error('Erreur:', error);
+                });
+        }
+
+        function removeFromCart(cartItemId) {
+            Swal.fire({
+                title: 'Êtes-vous sûr?',
+                text: "Voulez-vous retirer cet article du panier?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Oui, retirer',
+                cancelButtonText: 'Annuler',
+                background: '#ffffff',
+                color: '#334155'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch(`/Cart/RemoveItem?id=${cartItemId}`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Erreur réseau');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Retiré!',
+                                text: 'L\'article a été retiré du panier.',
+                                timer: 1500,
+                                showConfirmButton: false,
+                                background: '#ffffff',
+                                color: '#334155'
+                            }).then(() => {
+                                const badge = document.getElementById('cartBadge');
+                                if (badge) {
+                                    const count = parseInt(badge.textContent) - 1;
+                                    if (count > 0) {
+                                        badge.textContent = count;
+                                    } else {
+                                        badge.parentElement.remove();
+                                    }
+                                }
+                                showCart();
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Erreur',
+                                text: data.message || 'Impossible de retirer l\'article.',
+                                confirmButtonColor: '#ef4444',
+                                background: '#ffffff',
+                                color: '#334155'
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Erreur de connexion',
+                            text: 'Une erreur est survenue lors de la suppression.',
+                            confirmButtonColor: '#ef4444',
+                            background: '#ffffff',
+                            color: '#334155'
+                        });
+                        console.error('Erreur complète:', error);
+                    });
+                }
+            });
+        }
+
+        // Animation des cartes au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.stat-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('animate__animated', 'animate__fadeInUp');
+            });
+        });
+    </script>
+
+    <style>
+        .swal-cart-popup {
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .swal2-title {
+            color: #334155 !important;
+            font-weight: 600 !important;
+        }
+
+        .swal2-html-container {
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .swal2-confirm, .swal2-cancel {
+            border-radius: 10px !important;
+            padding: 0.75rem 1.5rem !important;
+            font-weight: 600 !important;
+        }
+    </style>
+}

@@ -1,0 +1,409 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Parking Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Ajout des icônes Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2a5c82;
+            --primary-dark: #1e4564;
+            --secondary-color: #00a8cc;
+            --accent-color: #00d4aa;
+            --light-bg: #f8fafc;
+            --dark-text: #2d3748;
+            --gray-light: #e2e8f0;
+            --gray-medium: #cbd5e0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .navbar {
+            padding: 0.8rem 0;
+            border-bottom: none !important;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            transition: all 0.3s ease;
+        }
+
+            .navbar-brand:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: translateY(-1px);
+            }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.2rem;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                color: white !important;
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 1rem;
+                right: 1rem;
+                height: 2px;
+                background: var(--accent-color);
+                transform: scaleX(0);
+                transition: transform 0.3s ease;
+            }
+
+            .nav-link:hover::after {
+                transform: scaleX(1);
+            }
+
+        /* Dropdown */
+        .dropdown-menu {
+            border: none;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            margin-top: 0.5rem;
+            padding: 0.5rem 0;
+            min-width: 220px;
+            background: white;
+        }
+
+        .dropdown-item {
+            padding: 0.75rem 1.5rem;
+            color: var(--dark-text);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+            .dropdown-item:hover {
+                background-color: var(--light-bg);
+                color: var(--primary-color);
+                padding-left: 2rem;
+            }
+
+        .dropdown-divider {
+            margin: 0.5rem 0;
+            border-color: var(--gray-light);
+        }
+
+        /* User badge in navbar */
+        .badge.bg-primary {
+            background: var(--accent-color) !important;
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 0.7em;
+            padding: 0.25em 0.75em;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+            border-radius: 20px;
+        }
+
+        /* Main content */
+        .container {
+            max-width: 1400px;
+            padding: 2rem 1.5rem;
+        }
+
+        main {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem !important;
+            box-shadow: var(--shadow-md);
+            margin-top: 1.5rem;
+            min-height: calc(100vh - 280px);
+            border: 1px solid var(--gray-light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8) !important;
+            border-top: none !important;
+            margin-top: 3rem;
+            padding: 1.5rem 0 !important;
+        }
+
+            footer a {
+                color: var(--accent-color) !important;
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.2s ease;
+            }
+
+                footer a:hover {
+                    color: white !important;
+                    text-decoration: underline;
+                }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .navbar-collapse
+
+        {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-top: 0.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-link {
+            color: var(--dark-text) !important;
+            margin: 0.2rem 0;
+        }
+
+            .nav-link::after {
+                display: none;
+            }
+
+        .navbar-brand {
+            font-size: 1.3rem;
+        }
+
+        main {
+            padding: 1.5rem !important;
+        }
+
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-medium);
+            border-radius: 4px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: var(--secondary-color);
+            }
+
+        /* Toggler button */
+        .navbar-toggler {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+
+        /* Login/Register buttons */
+        .navbar-nav:last-child .nav-link {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            margin-left: 0.5rem;
+        }
+
+            .navbar-nav:last-child .nav-link:hover {
+                background: rgba(255, 255, 255, 0.25);
+            }
+
+        /* Page titles */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-page="/Index">
+                    <i class="fas fa-parking"></i>
+                    <span>Parking Management</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-2" asp-area="" asp-page="/Index">
+                                <i class="fas fa-home"></i>
+                                <span>Accueil</span>
+                            </a>
+                        </li>
+
+                        @if (Context.Session.GetString("UserId") != null)
+                        {
+                            @if (Context.Session.GetString("RoleName") == "Admin")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link d-flex align-items-center gap-2" asp-area="" asp-page="/Dashboard/AdminDashboard">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                        <span>Dashboard Admin</span>
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" asp-area="" asp-page="/Dashboard/UserDashboard">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            }
+
+                            
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" asp-area="" asp-page="/Vehicles/Vehicles">
+                                    <i class="fas fa-car"></i>
+                                    <span>Véhicules</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" asp-area="" asp-page="/ParkingRecords/ParkingRecords">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <span>Enregistrements</span>
+                                </a>
+                            </li>
+
+                            @if (Context.Session.GetString("RoleName") == "Admin")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link d-flex align-items-center gap-2" asp-area="" asp-page="/ParkingSlots/ParkingSlots">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Places de Parking</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link d-flex align-items-center gap-2" asp-area="" asp-page="/Users/Users">
+                                        <i class="fas fa-users-cog"></i>
+                                        <span>Utilisateurs</span>
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        @if (Context.Session.GetString("UserId") != null)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="d-flex flex-column align-items-start">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-user-circle"></i>
+                                            <span>@Context.Session.GetString("FullName")</span>
+                                            <span class="badge bg-primary">@Context.Session.GetString("RoleName")</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2" href="/Users/Profile">
+                                            <i class="fas fa-user"></i>
+                                            <span>Mon Profil</span>
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2 text-danger" href="/Users/Logout">
+                                            <i class="fas fa-sign-out-alt"></i>
+                                            <span>Déconnexion</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" asp-area="" asp-page="/Users/Login">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    <span>Connexion</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2" asp-area="" asp-page="/Users/Register">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Inscription</span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="mb-2 mb-md-0">
+                &copy; 2025 - Parking Management System
+            </div>
+            <div class="d-flex gap-3">
+                <a asp-area="" asp-page="/Privacy">Confidentialité</a>
+                <a asp-area="" asp-page="/Terms">Conditions d'utilisation</a>
+                <a asp-area="" asp-page="/Help">Aide & Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

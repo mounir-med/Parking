@@ -1,0 +1,1037 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingRecords.ExitModel
+@{
+    ViewData["Title"] = "Enregistrer une Sortie";
+}
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --success-gradient: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+        --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --danger-gradient: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        --hover-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        min-height: 100vh;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .exit-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .page-header {
+        background: var(--danger-gradient);
+        border-radius: 20px 20px 0 0;
+        padding: 2.5rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.2);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+        .page-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .page-header:after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .page-subtitle {
+        font-size: 1rem;
+        opacity: 0.9;
+        font-weight: 400;
+    }
+
+    .record-id {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+        margin-left: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .alert {
+        border-radius: 12px;
+        border: none;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+    }
+
+    .alert-danger {
+        background: #fee2e2;
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+    }
+
+    .main-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .warning-header {
+        background: var(--warning-gradient);
+        padding: 1.5rem 2rem;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        animation: pulseWarning 2s infinite;
+    }
+
+    @@keyframes pulseWarning {
+        0%
+
+    {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 1;
+    }
+
+    }
+
+    .warning-icon {
+        font-size: 1.5rem;
+    }
+
+    .warning-text {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .info-grid {
+        padding: 2rem;
+    }
+
+    .info-section {
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #f0f4f8;
+    }
+
+    .section-icon {
+        width: 36px;
+        height: 36px;
+        background: var(--primary-gradient);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .info-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 1.25rem;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+        .info-item:hover {
+            border-color: #e2e8f0;
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+    .info-label {
+        font-size: 0.875rem;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .info-value {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+    }
+
+    .license-plate-badge {
+        background: #2d3748;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        letter-spacing: 2px;
+        font-size: 1.1rem;
+        display: inline-block;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .slot-badge {
+        background: var(--info-gradient);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: inline-block;
+        box-shadow: 0 4px 6px rgba(79, 172, 254, 0.2);
+    }
+
+    .duration-display {
+        background: var(--warning-gradient);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        text-align: center;
+        animation: pulseDuration 2s infinite;
+        box-shadow: 0 8px 25px rgba(240, 147, 251, 0.2);
+        margin: 1.5rem 0;
+    }
+
+    @@keyframes pulseDuration {
+        0%
+
+    {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+    }
+
+    .duration-label {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .duration-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        font-family: 'Courier New', monospace;
+    }
+
+    .duration-note {
+        font-size: 0.875rem;
+        opacity: 0.8;
+        margin-top: 0.5rem;
+    }
+
+    .time-display {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+
+    .time-card {
+        background: white;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1.5rem;
+        min-width: 200px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+        .time-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .time-card.entry {
+            border-color: #10b981;
+            border-left: 5px solid #10b981;
+        }
+
+        .time-card.exit {
+            border-color: #ef4444;
+            border-left: 5px solid #ef4444;
+        }
+
+    .time-label {
+        font-size: 0.875rem;
+        color: #718096;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .time-value {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+        font-family: 'Courier New', monospace;
+    }
+
+    .time-date {
+        font-size: 1rem;
+        color: #4a5568;
+        margin-top: 0.5rem;
+    }
+
+    .arrow-container {
+        display: flex;
+        align-items: center;
+        color: #64748b;
+        font-size: 1.5rem;
+    }
+
+    .exit-form {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: var(--card-shadow);
+        margin-top: 2rem;
+    }
+
+    .form-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .form-subtitle {
+        color: #64748b;
+        font-size: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 2rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+
+    .datetime-wrapper {
+        position: relative;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .form-control {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f8fafc;
+        width: 100%;
+        font-family: 'Courier New', monospace;
+    }
+
+        .form-control:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+    .datetime-icon {
+        position: absolute;
+        right: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #718096;
+        pointer-events: none;
+    }
+
+    .time-suggestion {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .suggestion-btn {
+        background: #f1f5f9;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        color: #4a5568;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .suggestion-btn:hover {
+            background: white;
+            border-color: #cbd5e0;
+            transform: translateY(-2px);
+        }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 3rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+        min-width: 200px;
+    }
+
+    .btn-success {
+        background: var(--success-gradient);
+        color: white;
+    }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(66, 230, 149, 0.3);
+        }
+
+    .btn-outline-secondary {
+        background: white;
+        border: 2px solid #e2e8f0;
+        color: #4a5568;
+    }
+
+        .btn-outline-secondary:hover {
+            border-color: #cbd5e0;
+            background: #f7fafc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+    .btn-danger {
+        background: var(--danger-gradient);
+        color: white;
+    }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+        }
+
+    .confirmation-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .confirmation-content {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        max-width: 500px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideIn 0.3s ease;
+    }
+
+    @@keyframes slideIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .confirmation-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .confirmation-text {
+        color: #64748b;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .confirmation-details {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .confirmation-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    @@media (max-width: 768px) {
+        .exit-container
+
+    {
+        padding: 0;
+    }
+
+    .page-header {
+        border-radius: 0;
+        padding: 1.5rem;
+    }
+
+    .info-row {
+        grid-template-columns: 1fr;
+    }
+
+    .time-display {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .arrow-container {
+        transform: rotate(90deg);
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .exit-form {
+        padding: 1.5rem;
+        border-radius: 0;
+    }
+
+    }
+</style>
+
+<div class="exit-container">
+    <!-- En-tête de page -->
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="bi bi-box-arrow-right"></i>
+            Enregistrer une Sortie
+            <span class="record-id">#@Model.ParkingRecordInfo.RecordId</span>
+        </h1>
+        <p class="page-subtitle">
+            Finalisez le stationnement et libérez la place @Model.ParkingRecordInfo.SlotNumber
+        </p>
+    </div>
+
+    <!-- Messages d'erreur -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Carte principale -->
+    <div class="main-card">
+        <!-- Bannière d'avertissement -->
+        <div class="warning-header">
+            <i class="bi bi-exclamation-triangle-fill warning-icon"></i>
+            <div class="warning-text">
+                Vous êtes sur le point d'enregistrer la sortie d'un véhicule
+            </div>
+        </div>
+
+        <!-- Informations du stationnement -->
+        <div class="info-grid">
+            <!-- Informations du véhicule -->
+            <div class="info-section">
+                <h3 class="section-title">
+                    <div class="section-icon">
+                        <i class="bi bi-car-front"></i>
+                    </div>
+                    Véhicule à sortir
+                </h3>
+
+                <div class="info-row">
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="bi bi-123"></i>
+                            Plaque d'immatriculation
+                        </div>
+                        <div class="info-value">
+                            <span class="license-plate-badge">
+                                @Model.ParkingRecordInfo.LicensePlate
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="bi bi-tag"></i>
+                            Type de véhicule
+                        </div>
+                        <div class="info-value">
+                            @Model.ParkingRecordInfo.VehicleType
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="bi bi-pin-map"></i>
+                            Place actuelle
+                        </div>
+                        <div class="info-value">
+                            <span class="slot-badge">
+                                <i class="bi bi-signpost"></i>
+                                Place @Model.ParkingRecordInfo.SlotNumber
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Affichage de la durée -->
+            <div class="duration-display">
+                <div class="duration-label">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Durée du stationnement
+                </div>
+                <div class="duration-value" id="currentDuration">
+                    @Model.ParkingRecordInfo.Duration
+                </div>
+                <div class="duration-note">
+                    Cette durée sera utilisée pour le calcul du tarif
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="time-display">
+                <div class="time-card entry">
+                    <div class="time-label">
+                        <i class="bi bi-box-arrow-in-right text-success"></i>
+                        Heure d'entrée
+                    </div>
+                    <div class="time-value">
+                        @Model.ParkingRecordInfo.EntryTime.ToString("HH:mm:ss")
+                    </div>
+                    <div class="time-date">
+                        @Model.ParkingRecordInfo.EntryTime.ToString("dd/MM/yyyy")
+                    </div>
+                </div>
+
+                <div class="arrow-container">
+                    <i class="bi bi-arrow-right"></i>
+                </div>
+
+                <div class="time-card exit">
+                    <div class="time-label">
+                        <i class="bi bi-box-arrow-right text-danger"></i>
+                        Heure de sortie
+                    </div>
+                    <div class="time-value" id="exitTimePreview">
+                        @DateTime.Now.ToString("HH:mm:ss")
+                    </div>
+                    <div class="time-date" id="exitDatePreview">
+                        @DateTime.Now.ToString("dd/MM/yyyy")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulaire de sortie -->
+    <div class="exit-form">
+        <div class="form-header">
+            <h3 class="form-title">
+                <i class="bi bi-calendar-check"></i>
+                Heure de sortie
+            </h3>
+            <p class="form-subtitle">
+                Saisissez l'heure exacte de sortie du véhicule
+            </p>
+        </div>
+
+        <form method="post" id="exitForm">
+            <input type="hidden" name="RecordId" value="@Model.ParkingRecordInfo.RecordId" />
+
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="bi bi-clock me-2"></i>
+                    Date et heure de sortie
+                </label>
+                <div class="datetime-wrapper">
+                    <input type="datetime-local"
+                           class="form-control"
+                           name="ExitTime"
+                           id="exitTimeInput"
+                           value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")"
+                           required
+                           onchange="updateExitPreview(this.value)">
+                    <i class="bi bi-calendar3 datetime-icon"></i>
+                </div>
+
+                <!-- Suggestions rapides -->
+                <div class="time-suggestion">
+                    <button type="button" class="suggestion-btn" onclick="setTime('now')">
+                        <i class="bi bi-clock me-1"></i>Maintenant
+                    </button>
+                    <button type="button" class="suggestion-btn" onclick="setTime('5min')">
+                        <i class="bi bi-clock-history me-1"></i>-5 min
+                    </button>
+                    <button type="button" class="suggestion-btn" onclick="setTime('+5min')">
+                        <i class="bi bi-clock me-1"></i>+5 min
+                    </button>
+                    <button type="button" class="suggestion-btn" onclick="setTime('15min')">
+                        <i class="bi bi-clock-history me-1"></i>-15 min
+                    </button>
+                </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="action-buttons">
+                <button type="button" class="btn btn-success" onclick="showConfirmation()">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Enregistrer la Sortie
+                </button>
+                <a class="btn btn-outline-secondary" href="/ParkingRecords/ParkingRecords">
+                    <i class="bi bi-x-circle me-2"></i>
+                    Annuler
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal de confirmation -->
+<div class="confirmation-modal" id="confirmationModal">
+    <div class="confirmation-content">
+        <h3 class="confirmation-title">
+            <i class="bi bi-question-circle text-warning"></i>
+            Confirmer la sortie
+        </h3>
+
+        <p class="confirmation-text">
+            Êtes-vous sûr de vouloir enregistrer la sortie de ce véhicule ?
+            Cette action libérera la place <strong>@Model.ParkingRecordInfo.SlotNumber</strong> et
+            le stationnement sera marqué comme terminé.
+        </p>
+
+        <div class="confirmation-details">
+            <div class="info-row">
+                <div class="info-item">
+                    <div class="info-label">Véhicule</div>
+                    <div class="info-value">@Model.ParkingRecordInfo.LicensePlate</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Place</div>
+                    <div class="info-value">@Model.ParkingRecordInfo.SlotNumber</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-item">
+                    <div class="info-label">Durée</div>
+                    <div class="info-value" id="confirmDuration">@Model.ParkingRecordInfo.Duration</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Sortie prévue</div>
+                    <div class="info-value" id="confirmExitTime">
+                        @DateTime.Now.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="confirmation-buttons">
+            <button type="button" class="btn btn-success" onclick="submitForm()">
+                <i class="bi bi-check-circle me-2"></i>
+                Oui, enregistrer
+            </button>
+            <button type="button" class="btn btn-outline-secondary" onclick="hideConfirmation()">
+                <i class="bi bi-x-circle me-2"></i>
+                Annuler
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Mise à jour de l'aperçu de l'heure de sortie
+        function updateExitPreview(datetimeValue) {
+            if (datetimeValue) {
+                const date = new Date(datetimeValue);
+                document.getElementById('exitTimePreview').textContent =
+                    date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                document.getElementById('exitDatePreview').textContent =
+                    date.toLocaleDateString('fr-FR');
+                document.getElementById('confirmExitTime').textContent =
+                    date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            }
+        }
+
+        // Définir l'heure rapidement
+        function setTime(action) {
+            const input = document.getElementById('exitTimeInput');
+            let date = new Date();
+
+            switch(action) {
+                case 'now':
+                    // Heure actuelle (déjà par défaut)
+                    break;
+                case '5min':
+                    date.setMinutes(date.getMinutes() - 5);
+                    break;
+                case '+5min':
+                    date.setMinutes(date.getMinutes() + 5);
+                    break;
+                case '15min':
+                    date.setMinutes(date.getMinutes() - 15);
+                    break;
+            }
+
+            // Format pour input datetime-local
+            const formattedDate = date.toISOString().slice(0, 16);
+            input.value = formattedDate;
+            updateExitPreview(formattedDate);
+        }
+
+        // Afficher le modal de confirmation
+        function showConfirmation() {
+            const modal = document.getElementById('confirmationModal');
+            const exitTime = document.getElementById('exitTimeInput').value;
+
+            if (!exitTime) {
+                alert('Veuillez sélectionner une heure de sortie.');
+                return;
+            }
+
+            // Vérifier que l'heure de sortie est après l'heure d'entrée
+            const exitDate = new Date(exitTime);
+            const entryDate = new Date('@Model.ParkingRecordInfo.EntryTime.ToString("yyyy-MM-ddTHH:mm")');
+
+            if (exitDate <= entryDate) {
+                alert('L\'heure de sortie doit être après l\'heure d\'entrée.');
+                return;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        // Cacher le modal de confirmation
+        function hideConfirmation() {
+            document.getElementById('confirmationModal').style.display = 'none';
+        }
+
+        // Soumettre le formulaire
+        function submitForm() {
+            document.getElementById('exitForm').submit();
+        }
+
+        // Calcul de la durée en temps réel
+        function updateDuration() {
+            const entryDate = new Date('@Model.ParkingRecordInfo.EntryTime.ToString("yyyy-MM-ddTHH:mm:ss")');
+            const now = new Date();
+            const diffMs = now - entryDate;
+
+            const hours = Math.floor(diffMs / (1000 * 60 * 60));
+            const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+
+            let durationText = '';
+            if (hours > 0) {
+                durationText += hours + 'h ';
+            }
+            durationText += minutes + 'min';
+
+            document.getElementById('currentDuration').textContent = durationText;
+            document.getElementById('confirmDuration').textContent = durationText;
+        }
+
+        // Initialiser
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser l'aperçu
+            updateExitPreview(document.getElementById('exitTimeInput').value);
+
+            // Mettre à jour la durée toutes les minutes
+            updateDuration();
+            setInterval(updateDuration, 60000);
+
+            // Fermer le modal en cliquant à l'extérieur
+            document.getElementById('confirmationModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    hideConfirmation();
+                }
+            });
+
+            // Ajouter une animation à la durée
+            const durationElement = document.getElementById('currentDuration');
+            setInterval(() => {
+                durationElement.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    durationElement.style.transform = 'scale(1)';
+                }, 300);
+            }, 5000);
+        });
+    </script>
+
+    <style>
+        /* Animations supplémentaires */
+        .license-plate-badge {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .license-plate-badge:after {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: linear-gradient( to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100% );
+                transform: rotate(30deg);
+                animation: shine 3s infinite;
+            }
+
+        @@keyframes shine {
+            0%
+
+        {
+            transform: translateX(-100%) rotate(30deg);
+        }
+
+        100% {
+            transform: translateX(100%) rotate(30deg);
+        }
+
+        }
+
+        .time-card.exit {
+            animation: pulseExit 2s infinite;
+        }
+
+        @@keyframes pulseExit {
+            0%
+
+        {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.2);
+        }
+
+        70% {
+            box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+        }
+
+        }
+    </style>
+}

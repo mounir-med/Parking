@@ -1,0 +1,519 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingSlots.EditModel
+@{
+    ViewData["Title"] = "Modifier une Place de Parking";
+}
+
+<div class="container-fluid px-4">
+    <!-- En-tête avec navigation -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/ParkingSlots/ParkingSlots" class="text-decoration-none">Places de Parking</a></li>
+                    <li class="breadcrumb-item"><a href="/ParkingSlots/Details?id=@Model.ParkingSlotInfo.SlotId" class="text-decoration-none">Place #@Model.ParkingSlotInfo.SlotId</a></li>
+                    <li class="breadcrumb-item active text-primary fw-semibold" aria-current="page">Modification</li>
+                </ol>
+            </nav>
+            <h1 class="h3 fw-bold text-gray-800">Modifier la Place de Parking</h1>
+            <p class="text-muted mb-0">Mettez à jour les informations de la place #@Model.ParkingSlotInfo.SlotId</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary btn-sm d-flex align-items-center" href="/ParkingSlots/ParkingSlots">
+                <i class="bi bi-arrow-left me-1"></i>Retour à la liste
+            </a>
+        </div>
+    </div>
+
+    <!-- Conteneur principal -->
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+            <!-- Carte du formulaire -->
+            <div class="card border-0 shadow-lg rounded-3 overflow-hidden">
+                <!-- En-tête avec identifiant -->
+                <div class="card-header bg-gradient-warning text-dark py-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-white bg-opacity-25 p-3 me-3">
+                                <i class="bi bi-pencil-square fs-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-1 fw-bold">Modification de la place</h4>
+                                <p class="mb-0 opacity-75">Identifiant: <strong>#@Model.ParkingSlotInfo.SlotId</strong></p>
+                            </div>
+                        </div>
+                        <div class="badge bg-dark bg-opacity-50 px-3 py-2">
+                            <i class="bi bi-clock-history me-1"></i>
+                            Édition
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertes améliorées -->
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show m-4 border-start border-5 border-danger d-flex align-items-center shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-octagon-fill fs-4 me-3"></i>
+                        <div class="flex-grow-1">
+                            <h6 class="alert-heading fw-bold mb-1">Erreur lors de la modification</h6>
+                            <div class="small">@Model.ErrorMessage</div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <!-- Informations actuelles -->
+                <div class="alert alert-info m-4 border-start border-5 border-info">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <i class="bi bi-info-circle-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="alert-heading fw-bold mb-1">Informations actuelles</h6>
+                            <div class="row small">
+                                <div class="col-md-6">
+                                    <strong>Numéro actuel:</strong> <span class="badge bg-dark">@Model.ParkingSlotInfo.SlotNumber</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Statut actuel:</strong>
+                                    @if (Model.ParkingSlotInfo.IsOccupied)
+                                    {
+                                        <span class="badge bg-danger">Occupé</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Libre</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" id="editSlotForm">
+                        <input type="hidden" name="SlotId" value="@Model.ParkingSlotInfo.SlotId" />
+
+                        <!-- Champ Numéro de Place -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-gray-700 mb-3 d-flex align-items-center">
+                                <i class="bi bi-123 me-2 text-warning"></i>
+                                Nouveau Numéro de Place
+                                <span class="text-danger ms-1">*</span>
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-p-circle text-muted"></i>
+                                </span>
+                                <input type="text"
+                                       class="form-control border-start-0 ps-0 @(!string.IsNullOrEmpty(Model.ErrorMessage) ? "is-invalid" : "")"
+                                       name="SlotNumber"
+                                       value="@Model.ParkingSlotInfo.SlotNumber"
+                                       placeholder="Saisissez le nouveau numéro"
+                                       required
+                                       maxlength="10"
+                                       id="slotNumberInput">
+                                <button type="button" class="btn btn-outline-secondary" onclick="resetToOriginal()"
+                                        title="Réinitialiser au numéro original">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </button>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-text d-flex align-items-center text-muted">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Modifiez le numéro d'identification de la place
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" id="autoIncrement">
+                                        <label class="form-check-label small" for="autoIncrement">
+                                            Incrémenter automatiquement
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-light text-dark small">
+                                        Longueur: <span id="charCount">0</span>/10 caractères
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Champ Statut -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-gray-700 mb-3 d-flex align-items-center">
+                                <i class="bi bi-toggle-on me-2 text-warning"></i>
+                                Nouveau Statut
+                            </label>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-check card h-100 border @(!Model.ParkingSlotInfo.IsOccupied ? "border-warning shadow-sm" : "border-light")"
+                                         onclick="selectStatus('free')">
+                                        <div class="card-body text-center p-4">
+                                            <div class="mb-3">
+                                                <div class="position-relative">
+                                                    <i class="bi bi-check-circle-fill text-success fs-1"></i>
+                                                    @if (!Model.ParkingSlotInfo.IsOccupied)
+                                                    {
+                                                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning">
+                                                            Actuel
+                                                        </span>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <input class="form-check-input" type="radio" name="IsOccupied"
+                                                   value="false" id="statusFree" @(!Model.ParkingSlotInfo.IsOccupied ? "checked" : "")>
+                                            <label class="form-check-label fw-bold fs-5 text-success" for="statusFree">
+                                                Libre
+                                            </label>
+                                            <p class="text-muted small mt-2">La place sera disponible</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check card h-100 border @(Model.ParkingSlotInfo.IsOccupied ? "border-warning shadow-sm" : "border-light")"
+                                         onclick="selectStatus('occupied')">
+                                        <div class="card-body text-center p-4">
+                                            <div class="mb-3">
+                                                <div class="position-relative">
+                                                    <i class="bi bi-x-circle-fill text-danger fs-1"></i>
+                                                    @if (Model.ParkingSlotInfo.IsOccupied)
+                                                    {
+                                                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning">
+                                                            Actuel
+                                                        </span>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <input class="form-check-input" type="radio" name="IsOccupied"
+                                                   value="true" id="statusOccupied" @(Model.ParkingSlotInfo.IsOccupied ? "checked" : "")>
+                                            <label class="form-check-label fw-bold fs-5 text-danger" for="statusOccupied">
+                                                Occupé
+                                            </label>
+                                            <p class="text-muted small mt-2">La place sera marquée occupée</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-text text-muted mt-2 d-flex align-items-center">
+                                <i class="bi bi-question-circle me-1"></i>
+                                Cette modification prendra effet immédiatement après l'enregistrement
+                            </div>
+                        </div>
+
+                        <!-- Résumé des modifications -->
+                        <div class="card border-dashed mb-4" id="changesSummary" style="display: none;">
+                            <div class="card-body">
+                                <h6 class="fw-bold mb-3 d-flex align-items-center">
+                                    <i class="bi bi-clipboard2-data me-2 text-warning"></i>
+                                    Résumé des modifications
+                                </h6>
+                                <div class="row small">
+                                    <div class="col-md-6">
+                                        <div class="mb-2">
+                                            <span class="text-muted">Numéro:</span>
+                                            <span class="ms-2">
+                                                <del class="text-danger">@Model.ParkingSlotInfo.SlotNumber</del>
+                                                <i class="bi bi-arrow-right mx-2 text-muted"></i>
+                                                <span class="text-success fw-bold" id="newNumberPreview"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-2">
+                                            <span class="text-muted">Statut:</span>
+                                            <span class="ms-2">
+                                                @if (Model.ParkingSlotInfo.IsOccupied)
+                                                {
+                                                    <span class="badge bg-danger">Occupé</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-success">Libre</span>
+                                                }
+                                                <i class="bi bi-arrow-right mx-2 text-muted"></i>
+                                                <span id="newStatusPreview"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Boutons d'action -->
+                        <div class="row g-3 mt-5 pt-4 border-top">
+                            <div class="col-md-4 d-grid">
+                                <button type="submit" class="btn btn-warning btn-lg shadow-sm d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    <span>Mettre à jour</span>
+                                </button>
+                            </div>
+                            <div class="col-md-4 d-grid">
+                                <a class="btn btn-outline-secondary btn-lg d-flex align-items-center justify-content-center"
+                                   href="/ParkingSlots/ParkingSlots">
+                                    <i class="bi bi-x-circle me-2"></i>
+                                    Annuler
+                                </a>
+                            </div>
+                            <div class="col-md-4 d-grid">
+                                <a class="btn btn-outline-danger btn-lg d-flex align-items-center justify-content-center"
+                                   href="/ParkingSlots/Delete?id=@Model.ParkingSlotInfo.SlotId"
+                                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette place de parking ?')">
+                                    <i class="bi bi-trash me-2"></i>
+                                    Supprimer
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Pied de carte avec historique -->
+                <div class="card-footer bg-light border-0 py-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="bi bi-clock-history text-warning fs-5"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted">
+                                        <strong>Note :</strong> Toute modification sera enregistrée dans l'historique du système.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <small class="text-muted">
+                                <i class="bi bi-pencil-square me-1"></i>
+                                Dernière modification • À l'instant
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styles CSS additionnels -->
+<style>
+    :root {
+        --warning-gradient: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+    }
+
+    .bg-gradient-warning {
+        background: var(--warning-gradient);
+    }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+    .form-check .card {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .form-check .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 .25rem .75rem rgba(0,0,0,.1);
+        }
+
+    .form-check-input:checked + .card {
+        border-color: #f6c23e !important;
+        background-color: rgba(246, 194, 62, 0.05);
+    }
+
+    .form-check-input {
+        display: none;
+    }
+
+    .input-group .btn-outline-secondary:hover {
+        background-color: #f6c23e;
+        border-color: #f6c23e;
+        color: #000;
+    }
+
+    .border-dashed {
+        border: 2px dashed #e3e6f0 !important;
+    }
+
+    .alert-info {
+        background-color: rgba(13, 202, 240, 0.1);
+        border-color: rgba(13, 202, 240, 0.2);
+    }
+
+    .btn-warning {
+        background-color: #f6c23e;
+        border-color: #f6c23e;
+        color: #000;
+    }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+            border-color: #d39e00;
+            color: #000;
+        }
+
+    .breadcrumb-item.active {
+        color: #f6c23e;
+    }
+
+    .badge.bg-warning {
+        color: #000;
+    }
+
+    .position-relative .badge {
+        font-size: 0.6rem;
+        padding: 0.25em 0.6em;
+    }
+</style>
+
+<!-- Script JavaScript pour améliorations UX -->
+<script>
+    // Variables globales
+    const originalSlotNumber = "@Model.ParkingSlotInfo.SlotNumber";
+    const originalStatus = @Model.ParkingSlotInfo.IsOccupied.ToString().ToLower();
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCharCount();
+        updateChangesSummary();
+        highlightCurrentStatus();
+
+        // Focus sur le champ de saisie
+        document.getElementById('slotNumberInput').focus();
+        document.getElementById('slotNumberInput').select();
+    });
+
+    // Compteur de caractères
+    document.getElementById('slotNumberInput').addEventListener('input', function() {
+        updateCharCount();
+        updateChangesSummary();
+    });
+
+    // Mise à jour du statut
+    function selectStatus(status) {
+        const freeRadio = document.getElementById('statusFree');
+        const occupiedRadio = document.getElementById('statusOccupied');
+
+        if (status === 'free') {
+            freeRadio.checked = true;
+            highlightCurrentStatus();
+        } else {
+            occupiedRadio.checked = true;
+            highlightCurrentStatus();
+        }
+        updateChangesSummary();
+    }
+
+    // Mise en évidence du statut actuel
+    function highlightCurrentStatus() {
+        document.querySelectorAll('.form-check .card').forEach(card => {
+            card.classList.remove('border-warning', 'shadow-sm');
+        });
+
+        const selectedValue = document.querySelector('input[name="IsOccupied"]:checked').value;
+        const selectedCard = selectedValue === 'true'
+            ? document.querySelector('#statusOccupied').closest('.card')
+            : document.querySelector('#statusFree').closest('.card');
+
+        selectedCard.classList.add('border-warning', 'shadow-sm');
+    }
+
+    // Réinitialisation au numéro original
+    function resetToOriginal() {
+        const input = document.getElementById('slotNumberInput');
+        input.value = originalSlotNumber;
+        input.focus();
+        input.select();
+        updateCharCount();
+        updateChangesSummary();
+
+        // Animation de feedback
+        const btn = event.target.closest('button');
+        btn.innerHTML = '<i class="bi bi-check"></i>';
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-success');
+
+        setTimeout(() => {
+            btn.innerHTML = '<i class="bi bi-arrow-counterclockwise"></i>';
+            btn.classList.remove('btn-success');
+            btn.classList.add('btn-outline-secondary');
+        }, 1000);
+    }
+
+    // Mise à jour du compteur de caractères
+    function updateCharCount() {
+        const input = document.getElementById('slotNumberInput');
+        const charCount = input.value.length;
+        document.getElementById('charCount').textContent = charCount;
+
+        // Indicateur visuel
+        if (charCount > 8) {
+            document.getElementById('charCount').classList.add('text-danger');
+        } else if (charCount > 5) {
+            document.getElementById('charCount').classList.add('text-warning');
+        } else {
+            document.getElementById('charCount').classList.remove('text-danger', 'text-warning');
+        }
+    }
+
+    // Résumé des modifications
+    function updateChangesSummary() {
+        const slotNumberInput = document.getElementById('slotNumberInput');
+        const statusInput = document.querySelector('input[name="IsOccupied"]:checked');
+
+        const newNumber = slotNumberInput.value;
+        const newStatus = statusInput.value === 'true' ? 'Occupé' : 'Libre';
+
+        // Vérifier si des changements ont été faits
+        const hasNumberChanged = newNumber !== originalSlotNumber;
+        const hasStatusChanged = (statusInput.value === 'true') !== originalStatus;
+
+        if (hasNumberChanged || hasStatusChanged) {
+            document.getElementById('changesSummary').style.display = 'block';
+
+            // Mettre à jour les prévisualisations
+            document.getElementById('newNumberPreview').textContent = newNumber;
+
+            const statusBadge = newStatus === 'Occupé'
+                ? '<span class="badge bg-danger">Occupé</span>'
+                : '<span class="badge bg-success">Libre</span>';
+            document.getElementById('newStatusPreview').innerHTML = statusBadge;
+        } else {
+            document.getElementById('changesSummary').style.display = 'none';
+        }
+    }
+
+    // Incrémentation automatique
+    document.getElementById('autoIncrement').addEventListener('change', function() {
+        if (this.checked) {
+            const input = document.getElementById('slotNumberInput');
+            const currentValue = input.value;
+
+            // Trouver le dernier chiffre
+            const match = currentValue.match(/(\d+)$/);
+            if (match) {
+                const number = parseInt(match[1]) + 1;
+                const prefix = currentValue.substring(0, match.index);
+                input.value = prefix + number.toString().padStart(match[1].length, '0');
+            }
+            updateCharCount();
+            updateChangesSummary();
+        }
+    });
+
+    // Gestion de la soumission
+    document.getElementById('editSlotForm').addEventListener('submit', function(e) {
+        const slotNumber = document.getElementById('slotNumberInput').value.trim();
+        if (!slotNumber) {
+            e.preventDefault();
+            document.getElementById('slotNumberInput').classList.add('is-invalid');
+            return false;
+        }
+
+        // Animation de soumission
+        const submitBtn = this.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Mise à jour...';
+        submitBtn.disabled = true;
+    });
+</script>

@@ -1,0 +1,648 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.Users.DeleteModel
+@{
+    ViewData["Title"] = "Supprimer Utilisateur";
+}
+
+<!-- CSS personnalisé pour une apparence moderne -->
+<style>
+    :root {
+        --primary-color: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary-color: #64748b;
+        --success-color: #10b981;
+        --danger-color: #ef4444;
+        --danger-dark: #dc2626;
+        --warning-color: #f59e0b;
+        --background-light: #f8fafc;
+        --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --border-radius: 12px;
+        --transition: all 0.3s ease;
+    }
+
+    .parking-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .parking-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+        .parking-header h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+    .parking-card {
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        transition: var(--transition);
+        border: 1px solid #fecaca;
+    }
+
+    .alert-warning-custom {
+        background-color: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        animation: slideIn 0.3s ease;
+    }
+
+    .alert-warning-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #92400e;
+        font-weight: 600;
+        font-size: 1.125rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .alert-warning-content {
+        color: #92400e;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.25rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+    .info-label {
+        min-width: 150px;
+        font-weight: 600;
+        color: #334155;
+        font-size: 0.95rem;
+    }
+
+    .info-value {
+        color: #475569;
+        font-size: 1rem;
+    }
+
+    .badge-admin {
+        background-color: #fee2e2;
+        color: #dc2626;
+        padding: 0.375rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .badge-user {
+        background-color: #dcfce7;
+        color: #16a34a;
+        padding: 0.375rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .btn-danger-custom {
+        background-color: var(--danger-color);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+        .btn-danger-custom:hover {
+            background-color: var(--danger-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+    .btn-secondary-custom {
+        background-color: white;
+        color: var(--secondary-color);
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+        .btn-secondary-custom:hover {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .user-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-right: 1rem;
+    }
+
+    .user-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .user-details {
+        flex: 1;
+    }
+
+    .user-name {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.25rem;
+    }
+
+    .user-email {
+        color: var(--secondary-color);
+        font-size: 1rem;
+    }
+
+    @@keyframes slideIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .consequences-list {
+        background-color: #fef2f2;
+        border-radius: 8px;
+        padding: 1.25rem;
+        margin-top: 1.5rem;
+        border-left: 4px solid var(--danger-color);
+    }
+
+        .consequences-list h6 {
+            color: #dc2626;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .consequences-list ul {
+            margin: 0;
+            padding-left: 1.5rem;
+            color: #b91c1c;
+            font-size: 0.9rem;
+        }
+
+        .consequences-list li {
+            margin-bottom: 0.5rem;
+        }
+
+    .deletion-summary {
+        background-color: #f8fafc;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+
+        .deletion-summary h5 {
+            color: #475569;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+    .summary-label {
+        color: #64748b;
+    }
+
+    .summary-value {
+        color: #1e293b;
+        font-weight: 600;
+    }
+
+    @@media (max-width: 768px) {
+        .info-row
+
+    {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .info-label {
+        min-width: auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .parking-card {
+        padding: 1.5rem;
+    }
+
+    .user-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .user-avatar {
+        margin-right: 0;
+    }
+
+    }
+</style>
+
+<!-- Inclure SweetAlert2 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="parking-container">
+    <div class="parking-header">
+        <h1>Supprimer un utilisateur</h1>
+        <a href="/Users/Users" class="btn-secondary-custom">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z" />
+            </svg>
+            Retour à la liste
+        </a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert-warning-custom">
+            <div class="alert-warning-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+                </svg>
+                Erreur
+            </div>
+            <div class="alert-warning-content">@Model.ErrorMessage</div>
+        </div>
+    }
+
+    <div class="alert-warning-custom">
+        <div class="alert-warning-header">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" />
+            </svg>
+            Attention : Action irréversible
+        </div>
+        <div class="alert-warning-content">
+            <p>Vous êtes sur le point de supprimer définitivement cet utilisateur du système. Cette action supprimera également toutes les données associées et ne pourra pas être annulée.</p>
+        </div>
+    </div>
+
+    <div class="parking-card">
+        <div class="user-header">
+            <div class="user-avatar">
+                @if (!string.IsNullOrEmpty(Model.UserInfo.FullName))
+                {
+                    @Model.UserInfo.FullName.Split(' ').Select(x => x[0]).Take(2).Aggregate("", (a, b) => a + b).ToUpper()
+                }
+            </div>
+            <div class="user-details">
+                <div class="user-name">@Model.UserInfo.FullName</div>
+                <div class="user-email">@Model.UserInfo.Email</div>
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">ID Utilisateur:</div>
+            <div class="info-value">
+                <strong>@Model.UserInfo.UserId</strong>
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">Rôle:</div>
+            <div class="info-value">
+                @if (Model.UserInfo.RoleName == "Admin")
+                {
+                    <span class="badge-admin">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            <path d="M2 13c0 1 1 1 1 1h5.256A4.493 4.493 0 0 1 8 12.5a4.49 4.49 0 0 1 1.544-3.393C9.077 9.038 8.564 9 8 9c-5 0-6 3-6 4Z" />
+                        </svg>
+                        @Model.UserInfo.RoleName
+                    </span>
+                }
+                else
+                {
+                    <span class="badge-user">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+                        </svg>
+                        @Model.UserInfo.RoleName
+                    </span>
+                }
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">Date de création:</div>
+            <div class="info-value">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 0.5rem;">
+                    <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1z" />
+                    <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z" />
+                </svg>
+                @Model.UserInfo.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+            </div>
+        </div>
+
+        <div class="consequences-list">
+            <h6>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+                </svg>
+                Conséquences de cette suppression
+            </h6>
+            <ul>
+                <li>Toutes les données de l'utilisateur seront définitivement supprimées</li>
+                <li>Tous les véhicules associés à cet utilisateur seront supprimés</li>
+                <li>L'historique des réservations sera perdu</li>
+                <li>Cette action ne peut pas être annulée</li>
+            </ul>
+        </div>
+
+        <div class="deletion-summary">
+            <h5>Résumé de la suppression</h5>
+            <div class="summary-item">
+                <span class="summary-label">Utilisateur à supprimer:</span>
+                <span class="summary-value">@Model.UserInfo.FullName</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Email:</span>
+                <span class="summary-value">@Model.UserInfo.Email</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Rôle:</span>
+                <span class="summary-value">@Model.UserInfo.RoleName</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Dans le système depuis:</span>
+                <span class="summary-value">@Model.UserInfo.CreatedAt.ToString("dd/MM/yyyy")</span>
+            </div>
+        </div>
+
+        <form method="post" id="deleteForm">
+            <input type="hidden" name="UserId" value="@Model.UserInfo.UserId" />
+
+            <div class="form-actions">
+                <a href="/Users/Users" class="btn-secondary-custom">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M1.146 4.854a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 4H12.5A2.5 2.5 0 0 1 15 6.5v8a.5.5 0 0 1-1 0v-8A1.5 1.5 0 0 0 12.5 5H2.707l3.147 3.146a.5.5 0 1 1-.708.708l-4-4z" />
+                    </svg>
+                    Annuler
+                </a>
+                <button type="button" id="deleteButton" class="btn-danger-custom">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+                        <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z" />
+                    </svg>
+                    Supprimer définitivement
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteButton = document.getElementById('deleteButton');
+            const deleteForm = document.getElementById('deleteForm');
+            const userName = '@Model.UserInfo.FullName';
+            const userRole = '@Model.UserInfo.RoleName';
+
+            deleteButton.addEventListener('click', function() {
+                // Déterminer le titre en fonction du rôle
+                let titleText = 'Supprimer l\'utilisateur';
+                let roleWarning = '';
+
+                if (userRole === 'Admin') {
+                    titleText = '⚠️ Supprimer un administrateur';
+                    roleWarning = '<br><br><strong>Attention:</strong> Vous êtes sur le point de supprimer un compte administrateur.';
+                }
+
+                Swal.fire({
+                    title: titleText,
+                    html: `
+                        <div style="text-align: left;">
+                            <p>Êtes-vous absolument sûr de vouloir supprimer cet utilisateur ?</p>
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                                <strong>Utilisateur:</strong> ${userName}<br>
+                                <strong>Rôle:</strong> ${userRole}<br>
+                                <strong>Email:</strong> @Model.UserInfo.Email
+                            </div>
+                            <p style="color: #dc3545;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle;">
+                                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/>
+                                </svg>
+                                <strong>Cette action est irréversible !</strong>
+                            </p>
+                            ${roleWarning}
+                        </div>
+                    `,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Oui, supprimer',
+                    cancelButtonText: 'Annuler',
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    reverseButtons: true,
+                    backdrop: true,
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    focusCancel: true,
+                    customClass: {
+                        confirmButton: 'swal2-confirm',
+                        cancelButton: 'swal2-cancel'
+                    },
+                    showClass: {
+                        popup: 'animate__animated animate__fadeInDown'
+                    },
+                    hideClass: {
+                        popup: 'animate__animated animate__fadeOutUp'
+                    },
+                    preConfirm: () => {
+                        return new Promise((resolve) => {
+                            // Demander une confirmation supplémentaire pour les admins
+                            if (userRole === 'Admin') {
+                                Swal.fire({
+                                    title: 'Dernière confirmation',
+                                    html: `
+                                        <div style="text-align: center;">
+                                            <div style="font-size: 4rem; color: #dc3545; margin: 20px 0;">
+                                                ⚠️
+                                            </div>
+                                            <p>Vous supprimez un compte administrateur.</p>
+                                            <p><strong>Cette action pourrait affecter les accès système.</strong></p>
+                                            <p>Pour confirmer, veuillez taper: <code>SUPPRIMER ADMIN</code></p>
+                                            <input type="text" id="adminConfirm" class="swal2-input" placeholder="Tapez SUPPRIMER ADMIN">
+                                        </div>
+                                    `,
+                                    icon: 'error',
+                                    input: 'text',
+                                    inputAttributes: {
+                                        autocapitalize: 'off'
+                                    },
+                                    showCancelButton: true,
+                                    confirmButtonText: 'Confirmer la suppression',
+                                    cancelButtonText: 'Annuler',
+                                    confirmButtonColor: '#d33',
+                                    showLoaderOnConfirm: true,
+                                    preConfirm: (inputValue) => {
+                                        if (inputValue.toUpperCase() !== 'SUPPRIMER ADMIN') {
+                                            Swal.showValidationMessage('Veuillez taper exactement: SUPPRIMER ADMIN');
+                                        }
+                                        return inputValue;
+                                    },
+                                    allowOutsideClick: () => !Swal.isLoading()
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        resolve(true);
+                                    } else {
+                                        resolve(false);
+                                    }
+                                });
+                            } else {
+                                resolve(true);
+                            }
+                        });
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Afficher un loader pendant la suppression
+                        Swal.fire({
+                            title: 'Suppression en cours...',
+                            html: 'Veuillez patienter pendant la suppression de l\'utilisateur.',
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            }
+                        });
+
+                        // Soumettre le formulaire
+                        deleteForm.submit();
+                    }
+                });
+            });
+
+            // Ajouter un style pour les boutons SweetAlert
+            const style = document.createElement('style');
+            style.textContent = `
+                .swal2-confirm {
+                    background-color: #ef4444 !important;
+                    border-color: #ef4444 !important;
+                    padding: 0.75rem 2rem !important;
+                    font-weight: 600 !important;
+                }
+
+                .swal2-confirm:hover {
+                    background-color: #dc2626 !important;
+                    transform: translateY(-2px) !important;
+                }
+
+                .swal2-cancel {
+                    padding: 0.75rem 2rem !important;
+                    font-weight: 600 !important;
+                }
+
+                .swal2-popup {
+                    border-radius: 12px !important;
+                    padding: 2rem !important;
+                }
+
+                .swal2-title {
+                    color: #1e293b !important;
+                    font-size: 1.5rem !important;
+                }
+
+                .swal2-html-container {
+                    color: #475569 !important;
+                    font-size: 1rem !important;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+}

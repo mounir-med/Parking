@@ -1,0 +1,373 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.Payment.CheckoutModel
+@{
+    ViewData["Title"] = "Paiement";
+}
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --success-gradient: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+        --card-bg: #ffffff;
+    }
+
+    body {
+        background-color: #f5f7fb;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .page-header {
+        background: var(--primary-gradient);
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    }
+
+    .checkout-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+    }
+
+    .card-header {
+        background: var(--primary-gradient);
+        color: white;
+        border-radius: 15px 15px 0 0 !important;
+        padding: 1.25rem 1.5rem;
+        font-weight: 600;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead th {
+            background-color: #f8fafc;
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: #64748b;
+            padding: 1rem 1.25rem;
+        }
+
+        .table tbody td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+    .license-plate {
+        background: #f1f5f9;
+        padding: 0.25rem 0.75rem;
+        border-radius: 8px;
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        letter-spacing: 1px;
+        border: 2px solid #e2e8f0;
+    }
+
+    .payment-method-card {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+        .payment-method-card:hover {
+            border-color: #667eea;
+            background-color: #f8f9ff;
+            transform: translateY(-2px);
+        }
+
+        .payment-method-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8ebff 100%);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .payment-method-card input[type="radio"] {
+            display: none;
+        }
+
+    .payment-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: #667eea;
+    }
+
+    .total-section {
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8ebff 100%);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+
+    .total-amount {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #667eea;
+    }
+
+    .btn-pay {
+        background: var(--success-gradient);
+        border: none;
+        padding: 1rem 3rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(66, 230, 149, 0.4);
+        }
+
+    .btn-cancel {
+        background: #6c757d;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        color: white;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+        .empty-cart i {
+            font-size: 5rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+</style>
+
+<div class="checkout-container">
+    <!-- En-tête -->
+    <div class="page-header">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-credit-card-2-front me-3" style="font-size: 2rem;"></i>
+            <div>
+                <h1 class="h2 mb-1">Procéder au Paiement</h1>
+                <p class="mb-0 opacity-75">Finalisez votre paiement et libérez vos véhicules</p>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.CartItems.Count == 0)
+    {
+        <div class="card">
+            <div class="card-body empty-cart">
+                <i class="bi bi-cart-x"></i>
+                <h3 class="text-muted mb-3">Votre panier est vide</h3>
+                <p class="text-muted mb-4">Ajoutez des véhicules à votre panier pour procéder au paiement</p>
+                <a href="/ParkingRecords/ParkingRecords" class="btn btn-primary">
+                    <i class="bi bi-arrow-left me-2"></i>Retour aux enregistrements
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <form method="post">
+            <div class="row">
+                <!-- Colonne gauche - Récapitulatif des articles -->
+                <div class="col-lg-7">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="bi bi-list-check me-2"></i>
+                            Récapitulatif du Panier
+                            <span class="badge bg-light text-dark ms-2">@Model.CartItems.Count article(s)</span>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Véhicule</th>
+                                            <th>Place</th>
+                                            <th>Entrée</th>
+                                            <th>Durée</th>
+                                            <th class="text-end">Prix</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.CartItems)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <div>
+                                                        <span class="license-plate">@item.LicensePlate</span>
+                                                    </div>
+                                                    <small class="text-muted">
+                                                        <i class="bi bi-car-front me-1"></i>@item.VehicleType
+                                                    </small>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-primary">@item.SlotNumber</span>
+                                                </td>
+                                                <td>
+                                                    <div>@item.EntryTime.ToString("dd/MM/yyyy")</div>
+                                                    <small class="text-muted">@item.EntryTime.ToString("HH:mm")</small>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-info">@item.Duration</span>
+                                                </td>
+                                                <td class="text-end">
+                                                    <strong class="text-primary">@item.TotalPrice.ToString("F2") DH</strong>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne droite - Méthode de paiement et total -->
+                <div class="col-lg-5">
+                    <!-- Méthode de paiement -->
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="bi bi-wallet2 me-2"></i>
+                            Méthode de Paiement
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <label class="payment-method-card">
+                                        <input type="radio" name="PaymentMethod" value="Espèces" required>
+                                        <div class="payment-icon">
+                                            <i class="bi bi-cash-stack"></i>
+                                        </div>
+                                        <h6 class="mb-0">Espèces</h6>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <label class="payment-method-card">
+                                        <input type="radio" name="PaymentMethod" value="Carte Bancaire" required>
+                                        <div class="payment-icon">
+                                            <i class="bi bi-credit-card"></i>
+                                        </div>
+                                        <h6 class="mb-0">Carte</h6>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <label class="payment-method-card">
+                                        <input type="radio" name="PaymentMethod" value="Mobile" required>
+                                        <div class="payment-icon">
+                                            <i class="bi bi-phone"></i>
+                                        </div>
+                                        <h6 class="mb-0">Mobile</h6>
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <label class="payment-method-card">
+                                        <input type="radio" name="PaymentMethod" value="Chèque" required>
+                                        <div class="payment-icon">
+                                            <i class="bi bi-receipt"></i>
+                                        </div>
+                                        <h6 class="mb-0">Chèque</h6>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total et bouton de paiement -->
+                    <div class="total-section text-center">
+                        <h5 class="text-muted mb-2">Montant Total</h5>
+                        <div class="total-amount mb-3">@Model.TotalAmount.ToString("F2") DH</div>
+                        <p class="text-muted small mb-4">
+                            <i class="bi bi-info-circle me-1"></i>
+                            @Model.CartItems.Count véhicule(s) à payer
+                        </p>
+
+                        <button type="submit" class="btn btn-pay w-100 mb-3">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Confirmer le Paiement
+                        </button>
+
+                        <a href="/ParkingRecords/ParkingRecords" class="btn btn-cancel w-100">
+                            <i class="bi bi-x-circle me-2"></i>
+                            Annuler
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Gérer la sélection des méthodes de paiement
+        document.querySelectorAll('.payment-method-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Retirer la classe selected de tous les cards
+                document.querySelectorAll('.payment-method-card').forEach(c => {
+                    c.classList.remove('selected');
+                });
+
+                // Ajouter la classe selected au card cliqué
+                this.classList.add('selected');
+
+                // Cocher le radio button
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        // Confirmer avant le paiement
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const selectedMethod = document.querySelector('input[name="PaymentMethod"]:checked');
+
+            if (!selectedMethod) {
+                e.preventDefault();
+                alert('Veuillez sélectionner une méthode de paiement');
+                return false;
+            }
+
+            // Protection contre les doubles clics
+            const submitBtn = document.querySelector('button[type="submit"]');
+            if (submitBtn.disabled) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Désactiver le bouton et changer le texte
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Traitement en cours...';
+            
+            // Réactiver après 10 secondes en cas de problème
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Confirmer le Paiement';
+            }, 10000);
+        });
+    </script>
+}

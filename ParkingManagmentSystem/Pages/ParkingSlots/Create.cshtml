@@ -1,0 +1,348 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingSlots.CreateModel
+@{
+    ViewData["Title"] = "Ajouter une Place de Parking";
+}
+
+<div class="container-fluid px-4">
+    <!-- En-tête avec fil d'Ariane -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/ParkingSlots/ParkingSlots" class="text-decoration-none">Places de Parking</a></li>
+                    <li class="breadcrumb-item active text-primary fw-semibold" aria-current="page">Nouvelle Place</li>
+                </ol>
+            </nav>
+            <h1 class="h3 fw-bold text-gray-800">Ajouter une Place de Parking</h1>
+            <p class="text-muted mb-0">Créez une nouvelle place de stationnement dans le système</p>
+        </div>
+        <div>
+            <a class="btn btn-outline-secondary btn-sm d-flex align-items-center" href="/ParkingSlots/ParkingSlots">
+                <i class="bi bi-arrow-left me-1"></i>Retour à la liste
+            </a>
+        </div>
+    </div>
+
+    <!-- Conteneur principal -->
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+            <!-- Carte du formulaire -->
+            <div class="card border-0 shadow-lg rounded-3 overflow-hidden">
+                <div class="card-header bg-gradient-primary text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-white bg-opacity-10 p-3 me-3">
+                            <i class="bi bi-plus-circle-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-1 fw-bold">Informations de la Place</h4>
+                            <p class="mb-0 opacity-75">Remplissez les détails de la nouvelle place de parking</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertes améliorées -->
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show m-4 border-start border-5 border-danger d-flex align-items-center shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-octagon-fill fs-4 me-3"></i>
+                        <div class="flex-grow-1">
+                            <h6 class="alert-heading fw-bold mb-1">Erreur de validation</h6>
+                            <div class="small">@Model.ErrorMessage</div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" id="createSlotForm">
+                        <!-- Champ Numéro de Place -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-gray-700 mb-3 d-flex align-items-center">
+                                <i class="bi bi-123 me-2 text-primary"></i>
+                                Numéro de Place
+                                <span class="text-danger ms-1">*</span>
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-p-circle text-muted"></i>
+                                </span>
+                                <input type="text"
+                                       class="form-control border-start-0 ps-0 @(!string.IsNullOrEmpty(Model.ErrorMessage) ? "is-invalid" : "")"
+                                       name="SlotNumber"
+                                       value="@Model.ParkingSlotInfo.SlotNumber"
+                                       placeholder="Ex: A01, B12, C05..."
+                                       required
+                                       maxlength="10">
+                                <button type="button" class="btn btn-outline-secondary" id="suggestNumber">
+                                    <i class="bi bi-magic"></i>
+                                </button>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-text d-flex align-items-center text-muted">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Format recommandé: Lettre + Numéro (Ex: A01, B12, C05)
+                                </div>
+                                <div class="small text-muted mt-1">
+                                    <span class="badge bg-light text-dark me-2"><i class="bi bi-lightbulb me-1"></i>Exemples</span>
+                                    <code class="me-2">A01</code>
+                                    <code class="me-2">B25</code>
+                                    <code>C10</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Champ Statut Initial -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-gray-700 mb-3 d-flex align-items-center">
+                                <i class="bi bi-toggle-on me-2 text-primary"></i>
+                                Statut Initial
+                            </label>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-check card h-100 border @(Model.ParkingSlotInfo?.IsOccupied == false ? "border-primary shadow-sm" : "border-light")"
+                                         onclick="document.querySelector('input[name=\" IsOccupied\"][value=\"false\"]').checked =true; updateSelection()">
+                                        <div class="card-body text-center p-4">
+                                            <div class="mb-3">
+                                                <i class="bi bi-check-circle-fill text-success fs-1"></i>
+                                            </div>
+                                            <input class="form-check-input" type="radio" name="IsOccupied"
+                                                   value="false" id="statusFree" checked>
+                                            <label class="form-check-label fw-bold fs-5 text-success" for="statusFree">
+                                                Libre
+                                            </label>
+                                            <p class="text-muted small mt-2">La place sera disponible immédiatement</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check card h-100 border @(Model.ParkingSlotInfo?.IsOccupied == true ? "border-primary shadow-sm" : "border-light")"
+                                         onclick="document.querySelector('input[name=\" IsOccupied\"][value=\"true\"]').checked =true; updateSelection()">
+                                        <div class="card-body text-center p-4">
+                                            <div class="mb-3">
+                                                <i class="bi bi-x-circle-fill text-danger fs-1"></i>
+                                            </div>
+                                            <input class="form-check-input" type="radio" name="IsOccupied"
+                                                   value="true" id="statusOccupied">
+                                            <label class="form-check-label fw-bold fs-5 text-danger" for="statusOccupied">
+                                                Occupé
+                                            </label>
+                                            <p class="text-muted small mt-2">La place sera marquée comme occupée</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-text text-muted mt-2 d-flex align-items-center">
+                                <i class="bi bi-question-circle me-1"></i>
+                                Cette option définit le statut initial de la place lors de sa création
+                            </div>
+                        </div>
+
+                        <!-- Indicateur de validation -->
+                        <div class="alert alert-light border mb-4" role="alert">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="bi bi-clipboard-check text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="alert-heading fw-bold mb-1">Validation en temps réel</h6>
+                                    <div class="small text-muted" id="validationMessage">
+                                        Remplissez le formulaire pour activer l'enregistrement
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Boutons d'action -->
+                        <div class="row g-3 mt-5 pt-4 border-top">
+                            <div class="col-md-6 d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg shadow-sm d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    <span>Enregistrer la place</span>
+                                </button>
+                            </div>
+                            <div class="col-md-6 d-grid">
+                                <a class="btn btn-outline-secondary btn-lg d-flex align-items-center justify-content-center"
+                                   href="/ParkingSlots/ParkingSlots">
+                                    <i class="bi bi-x-circle me-2"></i>
+                                    Annuler
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Pied de carte avec informations -->
+                <div class="card-footer bg-light border-0 py-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="bi bi-shield-check text-success fs-5"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted">
+                                        <strong>Conseil :</strong> Utilisez une numérotation logique pour faciliter la gestion future des places.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <small class="text-muted">
+                                <i class="bi bi-clock-history me-1"></i>
+                                Formulaire • Création
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styles CSS additionnels -->
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    }
+
+    .bg-gradient-primary {
+        background: var(--primary-gradient);
+    }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+    .form-check .card {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .form-check .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 .25rem .75rem rgba(0,0,0,.1);
+        }
+
+    .form-check-input:checked + .card {
+        border-color: #4e73df !important;
+        background-color: rgba(78, 115, 223, 0.05);
+    }
+
+    .form-check-input {
+        display: none;
+    }
+
+    .input-group .btn-outline-secondary:hover {
+        background-color: #4e73df;
+        border-color: #4e73df;
+        color: white;
+    }
+
+    .input-group-text {
+        background-color: #f8f9fc;
+        border-color: #e3e6f0;
+    }
+
+    .form-control:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+    }
+
+    .border-light {
+        border-color: #e3e6f0 !important;
+    }
+
+    .breadcrumb {
+        background-color: transparent;
+        padding: 0;
+    }
+
+    .breadcrumb-item.active {
+        color: #4e73df;
+    }
+
+    .alert {
+        border-radius: 0.75rem;
+    }
+</style>
+
+<!-- Script JavaScript pour améliorations UX -->
+<script>
+    // Mise à jour visuelle de la sélection des statuts
+    function updateSelection() {
+        document.querySelectorAll('.form-check .card').forEach(card => {
+            card.classList.remove('border-primary', 'shadow-sm');
+        });
+
+        const selectedValue = document.querySelector('input[name="IsOccupied"]:checked').value;
+        const selectedCard = selectedValue === 'true'
+            ? document.querySelector('#statusOccupied').closest('.card')
+            : document.querySelector('#statusFree').closest('.card');
+
+        selectedCard.classList.add('border-primary', 'shadow-sm');
+    }
+
+    // Suggestion automatique de numéro
+    document.getElementById('suggestNumber').addEventListener('click', function() {
+        const suggestions = ['A01', 'B01', 'C01', 'D01', 'A10', 'B10', 'C10', 'P01'];
+        const randomSuggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
+        document.querySelector('input[name="SlotNumber"]').value = randomSuggestion;
+
+        // Animation de feedback
+        this.innerHTML = '<i class="bi bi-check"></i>';
+        this.classList.remove('btn-outline-secondary');
+        this.classList.add('btn-success');
+
+        setTimeout(() => {
+            this.innerHTML = '<i class="bi bi-magic"></i>';
+            this.classList.remove('btn-success');
+            this.classList.add('btn-outline-secondary');
+        }, 1000);
+    });
+
+    // Validation en temps réel
+    document.querySelector('input[name="SlotNumber"]').addEventListener('input', function(e) {
+        const value = e.target.value.trim();
+        const validationMessage = document.getElementById('validationMessage');
+
+        if (!value) {
+            validationMessage.innerHTML = 'Veuillez saisir un numéro de place';
+            validationMessage.className = 'small text-muted';
+            return;
+        }
+
+        // Validation simple du format
+        const isValid = /^[A-Za-z][A-Za-z0-9]*$/.test(value);
+
+        if (isValid) {
+            validationMessage.innerHTML = '<span class="text-success">✓ Format valide</span>';
+        } else {
+            validationMessage.innerHTML = '<span class="text-danger">⚠ Utilisez une lettre suivie de chiffres</span>';
+        }
+    });
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+        updateSelection();
+
+        // Focus sur le premier champ
+        document.querySelector('input[name="SlotNumber"]').focus();
+    });
+
+    // Confirmation avant soumission
+    document.getElementById('createSlotForm').addEventListener('submit', function(e) {
+        const slotNumber = document.querySelector('input[name="SlotNumber"]').value.trim();
+        if (!slotNumber) {
+            e.preventDefault();
+            document.querySelector('input[name="SlotNumber"]').classList.add('is-invalid');
+            return false;
+        }
+
+        // Animation de soumission
+        const submitBtn = this.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Création en cours...';
+        submitBtn.disabled = true;
+    });
+</script>
+

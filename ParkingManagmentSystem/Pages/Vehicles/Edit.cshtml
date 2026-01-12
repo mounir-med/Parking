@@ -1,0 +1,1125 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.Vehicles.EditModel
+@{
+    ViewData["Title"] = "Modifier Véhicule";
+}
+
+<div class="parking-container">
+    <!-- En-tête de page -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="title-section">
+                <div class="d-flex align-items-center">
+                    <div class="header-icon edit">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <div>
+                        <h1>Modifier le Véhicule</h1>
+                        <p class="text-muted">Mettez à jour les informations du véhicule #@Model.VehicleInfo.VehicleId</p>
+                    </div>
+                </div>
+            </div>
+            <div class="action-section">
+                <a class="btn btn-outline-secondary btn-back" href="/Vehicles/Vehicles">
+                    <i class="bi bi-arrow-left"></i> Retour à la liste
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertes -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show alert-card" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-exclamation-triangle-fill me-3"></i>
+                <div>
+                    <strong>Erreur de modification</strong>
+                    <div class="small">@Model.ErrorMessage</div>
+                </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+    }
+
+    <!-- Résumé du véhicule -->
+    <div class="vehicle-summary-card">
+        <div class="card-header">
+            <h5><i class="bi bi-info-circle me-2"></i> Vue d'ensemble du véhicule</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="summary-item">
+                        <div class="summary-label">
+                            <i class="bi bi-tag"></i> ID Véhicule
+                        </div>
+                        <div class="summary-value">
+                            <span class="badge bg-dark">#@Model.VehicleInfo.VehicleId</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="summary-item">
+                        <div class="summary-label">
+                            <i class="bi bi-123"></i> Plaque actuelle
+                        </div>
+                        <div class="summary-value license-plate-display">
+                            @Model.VehicleInfo.LicensePlate
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="summary-item">
+                        <div class="summary-label">
+                            <i class="bi bi-car-front"></i> Type actuel
+                        </div>
+                        <div class="summary-value">
+                            <span class="badge @GetVehicleTypeBadgeClass(Model.VehicleInfo.VehicleType)">
+                                @Model.VehicleInfo.VehicleType
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="summary-item">
+                        <div class="summary-label">
+                            <i class="bi bi-person"></i> Propriétaire
+                        </div>
+                        <div class="summary-value">
+                            @Model.VehicleInfo.OwnerName
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulaire principal -->
+    <div class="form-card edit-form">
+        <div class="card-header">
+            <h5><i class="bi bi-pencil-fill me-2"></i> Modifier les informations</h5>
+            <p class="text-muted mb-0">Mettez à jour les champs nécessaires ci-dessous</p>
+        </div>
+        
+        <form method="post" class="needs-validation" novalidate>
+            <input type="hidden" name="VehicleId" value="@Model.VehicleInfo.VehicleId" />
+            
+            <div class="card-body">
+                <!-- Plaque d'immatriculation -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon-badge">
+                            <i class="bi bi-123"></i>
+                        </div>
+                        <div>
+                            <h6>Plaque d'immatriculation</h6>
+                            <small class="text-muted">Modifiez la plaque d'identification du véhicule</small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-tag-fill me-1"></i>
+                            Nouvelle plaque
+                            <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-with-preview">
+                            <div class="current-value">
+                                <span class="label">Actuelle :</span>
+                                <span class="value">@Model.VehicleInfo.LicensePlate</span>
+                            </div>
+                            <input type="text" 
+                                   class="form-control form-control-lg license-plate-input" 
+                                   name="LicensePlate" 
+                                   value="@Model.VehicleInfo.LicensePlate"
+                                   placeholder="Entrez la nouvelle plaque"
+                                   pattern="[A-Z0-9\-\s]{5,10}"
+                                   maxlength="10"
+                                   required>
+                            <div class="form-text">
+                                <i class="bi bi-info-circle"></i> Format: lettres majuscules et chiffres (ex: AB-123-CD)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Type de véhicule -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon-badge">
+                            <i class="bi bi-car-front"></i>
+                        </div>
+                        <div>
+                            <h6>Type de véhicule</h6>
+                            <small class="text-muted">Sélectionnez le type approprié</small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-gear-fill me-1"></i>
+                            Nouveau type
+                            <span class="text-danger">*</span>
+                        </label>
+                        <div class="vehicle-type-selector">
+                            <div class="current-selection mb-3">
+                                <span class="label">Sélection actuelle :</span>
+                                <span class="badge @GetVehicleTypeBadgeClass(Model.VehicleInfo.VehicleType)">
+                                    <i class="bi @GetVehicleTypeIcon(Model.VehicleInfo.VehicleType) me-1"></i>
+                                    @Model.VehicleInfo.VehicleType
+                                </span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6">
+                                    <input type="radio" class="btn-check" name="VehicleType" value="Voiture" id="typeCar" @(Model.VehicleInfo.VehicleType == "Voiture" ? "checked" : "") required>
+                                    <label class="vehicle-type-option @(Model.VehicleInfo.VehicleType == "Voiture" ? "active" : "")" for="typeCar">
+                                        <i class="bi bi-car-front"></i>
+                                        <span>Voiture</span>
+                                    </label>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <input type="radio" class="btn-check" name="VehicleType" value="Moto" id="typeMoto" @(Model.VehicleInfo.VehicleType == "Moto" ? "checked" : "")>
+                                    <label class="vehicle-type-option @(Model.VehicleInfo.VehicleType == "Moto" ? "active" : "")" for="typeMoto">
+                                        <i class="bi bi-bicycle"></i>
+                                        <span>Moto</span>
+                                    </label>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <input type="radio" class="btn-check" name="VehicleType" value="Camion" id="typeTruck" @(Model.VehicleInfo.VehicleType == "Camion" ? "checked" : "")>
+                                    <label class="vehicle-type-option @(Model.VehicleInfo.VehicleType == "Camion" ? "active" : "")" for="typeTruck">
+                                        <i class="bi bi-truck"></i>
+                                        <span>Camion</span>
+                                    </label>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <input type="radio" class="btn-check" name="VehicleType" value="Bus" id="typeBus" @(Model.VehicleInfo.VehicleType == "Bus" ? "checked" : "")>
+                                    <label class="vehicle-type-option @(Model.VehicleInfo.VehicleType == "Bus" ? "active" : "")" for="typeBus">
+                                        <i class="bi bi-bus-front"></i>
+                                        <span>Bus</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Propriétaire -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon-badge">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <div>
+                            <h6>Propriétaire</h6>
+                            <small class="text-muted">
+                                @if (Model.IsAdmin)
+                                {
+                                    <text>Modifiez l'affectation du propriétaire</text>
+                                }
+                                else
+                                {
+                                    <text>Propriétaire actuel (non modifiable)</text>
+                                }
+                            </small>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-person-badge-fill me-1"></i>
+                            @if (Model.IsAdmin)
+                            {
+                                <text>Nouveau propriétaire</text>
+                            }
+                            else
+                            {
+                                <text>Propriétaire actuel</text>
+                            }
+                            <span class="text-danger">*</span>
+                        </label>
+                        
+                        @if (Model.IsAdmin)
+                        {
+                            <div class="owner-management">
+                                <div class="current-owner-info mb-3">
+                                    <div class="owner-card">
+                                        <div class="owner-avatar">
+                                            <i class="bi bi-person-circle"></i>
+                                        </div>
+                                        <div class="owner-details">
+                                            <h6>@Model.VehicleInfo.OwnerName</h6>
+                                            <small class="text-muted">Propriétaire actuel</small>
+                                        </div>
+                                        <div class="owner-status">
+                                            <span class="badge bg-primary">
+                                                <i class="bi bi-check-circle"></i> Actif
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <label class="form-label mb-2">
+                                    <i class="bi bi-arrow-right-circle"></i> Transférer à :
+                                </label>
+                                <select class="form-select form-select-lg owner-select" name="OwnerId" required>
+                                    <option value="">-- Sélectionnez un nouvel utilisateur --</option>
+                                    @foreach (var user in Model.UsersList)
+                                    {
+                                        <option value="@user.UserId" 
+                                                data-email="@@user.Email"
+                                                data-phone="@@user.Phone"
+                                                @@(Model.VehicleInfo.OwnerId == user.UserId ? "selected" : "")>
+                                            @user.FullName
+                                        </option>
+                                    }
+                                </select>
+                                
+                                <div id="userDetails" class="user-details-card mt-3" style="display: none;">
+                                    <div class="user-details-header">
+                                        <i class="bi bi-person-vcard"></i>
+                                        <h6>Détails de l'utilisateur</h6>
+                                    </div>
+                                    <div class="user-details-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="detail-item">
+                                                    <span class="detail-label">Email :</span>
+                                                    <span class="detail-value" id="userEmail"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="detail-item">
+                                                    <span class="detail-label">Téléphone :</span>
+                                                    <span class="detail-value" id="userPhone"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="owner-display-readonly">
+                                <div class="owner-card current">
+                                    <div class="owner-avatar">
+                                        <i class="bi bi-person-circle"></i>
+                                    </div>
+                                    <div class="owner-details">
+                                        <h6>@Model.VehicleInfo.OwnerName</h6>
+                                        <small class="text-muted">Vous êtes le propriétaire de ce véhicule</small>
+                                    </div>
+                                    <div class="owner-status">
+                                        <span class="badge bg-info">
+                                            <i class="bi bi-shield-check"></i> Propriétaire
+                                        </span>
+                                    </div>
+                                </div>
+                                <input type="hidden" name="OwnerId" value="@Model.VehicleInfo.OwnerId">
+                                <div class="form-text mt-3">
+                                    <div class="alert alert-info border-0 py-2">
+                                        <i class="bi bi-info-circle me-2"></i>
+                                        <small>Seul un administrateur peut modifier le propriétaire d'un véhicule.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions du formulaire -->
+            <div class="card-footer">
+                <div class="form-actions">
+                    <div class="d-flex justify-content-between align-items-center w-100">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="confirmChanges" required>
+                            <label class="form-check-label" for="confirmChanges">
+                                Je confirme la modification de ce véhicule
+                            </label>
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-outline-danger btn-reset">
+                                <i class="bi bi-arrow-clockwise"></i> Réinitialiser
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <i class="bi bi-check-circle"></i> Mettre à jour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Historique des modifications -->
+    <div class="history-card">
+        <div class="card-header">
+            <h5><i class="bi bi-clock-history me-2"></i> Dernières modifications</h5>
+        </div>
+        <div class="card-body">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h6>Véhicule créé</h6>
+                        <small class="text-muted">Date de création : @DateTime.Now.AddDays(-30).ToString("dd/MM/yyyy")</small>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker success"></div>
+                    <div class="timeline-content">
+                        <h6>Dernière modification</h6>
+                        <small class="text-muted">Dernière mise à jour : @DateTime.Now.AddDays(-7).ToString("dd/MM/yyyy HH:mm")</small>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="bi bi-info-circle"></i> L'historique complet est disponible dans les journaux du système
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    private string GetVehicleTypeBadgeClass(string vehicleType)
+    {
+        switch (vehicleType?.ToLower())
+        {
+            case "voiture":
+                return "badge-car";
+            case "moto":
+                return "badge-moto";
+            case "camion":
+                return "badge-truck";
+            case "bus":
+                return "badge-bus";
+            default:
+                return "badge-default";
+        }
+    }
+
+    private string GetVehicleTypeIcon(string vehicleType)
+    {
+        switch (vehicleType?.ToLower())
+        {
+            case "voiture":
+                return "bi-car-front";
+            case "moto":
+                return "bi-bicycle";
+            case "camion":
+                return "bi-truck";
+            case "bus":
+                return "bi-bus-front";
+            default:
+                return "bi-car-front";
+        }
+    }
+}
+
+<style>
+    /* Variables CSS - Cohérent avec le design précédent */
+    :root {
+        --parking-primary: #4361ee;
+        --parking-secondary: #3a0ca3;
+        --parking-success: #4cc9f0;
+        --parking-danger: #f72585;
+        --parking-warning: #f8961e;
+        --parking-info: #4895ef;
+        --parking-light: #f8f9fa;
+        --parking-dark: #212529;
+        --parking-gray: #6c757d;
+        --parking-border: #e9ecef;
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+        --border-radius: 12px;
+        --transition: all 0.3s ease;
+        --edit-color: #9d4edd;
+    }
+
+    /* Structure principale */
+    .parking-container {
+        padding: 1.5rem;
+        background-color: #f5f7fb;
+        min-height: calc(100vh - 60px);
+    }
+
+    /* En-tête de page */
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .header-icon.edit {
+        background: linear-gradient(135deg, var(--edit-color), #7b2cbf);
+    }
+
+    .title-section h1 {
+        color: var(--parking-dark);
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .title-section .text-muted {
+        color: var(--parking-gray) !important;
+        font-size: 0.95rem;
+    }
+
+    /* Bouton retour */
+    .btn-back {
+        border-radius: 8px;
+        padding: 0.5rem 1.25rem;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    /* Résumé du véhicule */
+    .vehicle-summary-card {
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        border: none;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+
+    .vehicle-summary-card .card-header {
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        border-bottom: 1px solid var(--parking-border);
+        padding: 1.25rem 1.5rem;
+    }
+
+    .vehicle-summary-card .card-body {
+        padding: 1.5rem;
+    }
+
+    .summary-item {
+        text-align: center;
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: #f8fafc;
+        height: 100%;
+    }
+
+    .summary-label {
+        color: var(--parking-gray);
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .summary-label i {
+        font-size: 1rem;
+    }
+
+    .summary-value {
+        font-weight: 600;
+        color: var(--parking-dark);
+        font-size: 1.1rem;
+    }
+
+    .license-plate-display {
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+        letter-spacing: 1px;
+        color: var(--parking-primary);
+    }
+
+    /* Badges */
+    .badge-car {
+        background-color: rgba(67, 97, 238, 0.1);
+        color: var(--parking-primary);
+        padding: 0.5rem 1rem;
+    }
+
+    .badge-moto {
+        background-color: rgba(248, 150, 30, 0.1);
+        color: var(--parking-warning);
+        padding: 0.5rem 1rem;
+    }
+
+    .badge-truck {
+        background-color: rgba(108, 117, 125, 0.1);
+        color: var(--parking-gray);
+        padding: 0.5rem 1rem;
+    }
+
+    .badge-bus {
+        background-color: rgba(157, 78, 221, 0.1);
+        color: var(--edit-color);
+        padding: 0.5rem 1rem;
+    }
+
+    /* Carte de formulaire */
+    .form-card.edit-form {
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        border: 2px solid rgba(157, 78, 221, 0.1);
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-card .card-header {
+        background: linear-gradient(135deg, rgba(157, 78, 221, 0.05), rgba(157, 78, 221, 0.1));
+        border-bottom: 1px solid rgba(157, 78, 221, 0.2);
+        padding: 1.5rem 1.75rem;
+    }
+
+    .form-card .card-header h5 i {
+        color: var(--edit-color);
+    }
+
+    /* Sections du formulaire */
+    .form-section {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--parking-border);
+    }
+
+    .form-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        gap: 1rem;
+    }
+
+    .section-icon-badge {
+        width: 48px;
+        height: 48px;
+        background-color: rgba(157, 78, 221, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--edit-color);
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .section-header h6 {
+        color: var(--parking-dark);
+        font-weight: 600;
+        margin: 0;
+        font-size: 1.1rem;
+    }
+
+    /* Input avec prévisualisation */
+    .input-with-preview .current-value {
+        background-color: #f8fafc;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--parking-border);
+    }
+
+    .current-value .label {
+        color: var(--parking-gray);
+        font-size: 0.9rem;
+        margin-right: 0.5rem;
+    }
+
+    .current-value .value {
+        font-weight: 600;
+        color: var(--parking-dark);
+        font-family: 'Courier New', monospace;
+    }
+
+    /* Sélecteur de type de véhicule */
+    .current-selection {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .current-selection .label {
+        color: var(--parking-gray);
+        font-size: 0.9rem;
+    }
+
+    .vehicle-type-option {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: 1.5rem 0.5rem;
+        border: 2px solid var(--parking-border);
+        border-radius: 10px;
+        background-color: white;
+        cursor: pointer;
+        transition: var(--transition);
+        text-align: center;
+        color: var(--parking-gray);
+    }
+
+    .vehicle-type-option i {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .btn-check:checked + .vehicle-type-option,
+    .vehicle-type-option.active {
+        border-color: var(--edit-color);
+        background-color: rgba(157, 78, 221, 0.05);
+        color: var(--edit-color);
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(157, 78, 221, 0.15);
+    }
+
+    /* Gestion des propriétaires */
+    .owner-card {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        background-color: #f8fafc;
+        border-radius: 10px;
+        border: 1px solid var(--parking-border);
+        gap: 1rem;
+    }
+
+    .owner-card.current {
+        background-color: rgba(67, 97, 238, 0.05);
+        border-color: rgba(67, 97, 238, 0.2);
+    }
+
+    .owner-avatar {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, var(--parking-primary), var(--parking-secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+    }
+
+    .owner-details {
+        flex: 1;
+    }
+
+    .owner-details h6 {
+        margin: 0;
+        color: var(--parking-dark);
+        font-weight: 600;
+    }
+
+    .owner-status .badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    /* Sélecteur de propriétaire */
+    .owner-select {
+        border: 2px solid var(--parking-border);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+    }
+
+    .owner-select:focus {
+        border-color: var(--edit-color);
+        box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.2);
+    }
+
+    /* Détails utilisateur */
+    .user-details-card {
+        background-color: #f8fafc;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--parking-border);
+    }
+
+    .user-details-header {
+        background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-bottom: 1px solid var(--parking-border);
+    }
+
+    .user-details-header i {
+        color: var(--edit-color);
+    }
+
+    .user-details-body {
+        padding: 1.25rem;
+    }
+
+    .detail-item {
+        margin-bottom: 0.75rem;
+    }
+
+    .detail-label {
+        color: var(--parking-gray);
+        font-size: 0.9rem;
+        display: inline-block;
+        width: 100px;
+    }
+
+    .detail-value {
+        color: var(--parking-dark);
+        font-weight: 500;
+    }
+
+    /* Actions du formulaire */
+    .form-actions {
+        padding: 1rem 0;
+    }
+
+    .form-check-input:checked {
+        background-color: var(--edit-color);
+        border-color: var(--edit-color);
+    }
+
+    .form-check-label {
+        color: var(--parking-dark);
+        font-weight: 500;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-reset {
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .btn-submit {
+        padding: 0.75rem 2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        background-color: var(--edit-color);
+        border-color: var(--edit-color);
+        min-width: 180px;
+    }
+
+    .btn-submit:hover {
+        background-color: #7b2cbf;
+        border-color: #7b2cbf;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3);
+    }
+
+    /* Historique des modifications */
+    .history-card {
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        border: none;
+        overflow: hidden;
+    }
+
+    .history-card .card-header {
+        background-color: #f8fafc;
+        border-bottom: 1px solid var(--parking-border);
+        padding: 1.25rem 1.5rem;
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 2rem;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 15px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background-color: var(--parking-border);
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 1.5rem;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: -2rem;
+        top: 0;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: var(--parking-gray);
+    }
+
+    .timeline-marker.success {
+        background-color: var(--parking-success);
+    }
+
+    .timeline-content h6 {
+        color: var(--parking-dark);
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .parking-container {
+            padding: 1rem;
+        }
+        
+        .header-content {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+            width: 100%;
+        }
+        
+        .btn-reset, .btn-submit {
+            width: 100%;
+        }
+        
+        .form-actions > .d-flex {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .owner-card {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .vehicle-type-option {
+            padding: 1rem 0.5rem;
+        }
+        
+        .vehicle-type-option i {
+            font-size: 1.5rem;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .summary-item {
+            margin-bottom: 1rem;
+        }
+        
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .section-icon-badge {
+            margin-bottom: 0.5rem;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form.needs-validation');
+            const licensePlateInput = document.querySelector('.license-plate-input');
+            const ownerSelect = document.querySelector('.owner-select');
+            const userDetailsCard = document.getElementById('userDetails');
+            const resetButton = document.querySelector('.btn-reset');
+            const originalValues = {
+                licensePlate: '@Model.VehicleInfo.LicensePlate',
+                vehicleType: '@Model.VehicleInfo.VehicleType',
+                ownerId: '@Model.VehicleInfo.OwnerId'
+            };
+
+            // Formater la plaque d'immatriculation
+            if (licensePlateInput) {
+                licensePlateInput.addEventListener('input', function(e) {
+                    this.value = this.value.toUpperCase().replace(/[^A-Z0-9\-\s]/g, '');
+                });
+            }
+
+            // Afficher les détails de l'utilisateur sélectionné
+            if (ownerSelect && userDetailsCard) {
+                ownerSelect.addEventListener('change', function() {
+                    const selectedOption = this.options[this.selectedIndex];
+                    
+                    if (selectedOption.value) {
+                        const email = selectedOption.getAttribute('data-email');
+                        const phone = selectedOption.getAttribute('data-phone');
+                        
+                        document.getElementById('userEmail').textContent = email || 'Non disponible';
+                        document.getElementById('userPhone').textContent = phone || 'Non disponible';
+                        
+                        userDetailsCard.style.display = 'block';
+                        
+                        // Animation d'apparition
+                        userDetailsCard.style.opacity = '0';
+                        userDetailsCard.style.transform = 'translateY(10px)';
+                        setTimeout(() => {
+                            userDetailsCard.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                            userDetailsCard.style.opacity = '1';
+                            userDetailsCard.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        userDetailsCard.style.display = 'none';
+                    }
+                });
+            }
+
+            // Bouton de réinitialisation
+            if (resetButton) {
+                resetButton.addEventListener('click', function() {
+                    if (confirm('Êtes-vous sûr de vouloir réinitialiser tous les changements ?')) {
+                        // Réinitialiser la plaque
+                        if (licensePlateInput) {
+                            licensePlateInput.value = originalValues.licensePlate;
+                        }
+                        
+                        // Réinitialiser le type de véhicule
+                        const vehicleTypeInputs = document.querySelectorAll('input[name="VehicleType"]');
+                        vehicleTypeInputs.forEach(input => {
+                            input.checked = (input.value === originalValues.vehicleType);
+                            const label = document.querySelector(`label[for="${input.id}"]`);
+                            if (input.checked) {
+                                label.classList.add('active');
+                            } else {
+                                label.classList.remove('active');
+                            }
+                        });
+                        
+                        // Réinitialiser le propriétaire
+                        if (ownerSelect) {
+                            ownerSelect.value = originalValues.ownerId;
+                            ownerSelect.dispatchEvent(new Event('change'));
+                        }
+                        
+                        // Réinitialiser la confirmation
+                        const confirmCheckbox = document.getElementById('confirmChanges');
+                        if (confirmCheckbox) {
+                            confirmCheckbox.checked = false;
+                        }
+                        
+                        // Afficher un message de succès
+                        showToast('Les changements ont été réinitialisés', 'success');
+                    }
+                });
+            }
+
+            // Validation du formulaire
+            form.addEventListener('submit', function(event) {
+                const confirmCheckbox = document.getElementById('confirmChanges');
+                
+                if (!confirmCheckbox || !confirmCheckbox.checked) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    
+                    confirmCheckbox.focus();
+                    confirmCheckbox.classList.add('is-invalid');
+                    
+                    showToast('Veuillez confirmer la modification du véhicule', 'warning');
+                    return false;
+                }
+                
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    
+                    const invalidFields = form.querySelectorAll(':invalid');
+                    invalidFields.forEach(field => {
+                        field.classList.add('is-invalid');
+                        
+                        // Animation de shake
+                        field.style.animation = 'shake 0.5s';
+                        setTimeout(() => {
+                            field.style.animation = '';
+                        }, 500);
+                    });
+                    
+                    showToast('Veuillez corriger les erreurs dans le formulaire', 'danger');
+                }
+                
+                form.classList.add('was-validated');
+            }, false);
+
+            // Fonction pour afficher les toasts
+            function showToast(message, type = 'info') {
+                const toastContainer = document.getElementById('toastContainer') || createToastContainer();
+                const toastId = 'toast-' + Date.now();
+                
+                const toast = document.createElement('div');
+                toast.className = `toast align-items-center text-bg-${type} border-0`;
+                toast.id = toastId;
+                toast.setAttribute('role', 'alert');
+                toast.setAttribute('aria-live', 'assertive');
+                toast.setAttribute('aria-atomic', 'true');
+                
+                toast.innerHTML = `
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="bi ${getToastIcon(type)} me-2"></i>
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                `;
+                
+                toastContainer.appendChild(toast);
+                
+                const bsToast = new bootstrap.Toast(toast);
+                bsToast.show();
+                
+                toast.addEventListener('hidden.bs.toast', function() {
+                    toast.remove();
+                });
+            }
+            
+            function createToastContainer() {
+                const container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+                container.style.zIndex = '1050';
+                document.body.appendChild(container);
+                return container;
+            }
+            
+            function getToastIcon(type) {
+                switch(type) {
+                    case 'success': return 'bi-check-circle-fill';
+                    case 'danger': return 'bi-exclamation-triangle-fill';
+                    case 'warning': return 'bi-exclamation-circle-fill';
+                    default: return 'bi-info-circle-fill';
+                }
+            }
+
+            // Animation d'entrée
+            const formSections = document.querySelectorAll('.form-section');
+            formSections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+}

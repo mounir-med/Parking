@@ -1,0 +1,375 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.Cart.GetCartItemsModel
+@{
+    ViewData["Title"] = "Mon Panier";
+}
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --success-gradient: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+        --danger-gradient: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    }
+
+    body {
+        background-color: #f5f7fb;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .page-header {
+        background: var(--primary-gradient);
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    }
+
+    .cart-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .cart-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .cart-header {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 1.25rem 1.5rem;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .cart-items {
+        padding: 0;
+    }
+
+    .cart-item {
+        padding: 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s ease;
+    }
+
+    .cart-item:hover {
+        background: #f8fafc;
+    }
+
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+
+    .item-info {
+        flex: 1;
+    }
+
+    .license-plate {
+        background: #f1f5f9;
+        padding: 0.25rem 0.75rem;
+        border-radius: 8px;
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        letter-spacing: 1px;
+        border: 2px solid #e2e8f0;
+        display: inline-block;
+        margin-bottom: 0.5rem;
+    }
+
+    .item-details {
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .item-price {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #667eea;
+    }
+
+    .remove-btn {
+        background: var(--danger-gradient);
+        border: none;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .remove-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+    }
+
+    .cart-summary {
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8ebff 100%);
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .total-amount {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 1rem;
+    }
+
+    .checkout-btn {
+        background: var(--success-gradient);
+        border: none;
+        padding: 1rem 3rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 12px;
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(66, 230, 149, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .empty-cart i {
+        font-size: 5rem;
+        color: #cbd5e1;
+        margin-bottom: 1.5rem;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 3rem;
+    }
+
+    .spinner {
+        border: 4px solid #f3f4f6;
+        border-top: 4px solid #667eea;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+    }
+
+    @@keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+
+<div class="cart-container">
+    <!-- En-tête -->
+    <div class="page-header">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-cart3 me-3" style="font-size: 2rem;"></i>
+            <div>
+                <h1 class="h2 mb-1">Mon Panier</h1>
+                <p class="mb-0 opacity-75">Gérez vos véhicules en attente de paiement</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zone de chargement -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Chargement de votre panier...</p>
+    </div>
+
+    <!-- Contenu du panier -->
+    <div id="cart-content" style="display: none;">
+        <div class="cart-card">
+            <div class="cart-header">
+                <span>
+                    <i class="bi bi-list-check me-2"></i>
+                    Articles dans votre panier
+                </span>
+                <span id="cart-count" class="badge bg-light text-dark">0</span>
+            </div>
+            
+            <div id="cart-items" class="cart-items">
+                <!-- Les articles seront chargés ici via JavaScript -->
+            </div>
+
+            <div class="cart-summary">
+                <h5 class="text-muted mb-2">Total à payer</h5>
+                <div id="total-amount" class="total-amount">0.00 DH</div>
+                <p class="text-muted small mb-4">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Frais de stationnement calculés selon la durée
+                </p>
+                
+                <div class="d-flex gap-3 justify-content-center">
+                    <a href="/ParkingRecords/ParkingRecords" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Retour
+                    </a>
+                    <a href="/Payment/Checkout" id="checkout-btn" class="checkout-btn">
+                        <i class="bi bi-credit-card me-2"></i>
+                        Procéder au Paiement
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panier vide -->
+    <div id="empty-cart" class="cart-card" style="display: none;">
+        <div class="empty-cart">
+            <i class="bi bi-cart-x"></i>
+            <h3 class="text-muted mb-3">Votre panier est vide</h3>
+            <p class="text-muted mb-4">Ajoutez des véhicules à votre panier pour procéder au paiement</p>
+            <a href="/ParkingRecords/ParkingRecords" class="btn btn-primary">
+                <i class="bi bi-arrow-left me-2"></i>Retour aux enregistrements
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let cartData = { items: [], totalAmount: 0 };
+
+        // Charger le panier au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+        });
+
+        // Fonction pour charger le panier
+        async function loadCart() {
+            try {
+                const response = await fetch('/Cart/GetCartItems');
+                const data = await response.json();
+                
+                if (data.success === false) {
+                    showError(data.message);
+                    return;
+                }
+
+                cartData = data;
+                displayCart();
+            } catch (error) {
+                console.error('Erreur lors du chargement du panier:', error);
+                showError('Erreur lors du chargement du panier');
+            }
+        }
+
+        // Fonction pour afficher le panier
+        function displayCart() {
+            document.getElementById('loading').style.display = 'none';
+            
+            if (cartData.items.length === 0) {
+                document.getElementById('empty-cart').style.display = 'block';
+                document.getElementById('cart-content').style.display = 'none';
+            } else {
+                document.getElementById('cart-content').style.display = 'block';
+                document.getElementById('empty-cart').style.display = 'none';
+                
+                // Mettre à jour le compteur
+                document.getElementById('cart-count').textContent = cartData.items.length;
+                
+                // Mettre à jour le total
+                document.getElementById('total-amount').textContent = cartData.totalAmount.toFixed(2) + ' DH';
+                
+                // Afficher les articles
+                const cartItemsContainer = document.getElementById('cart-items');
+                cartItemsContainer.innerHTML = '';
+                
+                cartData.items.forEach(item => {
+                    const itemElement = createCartItemElement(item);
+                    cartItemsContainer.appendChild(itemElement);
+                });
+            }
+        }
+
+        // Fonction pour créer un élément d'article du panier
+        function createCartItemElement(item) {
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <div class="item-info">
+                    <div class="license-plate">${item.vehiclePlate}</div>
+                    <div class="item-details">
+                        <i class="bi bi-geo-alt me-1"></i>Place ${item.slotNumber} • 
+                        <i class="bi bi-clock me-1"></i>Entrée: ${item.entryTime}
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="item-price">${item.totalPrice.toFixed(2)} DH</div>
+                    <button class="remove-btn" onclick="removeItem(${item.cartItemId})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            `;
+            return div;
+        }
+
+        // Fonction pour supprimer un article
+        async function removeItem(cartItemId) {
+            if (!confirm('Êtes-vous sûr de vouloir retirer cet article du panier ?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/Cart/RemoveItem?id=${cartItemId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Recharger le panier
+                    document.getElementById('loading').style.display = 'block';
+                    document.getElementById('cart-content').style.display = 'none';
+                    document.getElementById('empty-cart').style.display = 'none';
+                    
+                    setTimeout(() => {
+                        loadCart();
+                    }, 500);
+                } else {
+                    showError(data.message);
+                }
+            } catch (error) {
+                console.error('Erreur lors de la suppression:', error);
+                showError('Erreur lors de la suppression de l\'article');
+            }
+        }
+
+        // Fonction pour afficher les erreurs
+        function showError(message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-danger alert-dismissible fade show';
+            alertDiv.innerHTML = `
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            const container = document.querySelector('.cart-container');
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            // Auto-dismiss après 5 secondes
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+    </script>
+}

@@ -1,0 +1,48 @@
+@page
+@model ParkingManagmentSystem.Pages.Payment.CheckTablesModel
+@{
+    ViewData["Title"] = "Vérification Tables";
+}
+
+<div class="container mt-4">
+    <h2>Vérification et Création des Tables</h2>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5>Informations des Tables</h5>
+            <pre style="white-space: pre-wrap; font-family: monospace; background: #f8f9fa; padding: 1rem; border-radius: 5px;">@Model.TablesInfo</pre>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <form method="post">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Créer la Table Payments
+                </button>
+            </form>
+        </div>
+        <div class="col-md-6">
+            <a href="/Payment/Checkout" class="btn btn-success">
+                <i class="bi bi-arrow-right me-2"></i>
+                Retour au Checkout
+            </a>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <h5>Structure recommandée pour la table Payments :</h5>
+        <pre class="bg-light p-3">
+CREATE TABLE Payments (
+    PaymentId int IDENTITY(1,1) PRIMARY KEY,
+    UserId int NOT NULL,
+    Amount decimal(10,2) NOT NULL,
+    PaymentDate datetime NOT NULL,
+    PaymentMethod nvarchar(50) NOT NULL,
+    Status nvarchar(20) NOT NULL DEFAULT 'Completed',
+    CreatedAt datetime DEFAULT GETDATE()
+)
+        </pre>
+    </div>
+</div>

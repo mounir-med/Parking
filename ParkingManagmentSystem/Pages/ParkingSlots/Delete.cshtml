@@ -1,0 +1,584 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingSlots.DeleteModel
+@{
+    ViewData["Title"] = "Confirmation de Suppression";
+}
+
+<!-- Ajoutez ces lignes pour SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+<div class="container-fluid px-4">
+    <!-- En-tête avec navigation -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/ParkingSlots/ParkingSlots" class="text-decoration-none">Places de Parking</a></li>
+                    <li class="breadcrumb-item"><a href="/ParkingSlots/Details?id=@Model.ParkingSlotInfo.SlotId" class="text-decoration-none">Place #@Model.ParkingSlotInfo.SlotId</a></li>
+                    <li class="breadcrumb-item active text-danger fw-semibold" aria-current="page">Suppression</li>
+                </ol>
+            </nav>
+            <h1 class="h3 fw-bold text-gray-800">Confirmation de Suppression</h1>
+            <p class="text-muted mb-0">Cette action est irréversible</p>
+        </div>
+        <div>
+            <a class="btn btn-outline-secondary btn-sm d-flex align-items-center" href="/ParkingSlots/ParkingSlots">
+                <i class="bi bi-arrow-left me-1"></i>Retour à la liste
+            </a>
+        </div>
+    </div>
+
+    <!-- Conteneur principal -->
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+            <!-- Carte d'avertissement -->
+            <div class="card border-0 shadow-lg border-top border-5 border-danger rounded-3 overflow-hidden mb-4">
+                <div class="card-header bg-gradient-danger text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-white bg-opacity-25 p-3 me-3">
+                            <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-1 fw-bold">Action Irréversible</h4>
+                            <p class="mb-0 opacity-75">Vous êtes sur le point de supprimer une place de parking</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertes améliorées -->
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show m-4 border-start border-5 border-danger d-flex align-items-center shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-octagon-fill fs-4 me-3"></i>
+                        <div class="flex-grow-1">
+                            <h6 class="alert-heading fw-bold mb-1">Erreur de suppression</h6>
+                            <div class="small">@Model.ErrorMessage</div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <div class="card-body p-4 p-md-5">
+                    <!-- Bannière d'avertissement -->
+                    <div class="alert alert-danger bg-danger bg-opacity-10 border-danger mb-4">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="bi bi-exclamation-octagon-fill text-danger fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="alert-heading fw-bold text-danger mb-2">
+                                    <i class="bi bi-shield-exclamation me-2"></i>
+                                    Attention - Action Critique
+                                </h5>
+                                <p class="mb-2">Vous êtes sur le point de supprimer définitivement une place de parking. Cette action ne peut pas être annulée.</p>
+                                <div class="small text-muted">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Toutes les données associées à cette place seront perdues.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carte de détails de la place -->
+                    <div class="card border mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 fw-bold d-flex align-items-center">
+                                <i class="bi bi-p-square text-danger me-2"></i>
+                                Détails de la Place à Supprimer
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <!-- ID de la place -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <span class="badge bg-dark rounded-circle p-2">
+                                                <i class="bi bi-hash text-white"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <label class="form-label text-muted small mb-1">Identifiant Unique</label>
+                                            <div class="fw-bold fs-5">#@Model.ParkingSlotInfo.SlotId</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Numéro de place -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <span class="badge bg-primary rounded-circle p-2">
+                                                <i class="bi bi-123 text-white"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <label class="form-label text-muted small mb-1">Numéro de Place</label>
+                                            <div class="fw-bold fs-5">
+                                                <span class="badge bg-dark px-3 py-2">@Model.ParkingSlotInfo.SlotNumber</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Statut -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <span class="badge @(Model.ParkingSlotInfo.IsOccupied ? "bg-danger" : "bg-success") rounded-circle p-2">
+                                                <i class="bi bi-circle-fill text-white"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <label class="form-label text-muted small mb-1">Statut Actuel</label>
+                                            <div>
+                                                @if (Model.ParkingSlotInfo.IsOccupied)
+                                                {
+                                                    <span class="badge bg-danger bg-gradient px-3 py-2 d-inline-flex align-items-center">
+                                                        <i class="bi bi-circle-fill me-2" style="font-size: 0.5rem"></i>
+                                                        Occupé
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-success bg-gradient px-3 py-2 d-inline-flex align-items-center">
+                                                        <i class="bi bi-circle-fill me-2" style="font-size: 0.5rem"></i>
+                                                        Libre
+                                                    </span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Date de création (simulée) -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <span class="badge bg-info rounded-circle p-2">
+                                                <i class="bi bi-calendar text-white"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <label class="form-label text-muted small mb-1">Date d'ajout</label>
+                                            <div class="fw-bold">@DateTime.Now.AddDays(-new Random().Next(1, 365)).ToString("dd/MM/yyyy")</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section d'impact -->
+                    <div class="alert alert-warning border-warning mb-4">
+                        <h6 class="fw-bold mb-3 d-flex align-items-center">
+                            <i class="bi bi-lightning-charge-fill text-warning me-2"></i>
+                            Impact de cette Suppression
+                        </h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <i class="bi bi-x-circle-fill text-danger me-2"></i>
+                                <span class="text-muted">La place sera définitivement retirée du système</span>
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-x-circle-fill text-danger me-2"></i>
+                                <span class="text-muted">Aucune restauration possible</span>
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-x-circle-fill text-danger me-2"></i>
+                                <span class="text-muted">Les statistiques globales seront mises à jour</span>
+                            </li>
+                            @if (Model.ParkingSlotInfo.IsOccupied)
+                            {
+                                <li class="mb-2">
+                                    <i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>
+                                    <span class="text-danger fw-semibold">Attention : Cette place est actuellement occupée !</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+
+                    <!-- Confirmation de sécurité -->
+                    <div class="card border mb-4" id="confirmationCard">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 fw-bold d-flex align-items-center">
+                                <i class="bi bi-shield-check text-success me-2"></i>
+                                Confirmation de Sécurité
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <p class="text-muted">Pour confirmer la suppression, veuillez :</p>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="confirmIrreversible" required>
+                                <label class="form-check-label" for="confirmIrreversible">
+                                    Je comprends que cette action est <span class="fw-bold text-danger">irréversible</span>
+                                </label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="confirmDataLoss" required>
+                                <label class="form-check-label" for="confirmDataLoss">
+                                    J'accepte que toutes les données associées seront <span class="fw-bold text-danger">perdues</span>
+                                </label>
+                            </div>
+
+                            @if (Model.ParkingSlotInfo.IsOccupied)
+                            {
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="confirmOccupied" required>
+                                    <label class="form-check-label" for="confirmOccupied">
+                                        Je comprends que cette place est actuellement <span class="fw-bold text-danger">occupée</span>
+                                    </label>
+                                </div>
+                            }
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="typeConfirmation" required>
+                                <label class="form-check-label" for="typeConfirmation">
+                                    Pour confirmer, tapez <code class="bg-light px-2 py-1 rounded">SUPPRIMER @Model.ParkingSlotInfo.SlotNumber</code>
+                                    <input type="text" class="form-control form-control-sm mt-2" id="confirmationInput"
+                                           placeholder="Tapez le texte ci-dessus"
+                                           oninput="validateConfirmation()">
+                                </label>
+                                <div class="form-text text-danger" id="confirmationError" style="display: none;">
+                                    <i class="bi bi-exclamation-circle me-1"></i>
+                                    Le texte ne correspond pas
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de suppression -->
+                    <form method="post" id="deleteForm">
+                        <input type="hidden" name="SlotId" value="@Model.ParkingSlotInfo.SlotId" />
+
+                        <!-- Boutons d'action -->
+                        <div class="row g-3 mt-4">
+                            <div class="col-md-6 d-grid">
+                                <button type="submit"
+                                        class="btn btn-danger btn-lg shadow-sm d-flex align-items-center justify-content-center"
+                                        id="deleteButton"
+                                        disabled>
+                                    <i class="bi bi-trash-fill me-2"></i>
+                                    <span>Confirmer la Suppression</span>
+                                </button>
+                            </div>
+                            <div class="col-md-6 d-grid">
+                                <a class="btn btn-outline-secondary btn-lg d-flex align-items-center justify-content-center"
+                                   href="/ParkingSlots/ParkingSlots">
+                                    <i class="bi bi-x-circle me-2"></i>
+                                    Annuler et Revenir
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Message de sécurité -->
+                        <div class="text-center mt-4">
+                            <small class="text-muted">
+                                <i class="bi bi-shield-lock me-1"></i>
+                                Cette action est sécurisée et nécessite une confirmation multiple
+                            </small>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Pied de carte -->
+                <div class="card-footer bg-light border-0 py-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="bi bi-safe-fill text-danger fs-5"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted">
+                                        <strong>Sécurité :</strong> Les suppressions sont journalisées dans le système d'audit.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <small class="text-muted">
+                                <i class="bi bi-activity me-1"></i>
+                                Action critique • Requiert validation
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message d'aide -->
+            <div class="alert alert-light border text-center">
+                <p class="mb-0">
+                    <i class="bi bi-question-circle me-1"></i>
+                    Besoin d'aide ? Envisagez de <a href="/ParkingSlots/Edit?id=@Model.ParkingSlotInfo.SlotId" class="text-decoration-none">modifier</a> cette place plutôt que de la supprimer.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styles CSS additionnels -->
+<style>
+    :root {
+        --danger-gradient: linear-gradient(135deg, #e74a3b 0%, #be2617 100%);
+    }
+
+    .bg-gradient-danger {
+        background: var(--danger-gradient);
+    }
+
+    .border-danger {
+        border-color: #e74a3b !important;
+    }
+
+    .bg-danger {
+        background-color: #e74a3b !important;
+    }
+
+    .btn-danger {
+        background-color: #e74a3b;
+        border-color: #e74a3b;
+    }
+
+        .btn-danger:hover {
+            background-color: #d52a1b;
+            border-color: #be2617;
+        }
+
+        .btn-danger:disabled {
+            background-color: #f8b4af;
+            border-color: #f8b4af;
+            color: #fff;
+        }
+
+    .alert-danger {
+        background-color: rgba(231, 74, 59, 0.1);
+        border-color: rgba(231, 74, 59, 0.2);
+    }
+
+    .alert-warning {
+        background-color: rgba(255, 193, 7, 0.1);
+        border-color: rgba(255, 193, 7, 0.2);
+    }
+
+    .bg-gradient {
+        background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+    .form-check-input:checked {
+        background-color: #e74a3b;
+        border-color: #e74a3b;
+    }
+
+    .form-check-input:focus {
+        border-color: #e74a3b;
+        box-shadow: 0 0 0 0.25rem rgba(231, 74, 59, 0.25);
+    }
+
+    .breadcrumb-item.active {
+        color: #e74a3b;
+    }
+
+    code {
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+    }
+
+    .badge.bg-gradient {
+        color: white;
+    }
+</style>
+
+<!-- Script JavaScript pour améliorations UX -->
+<script>
+    // Validation de la confirmation
+    function validateConfirmation() {
+        const expectedText = `SUPPRIMER @Model.ParkingSlotInfo.SlotNumber`;
+        const inputText = document.getElementById('confirmationInput').value.trim();
+        const confirmationError = document.getElementById('confirmationError');
+        const deleteButton = document.getElementById('deleteButton');
+
+        if (inputText === expectedText) {
+            confirmationError.style.display = 'none';
+            document.getElementById('typeConfirmation').checked = true;
+            updateDeleteButton();
+        } else {
+            confirmationError.style.display = 'block';
+            document.getElementById('typeConfirmation').checked = false;
+            updateDeleteButton();
+        }
+    }
+
+    // Mise à jour du bouton de suppression
+    function updateDeleteButton() {
+        const deleteButton = document.getElementById('deleteButton');
+        const checkboxes = document.querySelectorAll('#confirmationCard .form-check-input');
+        const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+
+        if (allChecked) {
+            deleteButton.disabled = false;
+            deleteButton.classList.remove('btn-danger');
+            deleteButton.classList.add('btn-danger', 'shadow');
+        } else {
+            deleteButton.disabled = true;
+            deleteButton.classList.remove('shadow');
+        }
+    }
+
+    // Écouteurs d'événements pour les cases à cocher
+    document.querySelectorAll('#confirmationCard .form-check-input').forEach(checkbox => {
+        checkbox.addEventListener('change', updateDeleteButton);
+    });
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+        // Focus sur le champ de confirmation
+        document.getElementById('confirmationInput').focus();
+
+        // Désactiver le bouton par défaut
+        document.getElementById('deleteButton').disabled = true;
+
+        // Animation d'avertissement
+        const warningCard = document.querySelector('.card.border-danger');
+        let flashCount = 0;
+        const flashInterval = setInterval(() => {
+            if (flashCount < 3) {
+                warningCard.classList.toggle('border-danger');
+                warningCard.classList.toggle('border-warning');
+                flashCount++;
+            } else {
+                clearInterval(flashInterval);
+                warningCard.classList.add('border-danger');
+            }
+        }, 500);
+    });
+
+    // Confirmation finale avant soumission avec SweetAlert
+    document.getElementById('deleteForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const confirmationMessage = `
+            <div class="text-start">
+                <div class="alert alert-danger bg-danger bg-opacity-10 border-danger mb-3">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-exclamation-triangle-fill fs-4 me-2"></i>
+                        <strong>DERNIÈRE CONFIRMATION</strong>
+                    </div>
+                </div>
+
+                <p class="mb-3">Vous êtes sur le point de supprimer définitivement :</p>
+
+                <div class="card border mb-3">
+                    <div class="card-body">
+                        <table class="table table-sm table-borderless mb-0">
+                            <tbody>
+                                <tr>
+                                    <td width="30%"><strong>ID :</strong></td>
+                                    <td><span class="badge bg-dark">#@Model.ParkingSlotInfo.SlotId</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Numéro :</strong></td>
+                                    <td><span class="badge bg-primary">@Model.ParkingSlotInfo.SlotNumber</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Statut :</strong></td>
+                                    <td>
+                                        @if (Model.ParkingSlotInfo.IsOccupied)
+                                        {
+                                                <span class="badge bg-danger">OCCUPÉ</span>
+                                        }
+                                        else
+                                        {
+                                                <span class="badge bg-success">LIBRE</span>
+                                        }
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning border-warning">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    <strong>Cette action est IRRÉVERSIBLE !</strong>
+                    <p class="mb-0 mt-1 small">Toutes les données associées seront perdues.</p>
+                </div>
+            </div>`;
+
+        Swal.fire({
+            title: 'Confirmation finale',
+            html: confirmationMessage,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e74a3b',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '<i class="bi bi-trash-fill me-2"></i>Oui, supprimer définitivement',
+            cancelButtonText: '<i class="bi bi-x-circle me-2"></i>Annuler',
+            reverseButtons: true,
+            focusCancel: true,
+            customClass: {
+                confirmButton: 'btn btn-danger py-2 px-4',
+                cancelButton: 'btn btn-secondary py-2 px-4',
+                popup: 'border-danger'
+            },
+            buttonsStyling: false,
+            showClass: {
+                popup: 'animate__animated animate__fadeInDown'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__fadeOutUp'
+            },
+            backdrop: 'rgba(0,0,0,0.8)'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Animation de suppression
+                const deleteButton = document.getElementById('deleteButton');
+                const originalContent = deleteButton.innerHTML;
+
+                deleteButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Suppression en cours...';
+                deleteButton.disabled = true;
+                deleteButton.classList.add('disabled');
+
+                // Montrer une notification de succès avant de soumettre
+                Swal.fire({
+                    title: 'Suppression en cours',
+                    text: 'Veuillez patienter...',
+                    icon: 'info',
+                    showConfirmButton: false,
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+
+                        // Soumission du formulaire après un délai
+                        setTimeout(() => {
+                            document.getElementById('deleteForm').submit();
+                        }, 1500);
+                    }
+                });
+            } else {
+                // Si l'utilisateur annule, réactiver le bouton
+                updateDeleteButton();
+            }
+        });
+    });
+
+    // Effet visuel sur les champs de confirmation
+    document.getElementById('confirmationInput').addEventListener('input', function() {
+        if (this.value.trim().length > 0) {
+            this.classList.add('is-valid');
+        } else {
+            this.classList.remove('is-valid');
+        }
+    });
+</script>

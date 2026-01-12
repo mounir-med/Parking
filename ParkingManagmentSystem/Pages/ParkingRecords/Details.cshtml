@@ -1,0 +1,881 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingRecords.DetailsModel
+@{
+    ViewData["Title"] = "Détails de l'Enregistrement";
+}
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --success-gradient: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+        --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        --hover-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        min-height: 100vh;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .details-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .page-header {
+        background: var(--primary-gradient);
+        border-radius: 20px 20px 0 0;
+        padding: 2.5rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+        .page-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .page-subtitle {
+        font-size: 1rem;
+        opacity: 0.9;
+        font-weight: 400;
+    }
+
+    .record-id {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        font-family: 'Courier New', monospace;
+        font-weight: 600;
+        margin-left: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .alert {
+        border-radius: 12px;
+        border: none;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+    }
+
+    .alert-danger {
+        background: #fee2e2;
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+    }
+
+    .main-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .status-header {
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .status-header.en-cours {
+            background: var(--success-gradient);
+        }
+
+        .status-header.termine {
+            background: var(--info-gradient);
+        }
+
+    .status-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 700;
+        font-size: 0.875rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .status-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: white;
+    }
+
+    .status-icon {
+        font-size: 3rem;
+        opacity: 0.9;
+    }
+
+    .status-text {
+        flex: 1;
+        margin-left: 2rem;
+    }
+
+    .status-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .status-subtitle {
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+
+    .info-grid {
+        padding: 2rem;
+    }
+
+    .info-section {
+        margin-bottom: 2rem;
+    }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+        }
+
+    .section-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #f0f4f8;
+    }
+
+    .section-icon {
+        width: 36px;
+        height: 36px;
+        background: var(--primary-gradient);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .info-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 1.25rem;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+        .info-item:hover {
+            border-color: #e2e8f0;
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+    .info-label {
+        font-size: 0.875rem;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .info-value {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+    }
+
+    .license-plate-badge {
+        background: #2d3748;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        letter-spacing: 2px;
+        font-size: 1.1rem;
+        display: inline-block;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .slot-badge {
+        background: var(--info-gradient);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: inline-block;
+        box-shadow: 0 4px 6px rgba(79, 172, 254, 0.2);
+    }
+
+    .duration-badge {
+        background: var(--warning-gradient);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.25rem;
+        display: inline-block;
+        box-shadow: 0 6px 12px rgba(240, 147, 251, 0.2);
+        animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+        0%
+
+    {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+    }
+
+    .time-display {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .time-item {
+        background: white;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 1rem;
+        min-width: 180px;
+        transition: all 0.3s ease;
+    }
+
+        .time-item:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+    .time-label {
+        font-size: 0.875rem;
+        color: #718096;
+        margin-bottom: 0.5rem;
+    }
+
+    .time-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2d3748;
+        font-family: 'Courier New', monospace;
+    }
+
+    .time-status {
+        font-size: 0.875rem;
+        color: #10b981;
+        font-weight: 600;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #f0f4f8;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        border-radius: 12px;
+        padding: 1rem 2rem;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: var(--primary-gradient);
+        color: white;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+    .btn-warning {
+        background: var(--warning-gradient);
+        color: white;
+    }
+
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(240, 147, 251, 0.3);
+        }
+
+    .btn-secondary {
+        background: #64748b;
+        color: white;
+    }
+
+        .btn-secondary:hover {
+            background: #475569;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(100, 116, 139, 0.3);
+        }
+
+    .btn-outline {
+        background: white;
+        border: 2px solid #e2e8f0;
+        color: #4a5568;
+    }
+
+        .btn-outline:hover {
+            border-color: #cbd5e0;
+            background: #f7fafc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+    .stats-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+        border-radius: 12px;
+        background: #f8fafc;
+        transition: all 0.3s ease;
+    }
+
+        .stat-item:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: #718096;
+    }
+
+    @@media (max-width: 768px) {
+        .details-container
+
+    {
+        padding: 0;
+    }
+
+    .page-header {
+        border-radius: 0;
+        padding: 1.5rem;
+    }
+
+    .status-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .status-text {
+        margin-left: 0;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .info-row {
+        grid-template-columns: 1fr;
+    }
+
+    .time-display {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .time-item {
+        min-width: auto;
+    }
+
+    }
+</style>
+
+<div class="details-container">
+    <!-- En-tête de page -->
+    <div class="page-header">
+        <h1 class="page-title">
+            <i class="bi bi-card-checklist"></i>
+            Détails de l'Enregistrement
+            <span class="record-id">#@Model.ParkingRecordInfo.RecordId</span>
+        </h1>
+        <p class="page-subtitle">
+            Informations complètes sur le stationnement du véhicule
+        </p>
+    </div>
+
+    <!-- Messages d'erreur -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Carte principale -->
+    <div class="main-card">
+        <!-- En-tête de statut -->
+        <div class="status-header @(Model.ParkingRecordInfo.Status == "En cours" ? "en-cours" : "termine")">
+            <div class="status-badge">
+                @if (Model.ParkingRecordInfo.Status == "En cours")
+                {
+                    <i class="bi bi-play-circle me-2"></i>
+                    @* ACTIF *@
+                                }
+                else
+                {
+                    <i class="bi bi-check-circle me-2"></i>
+                    @* TERMINÉ *@
+                                }
+            </div>
+
+            <div class="status-content">
+                <div class="status-icon">
+                    @if (Model.ParkingRecordInfo.Status == "En cours")
+                    {
+                        <i class="bi bi-car-front"></i>
+                    }
+                    else
+                    {
+                        <i class="bi bi-car-front-fill"></i>
+                    }
+                </div>
+                <div class="status-text">
+                    <h2 class="status-title">
+                        @Model.ParkingRecordInfo.Status
+                    </h2>
+                    <p class="status-subtitle">
+                        @if (Model.ParkingRecordInfo.Status == "En cours")
+                        {
+                            <span>Le véhicule est actuellement stationné</span>
+                        }
+                        else
+                        {
+                            <span>Le stationnement a été complété</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenu des informations -->
+        <div class="info-grid">
+            <!-- Section Véhicule -->
+            <div class="info-section">
+                <h3 class="section-title">
+                    <div class="section-icon">
+                        <i class="bi bi-car-front"></i>
+                    </div>
+                    Informations du Véhicule
+                </h3>
+
+                <div class="info-row">
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="bi bi-card-text"></i>
+                            ID Enregistrement
+                        </div>
+                        <div class="info-value">
+                            #@Model.ParkingRecordInfo.RecordId
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="bi bi-123"></i>
+                            Plaque d'immatriculation
+                        </div>
+                        <div class="info-value">
+                            <span class="license-plate-badge">
+                                @Model.ParkingRecordInfo.LicensePlate
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="bi bi-tag"></i>
+                            Type de véhicule
+                        </div>
+                        <div class="info-value">
+                            @Model.ParkingRecordInfo.VehicleType
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Stationnement -->
+            <div class="info-section">
+                <h3 class="section-title">
+                    <div class="section-icon">
+                        <i class="bi bi-p-square"></i>
+                    </div>
+                    Informations de Stationnement
+                </h3>
+
+                <div class="info-row">
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="bi bi-pin-map"></i>
+                            Place de parking
+                        </div>
+                        <div class="info-value">
+                            <span class="slot-badge">
+                                <i class="bi bi-signpost"></i>
+                                Place @Model.ParkingRecordInfo.SlotNumber
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="bi bi-clock-history"></i>
+                            Durée @(Model.ParkingRecordInfo.Status == "En cours" ? "actuelle" : "totale")
+                        </div>
+                        <div class="info-value">
+                            <span class="duration-badge">
+                                @Model.ParkingRecordInfo.Duration
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline des heures -->
+                <div class="mt-4">
+                    <h4 class="mb-3" style="color: #4a5568; font-weight: 600;">
+                        <i class="bi bi-clock me-2"></i>Horaires
+                    </h4>
+
+                    <div class="time-display">
+                        <div class="time-item">
+                            <div class="time-label">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>
+                                Entrée
+                            </div>
+                            <div class="time-value">
+                                @Model.ParkingRecordInfo.EntryTime.ToString("dd/MM/yyyy")
+                            </div>
+                            <div class="time-value">
+                                @Model.ParkingRecordInfo.EntryTime.ToString("HH:mm:ss")
+                            </div>
+                        </div>
+
+                        @if (Model.ParkingRecordInfo.ExitTime.HasValue)
+                        {
+                            <div class="time-item">
+                                <div class="time-label">
+                                    <i class="bi bi-box-arrow-right me-1"></i>
+                                    Sortie
+                                </div>
+                                <div class="time-value">
+                                    @Model.ParkingRecordInfo.ExitTime.Value.ToString("dd/MM/yyyy")
+                                </div>
+                                <div class="time-value">
+                                    @Model.ParkingRecordInfo.ExitTime.Value.ToString("HH:mm:ss")
+                                </div>
+                            </div>
+
+                            <div class="time-item">
+                                <div class="time-label">
+                                    <i class="bi bi-hourglass-split me-1"></i>
+                                    Durée totale
+                                </div>
+                                <div class="time-value">
+                                    @Model.ParkingRecordInfo.Duration
+                                </div>
+                                <div class="time-status">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Stationnement terminé
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="time-item" style="border-style: dashed;">
+                                <div class="time-label">
+                                    <i class="bi bi-box-arrow-right me-1"></i>
+                                    Sortie
+                                </div>
+                                <div class="time-value" style="color: #94a3b8;">
+                                    En attente...
+                                </div>
+                                <div class="time-status" style="color: #f59e0b;">
+                                    <i class="bi bi-clock me-1"></i>
+                                    En cours
+                                </div>
+                            </div>
+
+                            <div class="time-item" style="border-color: #10b981;">
+                                <div class="time-label">
+                                    <i class="bi bi-hourglass-top me-1"></i>
+                                    Temps écoulé
+                                </div>
+                                <div class="time-value">
+                                    @Model.ParkingRecordInfo.Duration
+                                </div>
+                                <div class="time-status">
+                                    <i class="bi bi-play-circle me-1"></i>
+                                    En progression
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistiques rapides -->
+            @if (Model.ParkingRecordInfo.Status == "En cours")
+            {
+                <div class="stats-card">
+                    <h4 class="mb-3" style="color: #2d3748; font-weight: 600;">
+                        <i class="bi bi-graph-up me-2"></i>Statistiques en temps réel
+                    </h4>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">
+                                @Model.ParkingRecordInfo.Duration
+                            </div>
+                            <div class="stat-label">
+                                Durée actuelle
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">
+                                @Model.ParkingRecordInfo.EntryTime.ToString("HH:mm")
+                            </div>
+                            <div class="stat-label">
+                                Heure d'entrée
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">
+                                Place @Model.ParkingRecordInfo.SlotNumber
+                            </div>
+                            <div class="stat-label">
+                                Emplacement
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="action-buttons">
+        @if (Model.ParkingRecordInfo.Status == "En cours")
+        {
+            <a class="btn btn-warning" href="/ParkingRecords/Exit?id=@Model.ParkingRecordInfo.RecordId">
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Enregistrer la Sortie
+            </a>
+        }
+
+        <a class="btn btn-outline" href="/ParkingRecords/ParkingRecords">
+            <i class="bi bi-arrow-left me-2"></i>
+            Retour à la liste
+        </a>
+
+        <a class="btn btn-secondary" href="/ParkingRecords/Details?id=@Model.ParkingRecordInfo.RecordId">
+            <i class="bi bi-arrow-clockwise me-2"></i>
+            Actualiser
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Mise à jour automatique de la durée si le stationnement est en cours
+        document.addEventListener('DOMContentLoaded', function() {
+            const statusElement = document.querySelector('.status-header');
+            if (statusElement && statusElement.classList.contains('en-cours')) {
+                // Animation pour le badge de durée
+                const durationBadge = document.querySelector('.duration-badge');
+                if (durationBadge) {
+                    setInterval(() => {
+                        durationBadge.style.transform = 'scale(1.05)';
+                        setTimeout(() => {
+                            durationBadge.style.transform = 'scale(1)';
+                        }, 300);
+                    }, 2000);
+                }
+
+                // Animation subtile pour l'en-tête
+                const header = document.querySelector('.status-header.en-cours');
+                header.style.animation = 'pulseBackground 3s infinite';
+
+                // Ajout du style d'animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @@keyframes pulseBackground {
+                        0% { opacity: 1; }
+                        50% { opacity: 0.95; }
+                        100% { opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+
+        // Confirmation avant enregistrement de sortie
+        const exitButton = document.querySelector('.btn-warning');
+        if (exitButton) {
+            exitButton.addEventListener('click', function(e) {
+                if (!confirm('Êtes-vous sûr de vouloir enregistrer la sortie de ce véhicule ?')) {
+                    e.preventDefault();
+                }
+            });
+        }
+    </script>
+
+    <style>
+        /* Styles supplémentaires pour les animations */
+        .status-header.en-cours {
+            animation: pulseHeader 3s infinite;
+        }
+
+        @@keyframes pulseHeader {
+            0%
+
+        {
+            box-shadow: 0 0 0 0 rgba(66, 230, 149, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 10px rgba(66, 230, 149, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(66, 230, 149, 0);
+        }
+
+        }
+
+        .license-plate-badge {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .license-plate-badge:after {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: linear-gradient( to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100% );
+                transform: rotate(30deg);
+                animation: shine 3s infinite;
+            }
+
+        @@keyframes shine {
+            0%
+
+        {
+            transform: translateX(-100%) rotate(30deg);
+        }
+
+        100% {
+            transform: translateX(100%) rotate(30deg);
+        }
+
+        }
+
+        /* Amélioration de la timeline */
+        .time-item:first-child {
+            border-left: 4px solid #10b981;
+        }
+
+        .time-item:nth-child(2) {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .time-item:nth-child(3) {
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+}

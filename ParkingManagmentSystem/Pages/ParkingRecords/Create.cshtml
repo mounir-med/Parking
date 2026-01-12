@@ -1,0 +1,832 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingRecords.CreateModel
+@{
+    ViewData["Title"] = "Nouvelle Entrée";
+}
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --success-gradient: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+        --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        --hover-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        min-height: 100vh;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .form-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .header-card {
+        background: var(--primary-gradient);
+        border-radius: 20px 20px 0 0;
+        padding: 2.5rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .header-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .header-card:after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+    .header-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .header-subtitle {
+        font-size: 1rem;
+        opacity: 0.9;
+        font-weight: 400;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 0 0 20px 20px;
+        padding: 2.5rem;
+        box-shadow: var(--card-shadow);
+        position: relative;
+        z-index: 1;
+    }
+
+    .form-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #f0f4f8;
+    }
+
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--primary-gradient);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin: 0;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 0.875rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f8fafc;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .form-control:hover, .form-select:hover {
+            border-color: #cbd5e0;
+            background: white;
+        }
+
+    .select-wrapper {
+        position: relative;
+    }
+
+        .select-wrapper:after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #718096;
+            pointer-events: none;
+            font-size: 0.75rem;
+        }
+
+    .vehicle-option {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .vehicle-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .license-plate {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #2d3748;
+        font-family: 'Courier New', monospace;
+        letter-spacing: 1px;
+    }
+
+    .vehicle-type {
+        font-size: 0.875rem;
+        color: #718096;
+        margin-top: 0.25rem;
+    }
+
+    .owner-name {
+        font-size: 0.875rem;
+        color: #4a5568;
+        font-style: italic;
+    }
+
+    .badge {
+        padding: 0.35em 0.65em;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+
+    .badge-success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .badge-warning {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .badge-danger {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .slot-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem;
+        border-radius: 8px;
+        background: #f8fafc;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+        .slot-option:hover {
+            background: white;
+            border-color: #e2e8f0;
+            transform: translateX(5px);
+        }
+
+        .slot-option.selected {
+            background: white;
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+
+    .slot-number {
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: #2d3748;
+    }
+
+    .slot-status {
+        font-size: 0.875rem;
+    }
+
+    .availability-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: #e6fffa;
+        color: #065f46;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    .datetime-wrapper {
+        position: relative;
+    }
+
+    .datetime-icon {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #718096;
+        pointer-events: none;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid #f0f4f8;
+    }
+
+    .btn {
+        border-radius: 12px;
+        padding: 1rem 2rem;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        border: none;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-primary {
+        background: var(--primary-gradient);
+        color: white;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+    .btn-outline-secondary {
+        background: white;
+        border: 2px solid #e2e8f0;
+        color: #4a5568;
+    }
+
+        .btn-outline-secondary:hover {
+            border-color: #cbd5e0;
+            background: #f7fafc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+    .alert {
+        border-radius: 12px;
+        border: none;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+    }
+
+    .alert-danger {
+        background: #fee2e2;
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+    }
+
+    .alert-success {
+        background: #d1fae5;
+        color: #065f46;
+        border-left: 4px solid #10b981;
+    }
+
+    .alert-warning {
+        background: #fef3c7;
+        color: #92400e;
+        border-left: 4px solid #f59e0b;
+    }
+
+    .no-data-card {
+        text-align: center;
+        padding: 3rem;
+        background: #f8fafc;
+        border-radius: 16px;
+        border: 2px dashed #e2e8f0;
+    }
+
+    .no-data-icon {
+        font-size: 3rem;
+        color: #cbd5e0;
+        margin-bottom: 1rem;
+    }
+
+    .no-data-title {
+        color: #4a5568;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .no-data-text {
+        color: #718096;
+        margin-bottom: 1.5rem;
+    }
+
+    .vehicle-preview {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-top: 1rem;
+        display: none;
+        animation: slideIn 0.3s ease;
+    }
+
+    @@keyframes slideIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .preview-label {
+        font-size: 0.875rem;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.25rem;
+    }
+
+    .preview-value {
+        font-size: 1rem;
+        color: #2d3748;
+        font-weight: 600;
+    }
+
+    @@media (max-width: 768px) {
+        .form-container
+
+    {
+        padding: 0;
+    }
+
+    .header-card, .form-card {
+        border-radius: 0;
+        padding: 1.5rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    }
+</style>
+
+<div class="form-container">
+    <!-- En-tête -->
+    <div class="header-card">
+        <h1 class="header-title">
+            <i class="bi bi-car-front-fill"></i>
+            Nouvelle Entrée
+        </h1>
+        <p class="header-subtitle">
+            Enregistrez l'entrée d'un véhicule dans le parking
+        </p>
+    </div>
+
+    <!-- Messages d'alerte -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @Model.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Formulaire -->
+    <div class="form-card">
+        <form method="post">
+            <!-- Section Véhicule -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="bi bi-car-front"></i>
+                    </div>
+                    <h2 class="section-title">Sélection du Véhicule</h2>
+                </div>
+
+                @if (Model.VehiclesList.Count == 0)
+                {
+                    <div class="no-data-card">
+                        <div class="no-data-icon">
+                            <i class="bi bi-car-front"></i>
+                        </div>
+                        <h3 class="no-data-title">Aucun véhicule disponible</h3>
+                        <p class="no-data-text">
+                            Vous devez d'abord créer un véhicule avant de pouvoir enregistrer une entrée.
+                        </p>
+                        <a href="/Vehicles/Create" class="btn btn-primary">
+                            <i class="bi bi-plus-circle me-2"></i>Créer un nouveau véhicule
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="mb-3">
+                        <label class="form-label">Véhicule (Plaque d'immatriculation)</label>
+                        <div class="select-wrapper">
+                            <select class="form-select" name="VehicleId" id="vehicleSelect" required
+                                    onchange="showVehiclePreview(this)">
+                                <option value="">-- Sélectionnez un véhicule --</option>
+                                @foreach (var vehicle in Model.VehiclesList)
+                                {
+                                    <option value="@vehicle.VehicleId"
+                                            data-type="@vehicle.VehicleType"
+                                            data-license="@vehicle.LicensePlate"
+                                            data-owner="@vehicle.OwnerName"
+                                            @* data-model="@vehicle.Model" *@
+                                    >
+                                        @vehicle.LicensePlate - @vehicle.VehicleType (@vehicle.OwnerName)
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Aperçu du véhicule -->
+                    <div id="vehiclePreview" class="vehicle-preview">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="preview-label">Plaque</div>
+                                <div id="previewLicense" class="preview-value license-plate"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="preview-label">Type</div>
+                                <div id="previewType" class="preview-value"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="preview-label">Propriétaire</div>
+                                <div id="previewOwner" class="preview-value"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="preview-label">Modèle</div>
+                                <div id="previewModel" class="preview-value"></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Section Place de Parking -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="bi bi-p-square"></i>
+                    </div>
+                    <h2 class="section-title">Place de Parking</h2>
+                    @if (Model.AvailableSlotsList.Count > 0)
+                    {
+                        <span class="availability-count">
+                            <i class="bi bi-check-circle-fill"></i>
+                            @Model.AvailableSlotsList.Count places disponibles
+                        </span>
+                    }
+                </div>
+
+                @if (Model.AvailableSlotsList.Count == 0)
+                {
+                    <div class="no-data-card">
+                        <div class="no-data-icon">
+                            <i class="bi bi-slash-circle"></i>
+                        </div>
+                        <h3 class="no-data-title">Parking complet</h3>
+                        <p class="no-data-text">
+                            Toutes les places de parking sont actuellement occupées.
+                            Veuillez attendre qu'une place se libère ou vérifier les sorties en attente.
+                        </p>
+                        <div class="mt-3">
+                            <a href="/ParkingRecords/ParkingRecords" class="btn btn-outline-secondary me-2">
+                                <i class="bi bi-arrow-left me-2"></i>Retour aux enregistrements
+                            </a>
+                            <a href="/ParkingRecords/Exit" class="btn btn-primary">
+                                <i class="bi bi-box-arrow-right me-2"></i>Enregistrer une sortie
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="mb-3">
+                        <label class="form-label">Sélectionnez une place disponible</label>
+                        <div class="select-wrapper">
+                            <select class="form-select" name="SlotId" id="slotSelect" required
+                                    onchange="selectSlot(this)">
+                                <option value="">-- Sélectionnez une place --</option>
+                                @foreach (var slot in Model.AvailableSlotsList)
+                                {
+                                    <option value="@slot.SlotId" data-number="@slot.SlotNumber">
+                                        Place @slot.SlotNumber
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Visualisation des places -->
+                    <div class="mt-4">
+                        <div class="row">
+                            @foreach (var slot in Model.AvailableSlotsList.Take(6))
+                            {
+                                <div class="col-md-4 mb-3">
+                                    <div class="slot-option" onclick="selectSlotOption(@slot.SlotId, '@slot.SlotNumber')">
+                                        <div>
+                                            <div class="slot-number">Place @slot.SlotNumber</div>
+                                            <div class="slot-status text-success">
+                                                <i class="bi bi-check-circle me-1"></i>Disponible
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <i class="bi bi-chevron-right text-muted"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Section Heure d'Entrée -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <h2 class="section-title">Heure d'Entrée</h2>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date et heure d'entrée</label>
+                    <div class="datetime-wrapper">
+                        <input type="datetime-local" class="form-control" name="EntryTime"
+                               value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" required
+                               onchange="updateTimePreview(this)">
+                        <i class="bi bi-calendar3 datetime-icon"></i>
+                    </div>
+                    <small class="text-muted mt-2 d-block">
+                        <i class="bi bi-info-circle me-1"></i>
+                        L'heure actuelle est pré-sélectionnée. Ajustez si nécessaire.
+                    </small>
+                </div>
+
+                <!-- Prévisualisation du temps -->
+                <div id="timePreview" class="vehicle-preview">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="preview-label">Date</div>
+                            <div id="previewDate" class="preview-value"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="preview-label">Heure</div>
+                            <div id="previewTime" class="preview-value"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="preview-label">Dans</div>
+                            <div id="previewFromNow" class="preview-value"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            @if (Model.VehiclesList.Count > 0 && Model.AvailableSlotsList.Count > 0)
+            {
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Enregistrer l'Entrée
+                    </button>
+                    <a class="btn btn-outline-secondary" href="/ParkingRecords/ParkingRecords" role="button">
+                        <i class="bi bi-x-circle me-2"></i>
+                        Annuler
+                    </a>
+                </div>
+            }
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showVehiclePreview(select) {
+            const preview = document.getElementById('vehiclePreview');
+            const selectedOption = select.options[select.selectedIndex];
+
+            if (selectedOption.value) {
+                document.getElementById('previewLicense').textContent = selectedOption.dataset.license;
+                document.getElementById('previewType').textContent = selectedOption.dataset.type;
+                document.getElementById('previewOwner').textContent = selectedOption.dataset.owner;
+                document.getElementById('previewModel').textContent = selectedOption.dataset.model || 'Non spécifié';
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        function selectSlot(select) {
+            const selectedOption = select.options[select.selectedIndex];
+            if (selectedOption.value) {
+                // Mettre en surbrillance la place sélectionnée
+                document.querySelectorAll('.slot-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                const slotNumber = selectedOption.dataset.number;
+                document.querySelectorAll('.slot-option').forEach(option => {
+                    if (option.querySelector('.slot-number').textContent.includes(slotNumber)) {
+                        option.classList.add('selected');
+                    }
+                });
+            }
+        }
+
+        function selectSlotOption(slotId, slotNumber) {
+            const select = document.getElementById('slotSelect');
+            select.value = slotId;
+
+            // Mettre à jour l'affichage
+            document.querySelectorAll('.slot-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            const clickedOption = event.currentTarget;
+            clickedOption.classList.add('selected');
+
+            // Déclencher l'événement change
+            select.dispatchEvent(new Event('change'));
+        }
+
+        function updateTimePreview(input) {
+            const preview = document.getElementById('timePreview');
+            const date = new Date(input.value);
+
+            if (date) {
+                // Formatage de la date
+                const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('previewDate').textContent = date.toLocaleDateString('fr-FR', optionsDate);
+
+                // Formatage de l'heure
+                document.getElementById('previewTime').textContent = date.toLocaleTimeString('fr-FR', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                // Calcul du temps écoulé
+                const now = new Date();
+                const diff = Math.abs(date - now);
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                let fromNow = '';
+                if (date < now) {
+                    fromNow = `Il y a ${hours > 0 ? hours + 'h ' : ''}${minutes}min`;
+                } else {
+                    fromNow = `Dans ${hours > 0 ? hours + 'h ' : ''}${minutes}min`;
+                }
+                document.getElementById('previewFromNow').textContent = fromNow;
+
+                preview.style.display = 'block';
+            }
+        }
+
+        // Initialiser les prévisualisations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser la prévisualisation du temps
+            const timeInput = document.querySelector('input[name="EntryTime"]');
+            updateTimePreview(timeInput);
+
+            // Initialiser les sélecteurs
+            const vehicleSelect = document.getElementById('vehicleSelect');
+            if (vehicleSelect) {
+                showVehiclePreview(vehicleSelect);
+            }
+
+            // Animer les éléments
+            const sections = document.querySelectorAll('.form-section');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.1}s`;
+                section.classList.add('animate__animated', 'animate__fadeInUp');
+            });
+        });
+
+        // Validation du formulaire
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const vehicleSelect = document.getElementById('vehicleSelect');
+            const slotSelect = document.getElementById('slotSelect');
+
+            if (!vehicleSelect.value || !slotSelect.value) {
+                e.preventDefault();
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Champs requis',
+                    text: 'Veuillez sélectionner un véhicule et une place de parking.',
+                    confirmButtonColor: '#667eea',
+                    background: '#ffffff'
+                });
+            }
+        });
+    </script>
+
+    <style>
+        .animate__animated {
+            animation-duration: 0.5s;
+        }
+
+        .slot-option {
+            cursor: pointer;
+            user-select: none;
+        }
+
+            .slot-option.selected {
+                animation: pulse 0.5s ease;
+            }
+
+        @@keyframes pulse {
+            0%
+
+        {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.02);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+
+        }
+    </style>
+}

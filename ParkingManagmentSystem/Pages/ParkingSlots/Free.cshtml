@@ -1,0 +1,720 @@
+﻿@page
+@model ParkingManagmentSystem.Pages.ParkingSlots.FreeModel
+@{
+    ViewData["Title"] = "Libération de Place de Parking";
+}
+
+<!-- Ajoutez ces lignes pour SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+<div class="container-fluid px-4">
+    <!-- En-tête avec navigation -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/ParkingSlots/ParkingSlots" class="text-decoration-none">Places de Parking</a></li>
+                    <li class="breadcrumb-item"><a href="/ParkingSlots/Details?id=@Model.ParkingSlotInfo.SlotId" class="text-decoration-none">Place @Model.ParkingSlotInfo.SlotNumber</a></li>
+                    <li class="breadcrumb-item active text-success fw-semibold" aria-current="page">Libération</li>
+                </ol>
+            </nav>
+            <h1 class="h3 fw-bold text-gray-800">Libération de Place de Parking</h1>
+            <p class="text-muted mb-0">Libérez cette place pour la rendre disponible</p>
+        </div>
+        <div>
+            <a class="btn btn-outline-secondary btn-sm d-flex align-items-center" href="/ParkingSlots/ParkingSlots">
+                <i class="bi bi-arrow-left me-1"></i>Retour à la liste
+            </a>
+        </div>
+    </div>
+
+    <!-- Conteneur principal -->
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+            <!-- Carte de libération -->
+            <div class="card border-0 shadow-lg border-top border-5 border-success rounded-3 overflow-hidden">
+                <div class="card-header bg-gradient-success text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-white bg-opacity-25 p-3 me-3">
+                            <i class="bi bi-check-circle-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-1 fw-bold">Libération de Place</h4>
+                            <p class="mb-0 opacity-75">Cette place va être marquée comme disponible</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertes améliorées -->
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show m-4 border-start border-5 border-danger d-flex align-items-center shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-octagon-fill fs-4 me-3"></i>
+                        <div class="flex-grow-1">
+                            <h6 class="alert-heading fw-bold mb-1">Erreur de libération</h6>
+                            <div class="small">@Model.ErrorMessage</div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <div class="card-body p-4 p-md-5">
+                    <!-- Animation de transition -->
+                    <div class="text-center mb-4">
+                        <div class="d-flex justify-content-center align-items-center mb-3">
+                            <div class="position-relative" style="width: 200px; height: 80px;">
+                                <div class="position-absolute top-50 start-0 translate-middle-y">
+                                    <div class="card border-danger shadow-sm" style="width: 60px; height: 60px;">
+                                        <div class="card-body text-center p-0 d-flex align-items-center justify-content-center">
+                                            <i class="bi bi-x-circle-fill text-danger fs-3"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="position-absolute top-50 start-50 translate-middle">
+                                    <i class="bi bi-arrow-right fs-2 text-warning"></i>
+                                </div>
+                                <div class="position-absolute top-50 end-0 translate-middle-y">
+                                    <div class="card border-success shadow-sm" style="width: 60px; height: 60px;">
+                                        <div class="card-body text-center p-0 d-flex align-items-center justify-content-center">
+                                            <i class="bi bi-check-circle-fill text-success fs-3"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="text-success fw-bold">
+                            <i class="bi bi-arrow-repeat me-2"></i>
+                            Transition : Occupé → Libre
+                        </h5>
+                    </div>
+
+                    <!-- Carte de détails -->
+                    <div class="card border mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 fw-bold d-flex align-items-center">
+                                <i class="bi bi-info-circle text-success me-2"></i>
+                                Détails de la Place
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <!-- ID de la place -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <span class="badge bg-dark rounded-circle p-2">
+                                                <i class="bi bi-hash text-white"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <label class="form-label text-muted small mb-1">Identifiant</label>
+                                            <div class="fw-bold">#@Model.ParkingSlotInfo.SlotId</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Numéro de place -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <span class="badge bg-primary rounded-circle p-2">
+                                                <i class="bi bi-123 text-white"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <label class="form-label text-muted small mb-1">Numéro de Place</label>
+                                            <div class="fw-bold fs-4 text-primary">@Model.ParkingSlotInfo.SlotNumber</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Statut actuel -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <span class="badge bg-danger rounded-circle p-2">
+                                                <i class="bi bi-x-circle text-white"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <label class="form-label text-muted small mb-1">Statut Actuel</label>
+                                            <div>
+                                                <span class="badge bg-danger bg-gradient px-3 py-2">
+                                                    <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem"></i>
+                                                    Occupé
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Statut futur -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <span class="badge bg-success rounded-circle p-2">
+                                                <i class="bi bi-check-circle text-white"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <label class="form-label text-muted small mb-1">Nouveau Statut</label>
+                                            <div>
+                                                <span class="badge bg-success bg-gradient px-3 py-2">
+                                                    <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem"></i>
+                                                    Libre
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Impacts positifs -->
+                    <div class="alert alert-success border-success mb-4">
+                        <h6 class="fw-bold mb-3 d-flex align-items-center">
+                            <i class="bi bi-graph-up-arrow me-2"></i>
+                            Impacts Positifs de la Libération
+                        </h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <span>Augmentation des places disponibles</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <span>Amélioration du taux d'occupation</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <span>Meilleure gestion des flux</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <span>Mise à jour en temps réel</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Options supplémentaires -->
+                    <div class="card border mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 fw-bold d-flex align-items-center">
+                                <i class="bi bi-gear text-success me-2"></i>
+                                Options de Libération
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="notifyOccupied" checked>
+                                    <label class="form-check-label" for="notifyOccupied">
+                                        <i class="bi bi-bell-fill text-warning me-1"></i>
+                                        Notifier les utilisateurs en attente d'une place libre
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="updateStatistics" checked>
+                                    <label class="form-check-label" for="updateStatistics">
+                                        <i class="bi bi-bar-chart-fill text-info me-1"></i>
+                                        Mettre à jour les statistiques en temps réel
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-0">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="addToHistory">
+                                    <label class="form-check-label" for="addToHistory">
+                                        <i class="bi bi-clock-history text-secondary me-1"></i>
+                                        Ajouter cette action à l'historique
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timestamp optionnel -->
+                    <div class="card border mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 fw-bold d-flex align-items-center">
+                                <i class="bi bi-clock text-success me-2"></i>
+                                Horodatage de Libération
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3">
+                                            <i class="bi bi-calendar-check fs-4 text-success"></i>
+                                        </div>
+                                        <div>
+                                            <label class="form-label small text-muted mb-1">Date et heure de libération</label>
+                                            <div class="fw-bold">
+                                                <span id="currentDateTime">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</span>
+                                                <span class="badge bg-success ms-2">Maintenant</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="updateTimestamp()">
+                                        <i class="bi bi-arrow-clockwise me-1"></i>Actualiser
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de libération -->
+                    <form method="post" id="freeSlotForm">
+                        <input type="hidden" name="SlotId" value="@Model.ParkingSlotInfo.SlotId" />
+
+                        <!-- Confirmation -->
+                        <div class="alert alert-warning mb-4">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="bi bi-shield-exclamation text-warning fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-2">Confirmation Requise</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="confirmFreeAction" required>
+                                        <label class="form-check-label" for="confirmFreeAction">
+                                            Je confirme vouloir libérer la place <strong>@Model.ParkingSlotInfo.SlotNumber</strong>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Boutons d'action -->
+                        <div class="row g-3 mt-4">
+                            <div class="col-md-6 d-grid">
+                                <button type="submit"
+                                        class="btn btn-success btn-lg shadow-sm d-flex align-items-center justify-content-center"
+                                        id="freeButton">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    <span>Libérer la Place</span>
+                                </button>
+                            </div>
+                            <div class="col-md-6 d-grid">
+                                <a class="btn btn-outline-secondary btn-lg d-flex align-items-center justify-content-center"
+                                   href="/ParkingSlots/ParkingSlots">
+                                    <i class="bi bi-x-circle me-2"></i>
+                                    Annuler
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Message de succès anticipé -->
+                        <div class="text-center mt-4">
+                            <div class="d-inline-block p-3 rounded bg-success bg-opacity-10">
+                                <i class="bi bi-emoji-smile-fill text-success me-2"></i>
+                                <small class="text-muted">
+                                    Cette place sera immédiatement disponible pour les prochains véhicules
+                                </small>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Pied de carte -->
+                <div class="card-footer bg-light border-0 py-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="bi bi-car-front-fill text-success fs-5"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted">
+                                        <strong>Conseil :</strong> Vérifiez que le véhicule a bien quitté la place avant de la libérer.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <small class="text-muted">
+                                <i class="bi bi-arrow-repeat me-1"></i>
+                                Action rapide • Changement immédiat
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistiques impactées -->
+            <div class="row g-3 mt-4">
+                <div class="col-md-4">
+                    <div class="card border-success border-2">
+                        <div class="card-body text-center">
+                            <div class="text-success mb-2">
+                                <i class="bi bi-plus-circle-fill fs-1"></i>
+                            </div>
+                            <h5 class="card-title text-success">+1 Place Libre</h5>
+                            <p class="card-text small text-muted">Augmentation immédiate après libération</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-danger border-2">
+                        <div class="card-body text-center">
+                            <div class="text-danger mb-2">
+                                <i class="bi bi-dash-circle-fill fs-1"></i>
+                            </div>
+                            <h5 class="card-title text-danger">-1 Place Occupée</h5>
+                            <p class="card-text small text-muted">Réduction du nombre d'occupations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-info border-2">
+                        <div class="card-body text-center">
+                            <div class="text-info mb-2">
+                                <i class="bi bi-graph-down-arrow fs-1"></i>
+                            </div>
+                            <h5 class="card-title text-info">Taux d'Occupation</h5>
+                            <p class="card-text small text-muted">Amélioration après libération</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styles CSS additionnels -->
+<style>
+    :root {
+        --success-gradient: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+    }
+
+    .bg-gradient-success {
+        background: var(--success-gradient);
+    }
+
+    .border-success {
+        border-color: #1cc88a !important;
+    }
+
+    .btn-success {
+        background-color: #1cc88a;
+        border-color: #1cc88a;
+    }
+
+        .btn-success:hover {
+            background-color: #17a673;
+            border-color: #13855c;
+        }
+
+    .alert-success {
+        background-color: rgba(28, 200, 138, 0.1);
+        border-color: rgba(28, 200, 138, 0.2);
+    }
+
+    .alert-warning {
+        background-color: rgba(255, 193, 7, 0.1);
+        border-color: rgba(255, 193, 7, 0.2);
+    }
+
+    .badge.bg-gradient {
+        color: white;
+    }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+    .form-check-input:checked {
+        background-color: #1cc88a;
+        border-color: #1cc88a;
+    }
+
+    .form-check-input:focus {
+        border-color: #1cc88a;
+        box-shadow: 0 0 0 0.25rem rgba(28, 200, 138, 0.25);
+    }
+
+    .breadcrumb-item.active {
+        color: #1cc88a;
+    }
+
+    .border-2 {
+        border-width: 2px !important;
+    }
+
+    /* Animation de transition */
+    @@keyframes slideTransition {
+        0% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        50% {
+            transform: translateX(20px);
+            opacity: 0.5;
+        }
+
+        100% {
+            transform: translateX(40px);
+            opacity: 0;
+        }
+    }
+
+    .transition-arrow {
+        animation: slideTransition 2s infinite;
+    }
+</style>
+
+<!-- Script JavaScript pour améliorations UX -->
+<script>
+    // Mise à jour de l'horodatage
+    function updateTimestamp() {
+        const now = new Date();
+        const dateTimeString = now.toLocaleDateString('fr-FR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        document.getElementById('currentDateTime').textContent = dateTimeString;
+
+        // Animation de feedback
+        const btn = event.target;
+        btn.innerHTML = '<i class="bi bi-check me-1"></i>Actualisé';
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-success');
+
+        setTimeout(() => {
+            btn.innerHTML = '<i class="bi bi-arrow-clockwise me-1"></i>Actualiser';
+            btn.classList.remove('btn-success');
+            btn.classList.add('btn-outline-secondary');
+        }, 1500);
+    }
+
+    // Animation de libération
+    function animateFreeTransition() {
+        const transitionElement = document.querySelector('.position-relative');
+        const arrow = document.querySelector('.bi-arrow-right');
+
+        // Animation de l'icône
+        arrow.classList.add('transition-arrow');
+
+        // Changement de couleur progressive
+        setTimeout(() => {
+            arrow.classList.remove('transition-arrow');
+        }, 2000);
+    }
+
+    // Validation du formulaire avec SweetAlert
+    document.getElementById('freeSlotForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (!document.getElementById('confirmFreeAction').checked) {
+            // Animation d'avertissement
+            const confirmCheckbox = document.getElementById('confirmFreeAction');
+            confirmCheckbox.parentElement.classList.add('text-danger', 'fw-bold');
+
+            setTimeout(() => {
+                confirmCheckbox.parentElement.classList.remove('text-danger', 'fw-bold');
+            }, 1000);
+
+            // Afficher une SweetAlert d'erreur
+            Swal.fire({
+                title: 'Confirmation requise',
+                html: `
+                    <div class="text-center">
+                        <i class="bi bi-exclamation-triangle-fill text-warning fs-1 mb-3"></i>
+                        <p class="mb-3">Vous devez cocher la case de confirmation pour continuer.</p>
+                    </div>
+                `,
+                icon: 'warning',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#1cc88a',
+                buttonsStyling: false,
+                customClass: {
+                    confirmButton: 'btn btn-success px-4'
+                }
+            });
+
+            return false;
+        }
+
+        // Configuration des options
+        const notifyOccupied = document.getElementById('notifyOccupied').checked;
+        const updateStats = document.getElementById('updateStatistics').checked;
+        const addHistory = document.getElementById('addToHistory').checked;
+
+        // Message de confirmation avec SweetAlert
+        const confirmationMessage = `
+            <div class="text-start">
+                <div class="alert alert-success bg-success bg-opacity-10 border-success mb-3">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill fs-4 me-2"></i>
+                        <strong>CONFIRMATION DE LIBÉRATION</strong>
+                    </div>
+                </div>
+
+                <p class="mb-3">Vous êtes sur le point de libérer la place suivante :</p>
+
+                <div class="card border mb-3">
+                    <div class="card-body">
+                        <table class="table table-sm table-borderless mb-0">
+                            <tbody>
+                                <tr>
+                                    <td width="30%"><strong>Numéro :</strong></td>
+                                    <td><span class="badge bg-primary">@Model.ParkingSlotInfo.SlotNumber</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ID :</strong></td>
+                                    <td><span class="badge bg-dark">#@Model.ParkingSlotInfo.SlotId</span></td>
+                                </tr>
+                                <tr class="border-top">
+                                    <td><strong>Actuel :</strong></td>
+                                    <td><span class="badge bg-danger">Occupé</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Nouveau :</strong></td>
+                                    <td><span class="badge bg-success">Libre</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="alert alert-info border-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Options sélectionnées :</strong>
+                    <ul class="mb-0 mt-1">
+                        ${notifyOccupied ? '<li><i class="bi bi-check text-success me-1"></i>Notification aux utilisateurs</li>' : ''}
+                        ${updateStats ? '<li><i class="bi bi-check text-success me-1"></i>Mise à jour des statistiques</li>' : ''}
+                        ${addHistory ? '<li><i class="bi bi-check text-success me-1"></i>Ajout à l\'historique</li>' : ''}
+                    </ul>
+                </div>
+
+                <p class="text-muted small mb-0">
+                    <i class="bi bi-clock me-1"></i>
+                    Cette action rendra la place immédiatement disponible pour de nouveaux véhicules.
+                </p>
+            </div>`;
+
+        Swal.fire({
+            title: 'Confirmer la libération',
+            html: confirmationMessage,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#1cc88a',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '<i class="bi bi-check-circle-fill me-2"></i>Oui, libérer la place',
+            cancelButtonText: '<i class="bi bi-x-circle me-2"></i>Annuler',
+            reverseButtons: true,
+            focusCancel: true,
+            customClass: {
+                confirmButton: 'btn btn-success py-2 px-4',
+                cancelButton: 'btn btn-secondary py-2 px-4',
+                popup: 'border-success'
+            },
+            buttonsStyling: false,
+            showClass: {
+                popup: 'animate__animated animate__fadeInDown'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__fadeOutUp'
+            },
+            backdrop: 'rgba(0,0,0,0.8)',
+            allowOutsideClick: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Démarrer l'animation
+                animateFreeTransition();
+
+                // Désactiver le bouton et afficher l'état de progression
+                const freeButton = document.getElementById('freeButton');
+                const originalContent = freeButton.innerHTML;
+
+                freeButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Libération en cours...';
+                freeButton.disabled = true;
+                freeButton.classList.remove('btn-success');
+                freeButton.classList.add('btn-warning');
+
+                // Afficher une SweetAlert de progression
+                Swal.fire({
+                    title: 'Libération en cours',
+                    html: `
+                        <div class="text-center">
+                            <div class="spinner-border text-success mb-3" role="status" style="width: 3rem; height: 3rem;">
+                                <span class="visually-hidden">Chargement...</span>
+                            </div>
+                            <p>La place <strong>@Model.ParkingSlotInfo.SlotNumber</strong> est en cours de libération...</p>
+                        </div>
+                    `,
+                    showConfirmButton: false,
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    didOpen: () => {
+                        // Soumettre le formulaire après un délai
+                        setTimeout(() => {
+                            document.getElementById('freeSlotForm').submit();
+                        }, 1500);
+                    }
+                });
+            } else {
+                // Si l'utilisateur annule, remettre le focus sur la case à cocher
+                document.getElementById('confirmFreeAction').focus();
+            }
+        });
+    });
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+        // Démarrer l'animation initiale
+        animateFreeTransition();
+
+        // Focus sur la case à cocher de confirmation
+        document.getElementById('confirmFreeAction').focus();
+
+        // Mettre à jour l'horodatage toutes les 30 secondes
+        setInterval(updateTimestamp, 30000);
+
+        // Effet visuel sur les statistiques
+        const statCards = document.querySelectorAll('.card.border-2');
+        statCards.forEach((card, index) => {
+            setTimeout(() => {
+                card.classList.add('shadow-sm');
+                setTimeout(() => {
+                    card.classList.remove('shadow-sm');
+                }, 500);
+            }, index * 300);
+        });
+    });
+
+    // Gestion des options
+    const options = ['notifyOccupied', 'updateStatistics', 'addToHistory'];
+    options.forEach(optionId => {
+        document.getElementById(optionId)?.addEventListener('change', function() {
+            const icon = this.parentElement.querySelector('i');
+            if (this.checked) {
+                icon.classList.add('text-success');
+                icon.classList.remove('text-secondary');
+            } else {
+                icon.classList.remove('text-success');
+                icon.classList.add('text-secondary');
+            }
+        });
+    });
+</script>
